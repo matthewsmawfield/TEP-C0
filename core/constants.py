@@ -13,7 +13,7 @@ Version: TEP v0.16 (Jakarta)
 
 import numpy as np
 
-VERSION = "0.15"
+VERSION = "0.16"
 VERSION_CODENAME = "Jakarta"
 VERSION_STRING = f"TEP v{VERSION} ({VERSION_CODENAME})"
 

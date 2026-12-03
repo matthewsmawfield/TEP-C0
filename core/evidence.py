@@ -84,9 +84,20 @@ def model_comparison_summary(evidence_null, evidence_alt, model_names=("Null", "
     dict
         {'bf', 'log10_bf', 'strength', 'favoured_model'}
     """
-    log_bf = evidence_alt - evidence_null
-    bf = np.exp(log_bf)
-    log10_bf = np.log10(bf)
+    log_bf = float(evidence_alt - evidence_null)
+    # Compute log10 BF directly to avoid overflow/underflow in exp().
+    # np.exp(log_bf) overflows for log_bf > ~709 and underflows to 0 for
+    # log_bf < ~-745, making np.log10(bf) return inf/-inf and the bf
+    # field unreliable.  The direct conversion log_bf / ln(10) is stable
+    # for all finite inputs.
+    log10_bf = log_bf / np.log(10.0)
+    # Report bf as a float, capping to avoid inf in JSON serialisation.
+    if log_bf > 700:
+        bf = np.inf
+    elif log_bf < -700:
+        bf = 0.0
+    else:
+        bf = float(np.exp(log_bf))
     strength = jeffreys_scale_interpretation(log10_bf)
     favoured = model_names[1] if log_bf > 0 else model_names[0]
 

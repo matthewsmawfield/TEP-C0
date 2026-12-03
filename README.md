@@ -5,8 +5,8 @@
 [![License: CC BY 4.0](https://img.shields.io/badge/License-CC%20BY%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
 
 **Author:** Matthew Lukin Smawfield  
-**Version:** v0.5 (Athens)  
-**First published:** 5 July 2026 · **Last updated:** 24 October 2026  
+**Version:** v0.6 (Athens)  
+**First published:** 5 July 2026 · **Last updated:** 30 November 2026
 **Status:** Preprint  
 **DOI:** [10.5281/zenodo.20370143](https://doi.org/10.5281/zenodo.20370143)  
 **Website:** [https://mlsmawfield.com/tep/c0/](https://mlsmawfield.com/tep/c0/)  

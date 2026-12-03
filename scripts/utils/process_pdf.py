@@ -122,6 +122,18 @@ def build_metadata(cff_data):
     else:
         date_pdf = ''
 
+    mod_date_pdf = date_pdf
+    try:
+        import json as _json
+        vfile = Path(__file__).parent.parent.parent / 'VERSION.json'
+        if vfile.exists():
+            vdata = _json.loads(vfile.read_text())
+            vdate = vdata.get('date', '')
+            if vdate:
+                mod_date_pdf = str(vdate).replace('-', ':')
+    except Exception:
+        pass
+
     doi = cff_data.get('doi', '')
     url = cff_data.get('url', '')
     abstract = cff_data.get('abstract', '')
@@ -149,7 +161,7 @@ def build_metadata(cff_data):
 
     if date_pdf:
         metadata['CreationDate'] = f'{date_pdf} 00:00:00'
-        metadata['ModifyDate'] = f'{date_pdf} 00:00:00'
+        metadata['ModifyDate'] = f'{mod_date_pdf} 00:00:00'
 
     metadata['XMP-dc:Creator'] = author_name
     metadata['XMP-dc:Title'] = title

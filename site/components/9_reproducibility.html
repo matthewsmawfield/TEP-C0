@@ -1,5 +1,5 @@
 <section id="reproducibility">
-    <h1>9. Data Availability & Reproducibility</h1>
+    <h1>9. Data Availability &amp; Reproducibility</h1>
 
     <div style="background: #f0f4f8; padding: 1.2em; margin: 1em 0; border-left: 3px solid #4a7fb5;">
         <p>
@@ -15,12 +15,12 @@
         GitHub Repository: <a href="https://github.com/matthewsmawfield/TEP-C0">github.com/matthewsmawfield/TEP-C0</a>
     </p>
     <p>
-        The repository contains a deterministic, version-controlled cosmological analysis pipeline with 64 analysis steps
+        The repository contains a deterministic, version-controlled cosmological analysis pipeline with 72 analysis steps
         for supernova distance-redshift, distance-duality constraints, CMB acoustic scales, BBN preservation, structure growth, and systematic validation.
         All steps are orchestrated by <code>scripts/run_pipeline.py</code> with comprehensive per-step logging.
     </p>
     <p>
-        All MCMC chains, posterior samples, and the exact <code>cobaya</code> YAML configuration files are released in the Zenodo repository (<a href="https://doi.org/10.5281/zenodo.20370143" target="_blank">DOI: 10.5281/zenodo.20370143</a>) under CC-BY 4.0. The <code>run_all.py</code> orchestration script and all step scripts are provided in the GitHub repository.
+        All MCMC chains, posterior samples, and the exact <code>cobaya</code> YAML configuration files are released in the Zenodo repository (<a href="https://doi.org/10.5281/zenodo.20370143" target="_blank">DOI: 10.5281/zenodo.20370143</a>) under CC-BY 4.0. The <code>scripts/run_pipeline.py</code> orchestration script and all step scripts are provided in the GitHub repository.
     </p>
 
     <h4>Repository Structure</h4>
@@ -31,7 +31,7 @@ TEP-C0/
 │   ├── raw/                       # Downloaded source catalogs (Pantheon+, DDR, etc.)
 │   └── processed/                 # Ingested and filtered datasets
 ├── scripts/
-│   ├── steps/                     # 64 deterministic pipeline steps
+│   ├── steps/                     # 72 deterministic pipeline steps
 │   ├── utils/                     # Logging and validation utilities
 │   └── run_pipeline.py            # Master orchestration script
 ├── core/                          # Cosmology and model libraries
@@ -127,7 +127,7 @@ TEP-C0/
 
     <h3>Pipeline Architecture</h3>
     <p>
-        The analysis pipeline comprises 64 deterministic steps organized into eight logical stages.
+        The analysis pipeline comprises 72 deterministic steps organized into eight logical stages.
         Each step is a standalone Python script in <code>scripts/steps/</code> that produces JSON/CSV outputs and
         detailed logs in <code>logs/step_*.log</code>. Dependencies are resolved automatically by the runner.
     </p>
@@ -241,7 +241,7 @@ TEP-C0/
             </tr>
 
             <tr style="background: #e0e6ed;">
-                <td colspan="5" style="padding: 0.4em; font-weight: 600;">Stage 3: Model Comparison and MCMC (14 steps)</td>
+                <td colspan="5" style="padding: 0.4em; font-weight: 600;">Stage 3: Model Comparison and MCMC (15 steps)</td>
             </tr>
             <tr style="border-bottom: 1px solid #d0d7e0;">
                 <td style="padding: 0.4em;">Core</td>
@@ -323,21 +323,21 @@ TEP-C0/
             <tr style="border-bottom: 1px solid #d0d7e0; background: #f8f9fb;">
                 <td style="padding: 0.4em;">Core</td>
                 <td style="padding: 0.4em;">3.11</td>
-                <td style="padding: 0.4em;"><code>step_03_11_g_drift_sn_profile.py</code></td>
+                <td style="padding: 0.4em;"><code>step_03_11_sn_luminosity_drift_profile.py</code></td>
                 <td style="padding: 0.4em;">Joint Pantheon+ profile likelihood over interior $G_{\rm loc}$-tracking fraction $\varepsilon$ ($\varepsilon &lt; 0.150$ at $3\sigma$, $\Delta\chi^2 = 805.8$ at $\varepsilon=1$)</td>
                 <td style="padding: 0.4em;">~15 s</td>
             </tr>
             <tr style="border-bottom: 1px solid #d0d7e0;">
                 <td style="padding: 0.4em;">Core</td>
                 <td style="padding: 0.4em;">3.12</td>
-                <td style="padding: 0.4em;"><code>step_03_12_unified_action_closure.py</code></td>
+                <td style="padding: 0.4em;"><code>step_03_12_env_composite_kernel.py</code></td>
                 <td style="padding: 0.4em;">Unified two-branch k-essence action closure across background $D_L(z)$, acoustic horizon, and SN standardization</td>
                 <td style="padding: 0.4em;">~10 s</td>
             </tr>
             <tr style="border-bottom: 1px solid #d0d7e0; background: #f8f9fb;">
                 <td style="padding: 0.4em;">Core</td>
                 <td style="padding: 0.4em;">3.13</td>
-                <td style="padding: 0.4em;"><code>step_03_13_first_principles_c_eff.py</code></td>
+                <td style="padding: 0.4em;"><code>step_03_13_raw_standardization_drift.py</code></td>
                 <td style="padding: 0.4em;">First-principles derivation of the host-mass standardization transfer coefficient $c_{\rm eff}$</td>
                 <td style="padding: 0.4em;">~10 s</td>
             </tr>
@@ -350,7 +350,7 @@ TEP-C0/
             </tr>
 
             <tr style="background: #e0e6ed;">
-                <td colspan="5" style="padding: 0.4em; font-weight: 600;">Stage 4: Supernova Tests and Distance Duality (10 steps)</td>
+                <td colspan="5" style="padding: 0.4em; font-weight: 600;">Stage 4: Supernova Tests and Distance Duality (12 steps)</td>
             </tr>
             <tr style="border-bottom: 1px solid #d0d7e0;">
                 <td style="padding: 0.4em;">SNe</td>
@@ -565,7 +565,7 @@ TEP-C0/
             </tr>
 
             <tr style="background: #e0e6ed;">
-                <td colspan="5" style="padding: 0.4em; font-weight: 600;">Stage 7: Forecasts and Future Tests (7 steps)</td>
+                <td colspan="5" style="padding: 0.4em; font-weight: 600;">Stage 7: Forecasts and Future Tests (8 steps)</td>
             </tr>
             <tr style="border-bottom: 1px solid #d0d7e0;">
                 <td style="padding: 0.4em;">Future</td>
@@ -614,6 +614,13 @@ TEP-C0/
                 <td style="padding: 0.4em;">7.7</td>
                 <td style="padding: 0.4em;"><code>step_07_07_blind_injection.py</code></td>
                 <td style="padding: 0.4em;">Blind injection validation protocol</td>
+                <td style="padding: 0.4em;">~1 s</td>
+            </tr>
+            <tr style="border-bottom: 1px solid #d0d7e0; background: #f8f9fb;">
+                <td style="padding: 0.4em;">Validation</td>
+                <td style="padding: 0.4em;">7.8</td>
+                <td style="padding: 0.4em;"><code>step_07_08_musigma_projection.py</code></td>
+                <td style="padding: 0.4em;">Zero-parameter projection of the native TEP background and Jordan-frame perturbation closure onto the {&Omega;<sub>X</sub>, &mu;, &Sigma;} reconstruction basis (Gallavotti &amp; Silvestri 2026) and DES/CMB Limber lensing kernels</td>
                 <td style="padding: 0.4em;">~1 s</td>
             </tr>
 
@@ -701,12 +708,12 @@ TEP-C0/
         </tr>
         <tr style="border-bottom: 1px solid #d0d7e0;">
             <td style="padding: 0.4em;">Model Comparison and MCMC (Stage 3)</td>
-            <td style="padding: 0.4em;">14</td>
+            <td style="padding: 0.4em;">15</td>
             <td style="padding: 0.4em;">~98 min</td>
         </tr>
         <tr style="border-bottom: 1px solid #d0d7e0; background: #f8f9fb;">
             <td style="padding: 0.4em;">SNe Tests and DDR (Stage 4)</td>
-            <td style="padding: 0.4em;">10</td>
+            <td style="padding: 0.4em;">12</td>
             <td style="padding: 0.4em;">~15 s</td>
         </tr>
         <tr style="border-bottom: 1px solid #d0d7e0;">
@@ -721,8 +728,8 @@ TEP-C0/
         </tr>
         <tr style="border-bottom: 1px solid #d0d7e0;">
             <td style="padding: 0.4em;">Forecasts and Future Tests (Stage 7)</td>
-            <td style="padding: 0.4em;">7</td>
-            <td style="padding: 0.4em;">~7 s</td>
+            <td style="padding: 0.4em;">8</td>
+            <td style="padding: 0.4em;">~8 s</td>
         </tr>
         <tr style="border-bottom: 1px solid #d0d7e0; background: #f8f9fb;">
             <td style="padding: 0.4em;">Falsification and Verification (Stage 8)</td>
@@ -731,7 +738,7 @@ TEP-C0/
         </tr>
         <tr style="border-bottom: 2px solid #4a7fb5; font-weight: 600;">
             <td style="padding: 0.4em;">Total</td>
-            <td style="padding: 0.4em;">64</td>
+            <td style="padding: 0.4em;">72</td>
             <td style="padding: 0.4em;">~95 min (~1.6 h)</td>
         </tr>
     </table>
@@ -835,7 +842,7 @@ python scripts/run_pipeline.py --steps step_04_04_distance_duality step_04_05_dd
     <h4>Log Files</h4>
     <p>Each step produces detailed logs with timestamps, SHA-256 checksums, and execution status:</p>
     <ul>
-        <li><code>logs/step_*.log</code> — Individual step logs (64 files, one per step)</li>
+        <li><code>logs/step_*.log</code> — Individual step logs (72 files, one per step)</li>
         <li><code>logs/verbose/</code> — Verbose Cobaya and nested sampling logs</li>
     </ul>
 

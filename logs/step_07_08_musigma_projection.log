@@ -1,0 +1,11 @@
+[14:02:37] [INFO] 
+[14:02:37] [INFO] ================================================================================
+[14:02:37] [INFO]    Starting step_07_08_musigma_projection
+[14:02:37] [INFO] ================================================================================
+[14:02:37] [INFO] 
+[14:02:37] [PROCESS] Loading upstream fit and TEP-HC lensing outputs
+[14:02:37] [PROCESS] Reconstructing effective Omega_X(z) on the GS basis
+[14:02:37] [PROCESS] Projecting mu and Sigma response sectors
+[14:02:37] [PROCESS] Kernel-weighted Weyl solve (DES-like vs CMB windows)
+[14:02:40] [SUCCESS] Wrote /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-C0/results/step_07_08_musigma_projection.json
+[14:02:40] [SUCCESS] Wrote /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-C0/results/step_07_08_musigma_projection.md

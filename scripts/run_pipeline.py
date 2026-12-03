@@ -81,6 +81,7 @@ PIPELINE_STEPS = [
     ("step_07_05_weak_lensing_plan", "Weak lensing plan", []),
     ("step_07_06_weak_lensing", "Weak lensing", []),
     ("step_07_07_blind_injection", "Blind injection", ["step_03_01_three_model_comparison"]),
+    ("step_07_08_musigma_projection", "Mu Sigma projection", []),
     ("step_08_01_expansion_falsifier", "Expansion falsifier", ["step_04_04_distance_duality", "step_04_03_tolman_sb"]),
     ("step_08_02_comparison_stats", "Comparison stats", ["step_03_01_three_model_comparison"]),
     ("step_08_03_sensitivity_analysis", "Sensitivity analysis", ["step_03_01_three_model_comparison"]),
