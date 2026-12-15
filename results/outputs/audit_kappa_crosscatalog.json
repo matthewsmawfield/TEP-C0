@@ -10,86 +10,99 @@
   },
   "catalogs": {
     "pantheon_plus": {
-      "n": 1701,
+      "n": 1699,
+      "bs21_mass_step_removed_from_biasCor_mag": -0.058216400247753375,
       "full": {
-        "kappa": 32228.926174882272,
-        "kappa_err": 11183.957230014506,
-        "sigma": 2.8817104278965906,
-        "delta_chi2": 8.304253660523955
+        "kappa": 55288.116534369175,
+        "kappa_err": 11184.080541625899,
+        "sigma": 4.943465520352163,
+        "delta_chi2": 24.437849104562474
+      },
+      "raw_tripp_no_biasCor": {
+        "kappa": 56827.00869285658,
+        "kappa_err": 11184.080541625899,
+        "sigma": 5.081062183105066,
+        "delta_chi2": 25.817190863189808
+      },
+      "post_bs21_presubtracted": {
+        "kappa": 32248.61479222007,
+        "kappa_err": 11184.080541625899,
+        "sigma": 2.8834390696843,
+        "delta_chi2": 8.314219537950294
       },
       "calibrator_block": {
-        "kappa": 55642.3859941572,
-        "kappa_err": 21800.9504400948,
-        "sigma": 2.552291752006535,
-        "delta_chi2": 6.514190477608565,
+        "kappa": 55644.06105733917,
+        "kappa_err": 21801.48525990284,
+        "sigma": 2.5523059733769324,
+        "delta_chi2": 6.514263071558332,
         "n": 77
       },
       "non_calibrator": {
-        "kappa": 15401.289763915433,
-        "kappa_err": 25298.946267814743,
-        "sigma": 0.6087719860296678,
-        "delta_chi2": 0.37060331530528856,
-        "n": 1624
+        "kappa": 15141.94083390124,
+        "kappa_err": 25300.014425794372,
+        "sigma": 0.598495343878675,
+        "delta_chi2": 0.35819666117663473,
+        "n": 1622
       },
       "z_lt_0p1": {
-        "kappa": 39959.33667699644,
-        "kappa_err": 13305.659483363232,
-        "sigma": 3.003183474442564,
-        "delta_chi2": 9.019109564409405,
+        "kappa": 39962.22169355217,
+        "kappa_err": 13306.242069485055,
+        "sigma": 3.003268803082784,
+        "delta_chi2": 9.019622086313348,
         "n": 741
       },
       "z_gt_0p023_wing": {
-        "kappa": 10065.723038707665,
-        "kappa_err": 25977.432741722143,
-        "sigma": 0.38747951496150695,
-        "delta_chi2": 0.15014037229798305,
-        "n": 1371
+        "kappa": 9800.776554515998,
+        "kappa_err": 25978.50769739453,
+        "sigma": 0.377264801684469,
+        "delta_chi2": 0.1423287284574144,
+        "n": 1369
       },
       "permutation_null": {
-        "obs_dchi2": 8.304253660523955,
-        "null_mean": 0.9841673374106324,
-        "null_std": 1.2697018628731398,
-        "null_max": 7.9528896530632665,
+        "obs_dchi2": 24.437849104562474,
+        "null_mean": 1.1235106152385164,
+        "null_std": 1.4129661730655807,
+        "null_max": 7.184313626722087,
         "p_ge_obs": 0.0
       },
       "calibrator_jackknife": {
         "note": "leave-one-host-group-out over 22 mass-groups within the 77-SN calibrator block (mass-step marginalized)",
-        "kappa_min": 16027.260702212856,
-        "kappa_max": 120955.77514222753,
-        "kappa_median": 57941.759778629304,
+        "kappa_min": 16027.808736894056,
+        "kappa_max": 120956.52540510631,
+        "kappa_median": 57943.84076251732,
         "all_positive": true
       },
       "joint_kappa_plus_calibrator_offset": {
-        "kappa": 34705.13852300609,
-        "kappa_err": 11190.146715229492,
-        "sigma": 3.101401563910983,
-        "dM_cal": 0.19713443008050943,
-        "dM_cal_err": 0.029626132916769566,
+        "kappa": 57752.76338154059,
+        "kappa_err": 11190.269504100526,
+        "sigma": 5.160980560868338,
+        "dM_cal": 0.19622094498821163,
+        "dM_cal_err": 0.02962614078045186,
         "note": "kappa survives with the calibrator intercept freed; the two effects coexist"
       },
       "calibrator_X_leverage": {
         "X_max_calibrator": 2.966875245902933e-06,
-        "X_q90_flow": 5.357528662747235e-07,
+        "X_q90_flow": 5.359871508309279e-07,
         "note": "calibrator hosts reach ~6x deeper X than the flow wing; they are the only objects with depth leverage to detect the response"
       },
       "robustness": {
         "released_mbcorr_vector": {
-          "kappa": 26971.963315348265,
-          "kappa_err": 10647.181219993483,
-          "sigma": 2.5332492007086147,
+          "kappa": 26921.896147837462,
+          "kappa_err": 10647.626887110628,
+          "sigma": 2.528440978752503,
           "note": "raw vs released consistent"
         },
         "full_fit_with_mass_step": {
-          "kappa": 40033.11094283536,
-          "kappa_err": 11981.160540838591,
-          "sigma": 3.3413383291526566,
+          "kappa": 40142.0080620979,
+          "kappa_err": 11981.665336106316,
+          "sigma": 3.3502862027978204,
           "note": "kappa survives marginalizing the binary mass step on the full sample (3.3 sigma)"
         },
         "diagonal_covariance_only": {
-          "kappa": 13073.886482318872,
+          "kappa": 98880.84703731652,
           "note": "signal partially relies on correlated covariance structure (shared-host systematics)"
         },
-        "sentinel_masses": "0 of 1701 objects carry the mass sentinel (-9); explicit exclusion reproduces kappa exactly"
+        "sentinel_masses": "0 of 1699 objects carry the mass sentinel (-9); explicit exclusion reproduces kappa exactly"
       }
     },
     "des_dovekie": {
@@ -131,8 +144,8 @@
       },
       "permutation_null": {
         "obs_dchi2": 15.449995407229835,
-        "null_mean": 0.96654197915395,
-        "null_std": 1.2788950645550632,
+        "null_mean": 1.1235534331586927,
+        "null_std": 1.3193938661429458,
         "null_max": 7.534501205107517,
         "p_ge_obs": 0.0
       }

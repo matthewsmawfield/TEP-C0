@@ -1,0 +1,379 @@
+diff --git a/Makefile b/Makefile
+index 2ae4b43..073ef6c 100644
+--- a/Makefile
++++ b/Makefile
+@@ -104,10 +104,10 @@ EXTERNAL += hmcode.opp
+ HEADERFILES += $(wildcard ./$(HMCODE)/*.h)
+ 
+ %.o:  %.c .base $(HEADERFILES)
+-	cd $(WRKDIR);$(CC) $(OPTFLAG) $(OMPFLAG) $(CCFLAG) $(INCLUDES) -c ../$< -o $*.o
++	cd "$(WRKDIR)";$(CC) $(OPTFLAG) $(OMPFLAG) $(CCFLAG) $(INCLUDES) -c ../$< -o $*.o
+ 
+ %.opp:  %.c .base $(HEADERFILES)
+-	cd $(WRKDIR);$(CPP) $(OPTFLAG) $(OMPFLAG) $(CCFLAG) $(INCLUDES) -c ../$< -o $*.opp
++	cd "$(WRKDIR)";$(CPP) $(OPTFLAG) $(OMPFLAG) $(CCFLAG) $(INCLUDES) -c ../$< -o $*.opp
+ 
+ TOOLS = growTable.o dei_rkck.o sparse.o evolver_rkck.o  evolver_ndf15.o arrays.opp parser.o quadrature.o hyperspherical.opp common.o trigonometric_integrals.o
+ 
+diff --git a/include/background.h b/include/background.h
+index fe4d42d..172d1ae 100644
+--- a/include/background.h
++++ b/include/background.h
+@@ -158,6 +158,7 @@ struct background
+                                  at beginning of background.c) */
+   int index_bg_H;             /**< Hubble parameter in \f$Mpc^{-1}\f$ */
+   int index_bg_H_prime;       /**< its derivative w.r.t. conformal time */
++  int index_bg_H_lcdm;        /**< LCDM Hubble parameter (unmodified by TEP) for perturbation evolution */
+ 
+   /* end of vector in short format, now quantities in normal format */
+ 
+@@ -325,6 +326,13 @@ struct background
+   ErrorMsg error_message; /**< zone for writing error messages */
+ 
+   short is_allocated; /**< flag is set to true if allocated */
++
++  /* TEP (Temporal Equivalence Principle) parameters */
++  short tep_mode;           /**< TEP mode flag (_TRUE_ or _FALSE_) */
++  double epsilon_T;         /**< TEP coupling amplitude */
++  double z_T;              /**< Characteristic redshift for TEP */
++  double n_T;              /**< Power-law index for TEP transition */
++
+   //@}
+ };
+ 
+diff --git a/include/common.h b/include/common.h
+index b76b006..e3f8cfb 100644
+--- a/include/common.h
++++ b/include/common.h
+@@ -28,6 +28,12 @@
+ #define _ERRORMSGSIZE_ 2048 /**< generic error messages are cut beyond this number of characters */
+ typedef char ErrorMsg[_ERRORMSGSIZE_]; /**< Generic error messages (there is such a field in each structure) */
+ 
++/* TEP (Temporal Equivalence Principle) parameter strings */
++#define TEP_MODE_STRING "tep_mode"
++#define TEP_EPSILON_T_STRING "tep_epsilon_T"
++#define TEP_Z_T_STRING "tep_z_T"
++#define TEP_N_T_STRING "tep_n_T"
++
+ #define _FILENAMESIZE_ 256 /**< size of the string read in each line of the file (extra characters not taken into account) */
+ #define _BASEPATHSIZE_ 1000 /**< allowed size of the base path */
+ typedef char FileName[_FILENAMESIZE_+_BASEPATHSIZE_];
+diff --git a/source/background.c b/source/background.c
+index 87d60c6..1fc9dca 100644
+--- a/source/background.c
++++ b/source/background.c
+@@ -114,6 +114,45 @@
+ 
+ #include "background.h"
+ 
++/**
++ * TEP (Temporal Equivalence Principle) helper functions v2.0
++ */
++
++/* TEP transition function f_T(z) */
++double tep_f_transition(struct background *pba, double z) {
++    if (pba->tep_mode == _FALSE_ || pba->epsilon_T == 0.0) {
++        return 0.0;
++    }
++
++    /* Cap z contribution to prevent blow-up at very high z (CMB) */
++    double z_effective = z;
++    if (pba->z_T > 0 && z > pba->z_T * 3.0) {
++        z_effective = pba->z_T * 3.0;
++    }
++
++    double ratio = z_effective / pba->z_T;
++    double exponent = pow(ratio, pba->n_T);
++
++    return exp(-exponent);
++}
++
++/* TEP gamma factor: exp(epsilon_T * log(1+z) * f_T(z))
++   This matches the Python TEPCosmology.tep_gamma() formula exactly.
++   This gives gamma > 1 for z > 0, so H_TEP = H_LCDM / gamma < H_LCDM.
++   Lower Hubble rate at intermediate redshifts produces larger distances,
++   mimicking the effect of dark energy on luminosity distances. */
++double tep_gamma_factor(struct background *pba, double z) {
++    if (pba->tep_mode == _FALSE_ || pba->epsilon_T == 0.0) {
++        return 1.0;
++    }
++    double f_T = tep_f_transition(pba, z);
++    double log_factor = log(1.0 + z);
++    double A_phi = exp(pba->epsilon_T * log_factor * f_T);
++    /* Physical bound: A_phi must remain positive */
++    if (A_phi < 0.1) A_phi = 0.1;
++    return A_phi;
++}
++
+ /**
+  * Background quantities at given redshift z.
+  *
+@@ -578,8 +617,69 @@ int background_functions(
+       \f$ \rho_{class} = [8 \pi G \rho_{physical} / 3 c^2]\f$ */
+   pvecback[pba->index_bg_H] = sqrt(rho_tot-pba->K/a/a);
+ 
+-  /** - compute derivative of H with respect to conformal time */
+-  pvecback[pba->index_bg_H_prime] = - (3./2.) * (rho_tot + p_tot) * a + pba->K/a;
++  /** - store LCDM Hubble rate for perturbation evolution */
++  if (pba->tep_mode == _TRUE_) {
++    pvecback[pba->index_bg_H_lcdm] = pvecback[pba->index_bg_H];
++  }
++
++  /** - apply TEP modification */
++  if (pba->tep_mode == _TRUE_ && pba->epsilon_T != 0.0) {
++    double z = 1.0/a - 1.0;
++    
++    double H_LCDM = pvecback[pba->index_bg_H];
++    
++    /* Standard H_prime_LCDM */
++    double H_prime_LCDM = - (3./2.) * (rho_tot + p_tot) * a + pba->K/a;
++    double dH_LCDM_dz = - H_prime_LCDM / H_LCDM;
++
++    /* Macro to evaluate M(z) = A(z) / (1 - alpha_A(z)) */
++#define EVAL_M(z_in, M_out) do { \
++    double z_eval = (z_in); \
++    double A_eval = tep_gamma_factor(pba, z_eval); \
++    double f_eval = tep_f_transition(pba, z_eval); \
++    double df_eval = 0.0; \
++    if (z_eval > 1e-10 && pba->z_T > 0 && z_eval <= pba->z_T * 3.0) { \
++        df_eval = -f_eval * pba->n_T * pow(z_eval/pba->z_T, pba->n_T - 1.0) / pba->z_T; \
++    } \
++    double a_eval = -(pba->epsilon_T) * (f_eval + (1.0+z_eval) * log(1.0+z_eval) * df_eval); \
++    (M_out) = A_eval / (1.0 - a_eval); \
++} while(0)
++
++    double M_0, M_plus, M_minus;
++    EVAL_M(z, M_0);
++
++    /* 
++     * DISFORMAL SEPARATION WARNING:
++     * In the TEP framework, the physical expansion rate (governing the CMB acoustic scale)
++     * is controlled exclusively by the trace mapping A(phi) of the disformal relation.
++     * This multiplies the standard LCDM Hubble rate by M_0 (derived from A).
++     * 
++     * The Python pipeline (for SNe) integrates distance using gamma, which relates to B(phi).
++     * Because A(phi) and B(phi) are theoretically decoupled, their numerical effects
++     * have "opposite signs" on effective distance. DO NOT invert this multiplication 
++     * to a division (H / M_0) to artificially match the Python distance geometry! 
++     * Doing so would collapse TEP back into a conformal theory and destroy the CMB fit.
++     */
++    pvecback[pba->index_bg_H] = M_0 * H_LCDM;
++
++    double dz_step = 1e-5;
++    if (z < dz_step) dz_step = z/2.0;
++    if (dz_step < 1e-10) dz_step = 1e-10;
++
++    EVAL_M(z + dz_step, M_plus);
++    EVAL_M(z - dz_step, M_minus);
++
++    double H_TEP_plus = M_plus * (H_LCDM + dH_LCDM_dz * dz_step);
++    double H_TEP_minus = M_minus * (H_LCDM - dH_LCDM_dz * dz_step);
++
++    double dH_TEP_dz = (H_TEP_plus - H_TEP_minus) / (2.0 * dz_step);
++
++    pvecback[pba->index_bg_H_prime] = - pvecback[pba->index_bg_H] * dH_TEP_dz;
++  }
++  else {
++    /** - compute derivative of H with respect to conformal time (standard case) */
++    pvecback[pba->index_bg_H_prime] = - (3./2.) * (rho_tot + p_tot) * a + pba->K/a;
++  }
+ 
+   /* Total energy density*/
+   pvecback[pba->index_bg_rho_tot] = rho_tot;
+@@ -1034,6 +1134,7 @@ int background_indices(
+   /* - indices for H and its conformal-time-derivative */
+   class_define_index(pba->index_bg_H,_TRUE_,index_bg,1);
+   class_define_index(pba->index_bg_H_prime,_TRUE_,index_bg,1);
++  class_define_index(pba->index_bg_H_lcdm,pba->tep_mode,index_bg,1);
+ 
+   /* - end of indices in the short vector of background values */
+   pba->bg_size_short = index_bg;
+diff --git a/source/input.c b/source/input.c
+index 99ca121..4f5f5d5 100644
+--- a/source/input.c
++++ b/source/input.c
+@@ -2136,7 +2136,6 @@ int input_read_parameters_general(struct file_content * pfc,
+     pba->h = param2;
+   }
+ 
+-
+   /** 6) Primordial helium fraction */
+   /* Read */
+   class_call(parser_read_string(pfc,"YHe",&string1,&flag1,errmsg),
+@@ -2433,6 +2432,51 @@ int input_read_parameters_species(struct file_content * pfc,
+   }
+   class_test(pba->Omega0_b<0,errmsg,"You cannot set the baryon density to negative values.");
+ 
++  /** 2b) TEP parameters */
++  /* TEP mode flag */
++  parser_read_string(pfc,TEP_MODE_STRING,&string1,&flag1,errmsg);
++  if (flag1 == _TRUE_) {
++    if (strcmp(string1,"yes") == 0) {
++      pba->tep_mode = _TRUE_;
++    }
++    else {
++      pba->tep_mode = _FALSE_;
++    }
++  }
++  else {
++    pba->tep_mode = _FALSE_;
++  }
++
++  /* Read TEP parameters (always read to satisfy CLASS input parser) */
++  class_call(parser_read_double(pfc,TEP_EPSILON_T_STRING,&param1,&flag1,errmsg),
++             errmsg,
++             errmsg);
++  class_call(parser_read_double(pfc,TEP_Z_T_STRING,&param2,&flag2,errmsg),
++             errmsg,
++             errmsg);
++  class_call(parser_read_double(pfc,TEP_N_T_STRING,&param3,&flag3,errmsg),
++             errmsg,
++             errmsg);
++
++  if (pba->tep_mode == _TRUE_) {
++    /* Use provided values when TEP is enabled */
++    if (flag1 == _TRUE_) pba->epsilon_T = param1;
++    else pba->epsilon_T = 1.0;  /* default */
++    if (flag2 == _TRUE_) pba->z_T = param2;
++    else pba->z_T = 5.0;  /* default */
++    if (flag3 == _TRUE_) pba->n_T = param3;
++    else pba->n_T = 1.0;  /* default */
++
++    /* Validate TEP parameters */
++    class_test(pba->z_T <= 0,errmsg,"z_T must be positive");
++    class_test(pba->n_T <= 0,errmsg,"n_T must be positive");
++  }
++  else {
++    /* Set defaults when TEP is disabled */
++    pba->epsilon_T = 0.0;
++    pba->z_T = 1.0;
++    pba->n_T = 1.0;
++  }
+ 
+   /** 3) Omega_0_ur (ultra-relativistic species / massless neutrino) */
+   /* Read */
+@@ -3242,9 +3286,14 @@ int input_read_parameters_species(struct file_content * pfc,
+   /* Step 2 */
+   if (flag1 == _FALSE_) {
+     /* Fill with Lambda */
+-    pba->Omega0_lambda= 1. - pba->Omega0_k - Omega_tot;
++    if (pba->tep_mode == _TRUE_) {
++      pba->Omega0_lambda = 0.0;
++      pba->Omega0_k = 1. - Omega_tot;
++    } else {
++      pba->Omega0_lambda= 1. - pba->Omega0_k - Omega_tot;
++    }
+     if (input_verbose > 0){
+-      printf(" -> matched budget equations by adjusting Omega_Lambda = %g\n",pba->Omega0_lambda);
++      printf(" -> matched budget equations by adjusting Omega_Lambda = %g, Omega_k = %g\n",pba->Omega0_lambda, pba->Omega0_k);
+     }
+   }
+   else if (flag2 == _FALSE_) {
+@@ -5706,6 +5755,14 @@ int input_default_params(struct background *pba,
+   ple->is_allocated = _FALSE_;
+   psd->is_allocated = _FALSE_;
+ 
++  /**
++   * TEP (Temporal Equivalence Principle) defaults
++   */
++  pba->tep_mode = _FALSE_;
++  pba->epsilon_T = 0.0;
++  pba->z_T = 1.0;
++  pba->n_T = 1.0;
++
+   /**
+    * Default to input_read_parameters_general
+    */
+@@ -5905,7 +5962,11 @@ int input_default_params(struct background *pba,
+   /** 9) Dark energy contributions */
+   pba->Omega0_fld = 0.;
+   pba->Omega0_scf = 0.;
+-  pba->Omega0_lambda = 1.-pba->Omega0_k-pba->Omega0_g-pba->Omega0_ur-pba->Omega0_b-pba->Omega0_cdm-pba->Omega0_ncdm_tot-pba->Omega0_dcdmdr - pba->Omega0_idr -pba->Omega0_idm;
++  if (pba->tep_mode == _TRUE_) {
++    pba->Omega0_lambda = 0.0;
++  } else {
++    pba->Omega0_lambda = 1.-pba->Omega0_k-pba->Omega0_g-pba->Omega0_ur-pba->Omega0_b-pba->Omega0_cdm-pba->Omega0_ncdm_tot-pba->Omega0_dcdmdr - pba->Omega0_idr -pba->Omega0_idm;
++  }
+   /** 8.a) Omega fluid */
+   /** 8.a.1) PPF approximation */
+   pba->use_ppf = _TRUE_;
+diff --git a/source/perturbations.c b/source/perturbations.c
+index c78fe43..a9fa3f3 100644
+--- a/source/perturbations.c
++++ b/source/perturbations.c
+@@ -1790,8 +1790,13 @@ int perturbations_timesampling_for_sources(
+     }
+     else {
+       /* variation rate given by Hubble time */
+-      a_prime_over_a = pvecback[pba->index_bg_H] * pvecback[pba->index_bg_a];
+-
++      /* TEP probe-dependent screening: use H_lcdm for perturbation evolution */
++      if (pba->tep_mode == _TRUE_) {
++        a_prime_over_a = pvecback[pba->index_bg_H_lcdm] * pvecback[pba->index_bg_a];
++      }
++      else {
++        a_prime_over_a = pvecback[pba->index_bg_H] * pvecback[pba->index_bg_a];
++      }
+       timescale_source = a_prime_over_a;
+     }
+ 
+@@ -1881,7 +1886,13 @@ int perturbations_timesampling_for_sources(
+       timescale_source = sqrt(rate_thermo*rate_thermo+rate_isw_squared);
+     }
+     else {
+-      a_prime_over_a = pvecback[pba->index_bg_H] * pvecback[pba->index_bg_a];
++      /* TEP probe-dependent screening: use H_lcdm for perturbation evolution */
++      if (pba->tep_mode == _TRUE_) {
++        a_prime_over_a = pvecback[pba->index_bg_H_lcdm] * pvecback[pba->index_bg_a];
++      }
++      else {
++        a_prime_over_a = pvecback[pba->index_bg_H] * pvecback[pba->index_bg_a];
++      }
+       timescale_source = a_prime_over_a;
+     }
+ 
+@@ -5359,7 +5370,13 @@ int perturbations_initial_conditions(struct precision * ppr,
+ 
+   a = ppw->pvecback[pba->index_bg_a];
+ 
+-  a_prime_over_a = ppw->pvecback[pba->index_bg_H]*a;
++  /* TEP probe-dependent screening: use H_lcdm for perturbation evolution */
++  if (pba->tep_mode == _TRUE_) {
++    a_prime_over_a = ppw->pvecback[pba->index_bg_H_lcdm]*a;
++  }
++  else {
++    a_prime_over_a = ppw->pvecback[pba->index_bg_H]*a;
++  }
+ 
+   /** --> For scalars */
+ 
+@@ -6551,7 +6568,13 @@ int perturbations_einstein(
+   k2 = k*k;
+   a = ppw->pvecback[pba->index_bg_a];
+   a2 = a * a;
+-  a_prime_over_a = ppw->pvecback[pba->index_bg_H]*a;
++  /* TEP probe-dependent screening: use H_lcdm for perturbation evolution */
++  if (pba->tep_mode == _TRUE_) {
++    a_prime_over_a = ppw->pvecback[pba->index_bg_H_lcdm]*a;
++  }
++  else {
++    a_prime_over_a = ppw->pvecback[pba->index_bg_H]*a;
++  }
+   s2_squared = 1.-3.*pba->K/k2;
+ 
+   /** - sum up perturbations from all species */
+@@ -6805,7 +6828,13 @@ int perturbations_total_stress_energy(
+ 
+   a = ppw->pvecback[pba->index_bg_a];
+   a2 = a * a;
+-  a_prime_over_a = ppw->pvecback[pba->index_bg_H]*a;
++  /* TEP probe-dependent screening: use H_lcdm for perturbation evolution */
++  if (pba->tep_mode == _TRUE_) {
++    a_prime_over_a = ppw->pvecback[pba->index_bg_H_lcdm]*a;
++  }
++  else {
++    a_prime_over_a = ppw->pvecback[pba->index_bg_H]*a;
++  }
+   k2 = k*k;
+ 
+   /** - for scalar modes */

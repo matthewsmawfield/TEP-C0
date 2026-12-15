@@ -67,7 +67,11 @@ def run() -> dict:
         {
             "observable": "Distance Duality (Xi_T)",
             "tep_explanation": "Measurable residuals in high-z luminosity/angular diameter relations.",
-            "numerical_anchor": f"Tolman Δχ²: {str(falsifier.get('tolman_delta_chi2', 'N/A'))[:30]}...",
+            # issues.md #136: the expansion-falsifier's tolman_delta_chi2 is the
+            # TEP-vs-LCDM Tolman comparison (0 by construction, n=4 shared
+            # baseline) — it is NOT a distance-duality measurement. Anchor on the
+            # falsifier's own DDR deviation statistic instead.
+            "numerical_anchor": f"DDR deviation from unity: {str(falsifier.get('distance_duality_deviation', 'N/A'))[:30]}σ (mixed-source compilation)",
             "status": falsifier.get('confidence', 'Preliminary'),
         },
         {

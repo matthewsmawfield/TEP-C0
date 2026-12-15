@@ -538,5 +538,13 @@ def main():
     return results
 
 
+
+def run() -> dict:
+    """Canonical pipeline runner entry point for step_03_11_env_modulated_kernel."""
+    res = main()
+    if isinstance(res, dict):
+        return res
+    return {"step": "step_03_11_env_modulated_kernel", "status": "completed"}
+
 if __name__ == "__main__":
     main()

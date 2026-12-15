@@ -6,8 +6,8 @@
     "ddr_must_be": 1.0,
     "tolman_xi_must_be": 1.0
   },
-  "interpretation": "DDR and Tolman sectors are currently blocked as clean discriminators. DDR compilation mixes inconsistent D_L/D_A sources. Tolman is dominated by galaxy-evolution systematics. A self-consistent TEP-derived compilation and evolution-corrected Tolman analysis are required before these tests can discriminate.",
+  "interpretation": "DDR and Tolman sectors are currently blocked as clean discriminators. DDR compilation mixes inconsistent D_L/D_A sources. Tolman: canonical TEP and LCDM share the exact n=4 baseline (delta_chi2=0 by construction); on the reviewed 3-cluster Paper IV seed the observed n=2.975+/-0.152 is absorbable by literature-consistent passive evolution, so the channel is an evolution-degenerate consistency guardrail (issues.md #136). A self-consistent TEP-derived DDR compilation and an evolution-corrected Tolman sample with N>=10 are required before these tests can discriminate.",
   "step": "step_08_01_expansion_falsifier",
   "tep_hypothesis_favored": false,
-  "tolman_delta_chi2": -30.85
+  "tolman_delta_chi2": 0.0
 }

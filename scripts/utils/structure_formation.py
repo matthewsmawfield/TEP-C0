@@ -304,6 +304,28 @@ class StructureFormation:
             D_values = D_values / D_at_1
 
         return D_values if len(D_values) > 1 else float(D_values[0])
+
+    def compute_unnormalized_growth_at_z0(self) -> float:
+        """Unnormalized linear growth amplitude D_unnorm(a=1) integrated from
+        matter domination a_init = 1e-4 with identical initial condition
+        D(a_init) = a_init, dD/d(ln a) = a_init, so ratios across epsilon_T
+        measure the true sigma_8(z=0) enhancement/suppression at fixed A_s.
+        """
+        lna_early = np.log(1e-4)
+        D0 = 1e-4
+        sol = solve_ivp(
+            _growth_ode,
+            [lna_early, 0.0],
+            [D0, D0],
+            args=(self.Omega_m, self.Omega_L, self.epsilon_T, self.z_T, self.n_T),
+            t_eval=[0.0],
+            method="RK45",
+            rtol=1e-9,
+            atol=1e-12,
+        )
+        if not sol.success:
+            raise RuntimeError("Growth ODE integration failed")
+        return float(sol.y[0, -1])
     
     def growth_rate(self, a):
         """Growth rate f(a) = d ln D / d ln a."""

@@ -47,29 +47,32 @@ except ImportError:
 
 STEP_ID = "step_03_04_cobaya_mcmc"
 
-# TEP-CLASS path - built in external/class
+from utils.cmb_class_resolver import resolve_tep_class_build
+
+# TEP-CLASS path - built in external/class (platform-independent discovery)
 # Path resolution: script -> steps -> scripts -> TEP-C0
 PROJECT_ROOT = Path(__file__).resolve().parents[2]  # TEP-C0 directory
 TEP_CLASS_PATH = PROJECT_ROOT / "external" / "class"
-TEP_CLASS_BUILD = TEP_CLASS_PATH / "build" / "lib.macosx-11.1-arm64-cpython-313"
+TEP_CLASS_BUILD = resolve_tep_class_build(PROJECT_ROOT) or (TEP_CLASS_PATH / "build")
 
 
 def check_tep_class_available() -> Tuple[bool, str]:
     """Check if TEP-CLASS v2.0 is available."""
     if not TEP_CLASS_PATH.exists():
-        return False, f"TEP-CLASS not found at {TEP_CLASS_PATH}"
-    
-    if not TEP_CLASS_BUILD.exists():
-        return False, f"TEP-CLASS build not found at {TEP_CLASS_BUILD}"
-    
+        return False, f"TEP-CLASS not found at {TEP_CLASS_PATH} (run: bash scripts/build_external.sh)"
+
+    build_dir = resolve_tep_class_build(PROJECT_ROOT)
+    if build_dir is None or not build_dir.exists():
+        return False, f"TEP-CLASS build not found under {TEP_CLASS_PATH} (run: bash scripts/build_external.sh)"
+
     # Try importing classy from build directory
     original_path = sys.path.copy()
     try:
-        sys.path.insert(0, str(TEP_CLASS_BUILD))
+        sys.path.insert(0, str(build_dir))
         from classy import Class
-        return True, "TEP-CLASS v2.0 available"
+        return True, f"TEP-CLASS v2.0 available ({build_dir})"
     except ImportError as e:
-        return False, f"Cannot import classy from {TEP_CLASS_BUILD}: {e}"
+        return False, f"Cannot import classy from {build_dir}: {e}"
     finally:
         sys.path = original_path
 

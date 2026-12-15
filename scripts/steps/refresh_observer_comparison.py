@@ -144,3 +144,10 @@ def main():
 
 if __name__ == '__main__':
     main()
+
+def run() -> dict:
+    """Canonical pipeline runner entry point for refresh_observer_comparison."""
+    res = main()
+    if isinstance(res, dict):
+        return res
+    return {"step": "refresh_observer_comparison", "status": "completed"}

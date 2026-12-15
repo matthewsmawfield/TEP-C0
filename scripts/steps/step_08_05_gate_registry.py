@@ -78,13 +78,17 @@ def run():
                 val.get('research_grade', False) or
                 val.get('research_grade_bao', False) or
                 val.get('research_grade_growth', False) or
+                val.get('research_grade_tolman', False) or
                 val.get('all_validated', False) or
                 result.get('test_passed', False)):
                 is_completed = True
                 is_passed = True
                 n_passed += 1
-            # Priority 2: explicit blocked gate — step ran honestly but gate is blocked
-            elif val.get('claim_gate') == 'blocked' or status == 'blocked':
+            # Priority 2: explicit blocked/closed gate — step ran honestly but gate is blocked.
+            # 'closed' (e.g. step_04_03 Tolman, issues.md #136) means the channel is
+            # sealed as a discriminator; it must count as blocked, never as passed
+            # or failed. Uppercase 'BLOCKED' matches step_08_01's blocked payload.
+            elif val.get('claim_gate') in ('blocked', 'closed') or status in ('blocked', 'BLOCKED'):
                 is_completed = True  # Step ran, gate is honestly blocked
                 is_blocked = True
                 blocked_reason = val.get('blockers', ['Blocked by validation'])[0] if val.get('blockers') else 'Step status blocked'

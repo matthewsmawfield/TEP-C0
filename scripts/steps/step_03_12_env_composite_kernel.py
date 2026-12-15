@@ -1539,5 +1539,13 @@ def _nested_two_channel(fit, X_amb, x_depth, prior_wid, nlive):
     return float(r.logz[-1]), float(r.logzerr[-1])
 
 
+
+def run() -> dict:
+    """Canonical pipeline runner entry point for step_03_12_env_composite_kernel."""
+    res = main()
+    if isinstance(res, dict):
+        return res
+    return {"step": "step_03_12_env_composite_kernel", "status": "completed"}
+
 if __name__ == "__main__":
     main()

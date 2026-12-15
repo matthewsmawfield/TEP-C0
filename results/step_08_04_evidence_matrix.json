@@ -10,7 +10,7 @@
       "tep_explanation": "Projection of Temporal Shear gradients along the photon path."
     },
     {
-      "numerical_anchor": "Dimensionless distance comparison (H0_ref = 70.0 km/s/Mpc); M_TEP = -19.331361874728405 vs M_LCDM = -19.33928052524433",
+      "numerical_anchor": "Dimensionless distance comparison (H0_ref = 70.0 km/s/Mpc); M_TEP = -19.331361874728405 vs M_LCDM = -19.339280529152667",
       "observable": "SN 1a Distance-Redshift",
       "status": "validated",
       "tep_explanation": "TEP matter model incorporating matter-frame effects."
@@ -22,7 +22,7 @@
       "tep_explanation": "Resolution via temporal shear effects."
     },
     {
-      "numerical_anchor": "Tolman \u0394\u03c7\u00b2: -30.85...",
+      "numerical_anchor": "DDR deviation from unity: 8.21\u03c3 (mixed-source compilation)",
       "observable": "Distance Duality (Xi_T)",
       "status": "Blocked",
       "tep_explanation": "Measurable residuals in high-z luminosity/angular diameter relations."

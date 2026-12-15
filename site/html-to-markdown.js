@@ -42,13 +42,15 @@ class HTMLToMarkdownConverter {
     }
 
     cleanInline(html) {
-        return this.decodeEntities(html)
-            .replace(/<(strong|b)[^>]*>([\s\S]*?)<\/(strong|b)>/gi, '**$2**')
-            .replace(/<(em|i)[^>]*>([\s\S]*?)<\/(em|i)>/gi, '*$2*')
-            .replace(/<code[^>]*>([\s\S]*?)<\/code>/gi, '`$1`')
-            .replace(/<sub[^>]*>([\s\S]*?)<\/sub>/gi, '<sub>$1</sub>')
-            .replace(/<sup[^>]*>([\s\S]*?)<\/sup>/gi, '<sup>$1</sup>')
-            .replace(/<\/?(?!sub|sup)[a-zA-Z][^>]*>/g, '')
+        return this.decodeEntities(
+            html
+                .replace(/<(strong|b)[^>]*>([\s\S]*?)<\/(strong|b)>/gi, '**$2**')
+                .replace(/<(em|i)[^>]*>([\s\S]*?)<\/(em|i)>/gi, '*$2*')
+                .replace(/<code[^>]*>([\s\S]*?)<\/code>/gi, '`$1`')
+                .replace(/<sub[^>]*>([\s\S]*?)<\/sub>/gi, '<sub>$1</sub>')
+                .replace(/<sup[^>]*>([\s\S]*?)<\/sup>/gi, '<sup>$1</sup>')
+                .replace(/<\/?(?!sub|sup)[a-zA-Z][^>]*>/g, '')
+        )
             .replace(/\s+/g, ' ')
             .trim();
     }
@@ -81,7 +83,7 @@ class HTMLToMarkdownConverter {
             return `\n\n@@CODE_BLOCK_${codeBlocks.length - 1}@@\n\n`;
         });
 
-        const text = this.decodeEntities(html)
+        const stripped = html
             .replace(/<table[^>]*>[\s\S]*?<\/table>/gi, (match) => this.tableToMarkdown(match))
             .replace(/<h1[^>]*>([\s\S]*?)<\/h1>/gi, '\n# $1\n\n')
             .replace(/<h2[^>]*>([\s\S]*?)<\/h2>/gi, '\n## $1\n\n')
@@ -106,7 +108,8 @@ class HTMLToMarkdownConverter {
             .replace(/<\/?section[^>]*>/gi, '\n')
             .replace(/<sub[^>]*>([\s\S]*?)<\/sub>/gi, '<sub>$1</sub>')
             .replace(/<sup[^>]*>([\s\S]*?)<\/sup>/gi, '<sup>$1</sup>')
-            .replace(/<\/?(?!sub|sup)[a-zA-Z][^>]*>/g, '')
+            .replace(/<\/?(?!sub|sup)[a-zA-Z][^>]*>/g, '');
+        const text = this.decodeEntities(stripped)
             .replace(/^[ \t]+/gm, '') // Remove leading indentation
             .replace(/[ \t]+$/gm, '')
             .replace(/\n{3,}/g, '\n\n')

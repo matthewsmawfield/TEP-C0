@@ -36,5 +36,13 @@ def run_minimize():
     updated_info, sampler = run(config)
     print_status("Minimization complete!", "SUCCESS")
     
+
+def run() -> dict:
+    """Canonical pipeline runner entry point for step_03_04_minimize."""
+    res = run_minimize()
+    if isinstance(res, dict):
+        return res
+    return {"step": "step_03_04_minimize", "status": "completed"}
+
 if __name__ == "__main__":
     run_minimize()

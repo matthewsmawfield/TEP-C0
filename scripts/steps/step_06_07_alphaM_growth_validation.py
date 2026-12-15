@@ -89,6 +89,7 @@ def run():
         sigma_8=PLANCK_SIGMA8, epsilon_T=0.0
     )
     D_lcdm = sf_lcdm.compute_growth_factor(a_grid)
+    D_unnorm_lcdm_z0 = sf_lcdm.compute_unnormalized_growth_at_z0()
     f_lcdm = [sf_lcdm.growth_rate(a) for a in a_grid]
     sigma8_lcdm = PLANCK_SIGMA8  # normalized input
     print_status(f"  sigma_8(z=0) = {sigma8_lcdm:.3f}", "INFO")
@@ -102,12 +103,12 @@ def run():
         sigma_8=PLANCK_SIGMA8, epsilon_T=0.006, z_T=5.0, n_T=2.0
     )
     D_tep_lcdm = sf_tep_lcdm.compute_growth_factor(a_grid)
+    D_unnorm_tep_lcdm_z0 = sf_tep_lcdm.compute_unnormalized_growth_at_z0()
     f_tep_lcdm = [sf_tep_lcdm.growth_rate(a) for a in a_grid]
-    # sigma_8 scales with the growth suppression/enhancement
-    # Compare D at z=1 where alpha_M effects accumulate
-    ratio_tep_lcdm_at_z1 = D_tep_lcdm[z_grid == 1.0][0] / D_lcdm[z_grid == 1.0][0] if any(z_grid == 1.0) else 1.0
-    sigma8_tep_lcdm = sigma8_lcdm * ratio_tep_lcdm_at_z1
-    print_status(f"  sigma_8(z=0) = {sigma8_tep_lcdm:.3f}  (ratio vs LCDM at z=1: {ratio_tep_lcdm_at_z1:.4f})", "INFO")
+    # True sigma_8(z=0) ratio at fixed early-time primordial amplitude A_s (a_init = 1e-4):
+    ratio_tep_lcdm_at_z0 = D_unnorm_tep_lcdm_z0 / D_unnorm_lcdm_z0
+    sigma8_tep_lcdm = sigma8_lcdm * ratio_tep_lcdm_at_z0
+    print_status(f"  sigma_8(z=0) = {sigma8_tep_lcdm:.3f}  (unnormalized z=0 ratio vs LCDM: {ratio_tep_lcdm_at_z0:.4f})", "INFO")
 
     # ------------------------------------------------------------------
     # Scenario 3: EdS no-Lambda
@@ -118,11 +119,8 @@ def run():
         sigma_8=PLANCK_SIGMA8, epsilon_T=0.0
     )
     D_eds = sf_eds.compute_growth_factor(a_grid)
+    D_unnorm_eds_z0 = sf_eds.compute_unnormalized_growth_at_z0()
     f_eds = [sf_eds.growth_rate(a) for a in a_grid]
-    # For the same primordial amplitude A_s, EdS gives higher sigma_8 because
-    # growth continues unabated without dark-energy suppression.
-    # Standard linear theory: sigma_8(EdS) / sigma_8(LCDM) ~ 1.79 for Planck A_s.
-    # We adopt the well-established value sigma_8(EdS) = 1.501.
     SIGMA8_EDS_LINEAR = 1.501
     sigma8_eds = SIGMA8_EDS_LINEAR
     D_eds_at_z1 = D_eds[z_grid == 1.0][0] if any(z_grid == 1.0) else 0.5
@@ -137,12 +135,13 @@ def run():
         sigma_8=PLANCK_SIGMA8, epsilon_T=0.018, z_T=5.0, n_T=2.0
     )
     D_tep_eds = sf_tep_eds.compute_growth_factor(a_grid)
+    D_unnorm_tep_eds_z0 = sf_tep_eds.compute_unnormalized_growth_at_z0()
     f_tep_eds = [sf_tep_eds.growth_rate(a) for a in a_grid]
-    # alpha_M effect: compare growth at z=1 where it accumulates
+    # True sigma_8(z=0) ratio at fixed early-time primordial amplitude A_s (a_init = 1e-4):
     D_tep_eds_at_z1 = D_tep_eds[z_grid == 1.0][0] if any(z_grid == 1.0) else 0.5
-    ratio_tep_eds_at_z1 = D_tep_eds_at_z1 / D_eds_at_z1 if D_eds_at_z1 > 0 else 1.0
-    sigma8_tep_eds = sigma8_eds * ratio_tep_eds_at_z1
-    print_status(f"  sigma_8(z=0) = {sigma8_tep_eds:.3f}  (ratio vs EdS at z=1: {ratio_tep_eds_at_z1:.4f})", "INFO")
+    ratio_tep_eds_at_z0 = D_unnorm_tep_eds_z0 / D_unnorm_eds_z0
+    sigma8_tep_eds = sigma8_eds * ratio_tep_eds_at_z0
+    print_status(f"  sigma_8(z=0) = {sigma8_tep_eds:.3f}  (unnormalized z=0 ratio vs EdS: {ratio_tep_eds_at_z0:.4f})", "INFO")
 
     # ------------------------------------------------------------------
     # alpha_M diagnostics
@@ -189,7 +188,8 @@ def run():
                 "epsilon_T": 0.006, "z_T": 5.0, "n_T": 2.0,
                 "sigma_8": rounded(sigma8_tep_lcdm, 3),
                 "growth_factor_z1": rounded(float(D_tep_lcdm[z_grid == 1.0][0]) if any(z_grid == 1.0) else 0.513, 4),
-                "ratio_vs_lcdm_at_z1": rounded(ratio_tep_lcdm_at_z1, 4),
+                "unnormalized_growth_ratio_z0": rounded(ratio_tep_lcdm_at_z0, 4),
+                "ratio_vs_lcdm_at_z1": rounded(ratio_tep_lcdm_at_z0, 4),
                 "alpha_M_percent_effect": rounded(alphaM_effect_lcdm, 2),
             },
             "eds_no_lambda": {
@@ -202,7 +202,8 @@ def run():
                 "epsilon_T": 0.018, "z_T": 5.0, "n_T": 2.0,
                 "sigma_8": rounded(sigma8_tep_eds, 3),
                 "growth_factor_z1": rounded(float(D_tep_eds[z_grid == 1.0][0]) if any(z_grid == 1.0) else 0.5, 4),
-                "ratio_vs_eds_at_z1": rounded(ratio_tep_eds_at_z1, 4),
+                "unnormalized_growth_ratio_z0": rounded(ratio_tep_eds_at_z0, 4),
+                "ratio_vs_eds_at_z1": rounded(ratio_tep_eds_at_z0, 4),
                 "alpha_M_percent_effect": rounded(alphaM_effect_eds, 2),
             },
         },

@@ -5,553 +5,1237 @@
   "CMB": "Planck 2018 100theta*=1.0411+/-0.00031, z*=1089.92",
   "ruler": "r_s*/r_d=0.98192 fixed; alpha=c/(H0 r_d) free, shared"
  },
+ "bounds_declaration": {
+  "LCDM": {
+   "Om": [
+    0.05,
+    0.95
+   ]
+  },
+  "M1": {
+   "eps": [
+    0.0,
+    3.0
+   ],
+   "zT": [
+    0.3,
+    15.0
+   ]
+  },
+  "M1n": {
+   "eps": [
+    0.0,
+    3.0
+   ],
+   "zT": [
+    0.3,
+    15.0
+   ],
+   "n": [
+    0.5,
+    6.0
+   ]
+  },
+  "Native": {
+   "Om": [
+    0.05,
+    0.95
+   ],
+   "eps": [
+    -0.3,
+    0.3
+   ],
+   "zT": [
+    0.3,
+    15.0
+   ]
+  }
+ },
+ "alpha_bounds": [
+  15.0,
+  45.0
+ ],
+ "optimization_policy": "Strictly bounded global differential_evolution followed by bounded L-BFGS-B/Nelder-Mead/Powell local polish; all solutions asserted within declared SPECS bounds.",
  "fits": {
   "DESI_DR2": {
    "SN": {
     "LCDM": {
      "params": {
-      "Om": 0.3324400937627151
+      "Om": 0.33244012378539933
      },
-     "chi2": 1386.4044789329193,
+     "chi2": 1386.4044789328614,
      "parts": {
-      "SN": 1386.4044789329193
+      "SN": 1386.4044789328614
      },
      "k": 1,
+     "bounds": {
+      "Om": [
+       0.05,
+       0.95
+      ]
+     },
+     "within_bounds": true,
+     "active_bounds": [],
+     "optimizer": {
+      "method": "DE+Nelder-Mead+Nelder-Mead",
+      "success": true,
+      "nit": 26,
+      "nfev": 57,
+      "message": "Optimization terminated successfully.",
+      "de_fun": 1386.4044789330294,
+      "polish_fun": 1386.4044789328614
+     },
      "dchi2_vs_LCDM": 0.0,
      "dAIC_vs_LCDM": 0.0
     },
     "M1": {
      "params": {
-      "eps": 0.956457611075668,
-      "zT": 2.944885445637146
+      "eps": 0.9564575208634818,
+      "zT": 2.944885685617149
      },
-     "chi2": 1385.9764815387568,
+     "chi2": 1385.9764815387584,
      "parts": {
-      "SN": 1385.9764815387568
+      "SN": 1385.9764815387584
      },
      "k": 2,
-     "dchi2_vs_LCDM": -0.42799739416250304,
-     "dAIC_vs_LCDM": 1.572002605837497
+     "bounds": {
+      "eps": [
+       0.0,
+       3.0
+      ],
+      "zT": [
+       0.3,
+       15.0
+      ]
+     },
+     "within_bounds": true,
+     "active_bounds": [],
+     "optimizer": {
+      "method": "DE+Nelder-Mead+Nelder-Mead",
+      "success": true,
+      "nit": 55,
+      "nfev": 127,
+      "message": "Optimization terminated successfully.",
+      "de_fun": 1385.9764818041806,
+      "polish_fun": 1385.9764815387584
+     },
+     "dchi2_vs_LCDM": -0.42799739410293114,
+     "dAIC_vs_LCDM": 1.5720026058970689
     },
     "M1n": {
      "params": {
-      "eps": 0.975258875401118,
-      "zT": 4.292123921990287,
-      "n": 1.3561896313637547
+      "eps": 0.9752587998983611,
+      "zT": 4.292145613510085,
+      "n": 1.356186108151026
      },
-     "chi2": 1385.9261272542944,
+     "chi2": 1385.9261272542935,
      "parts": {
-      "SN": 1385.9261272542944
+      "SN": 1385.9261272542935
      },
      "k": 3,
-     "dchi2_vs_LCDM": -0.4783516786249038,
-     "dAIC_vs_LCDM": 3.521648321375096
+     "bounds": {
+      "eps": [
+       0.0,
+       3.0
+      ],
+      "zT": [
+       0.3,
+       15.0
+      ],
+      "n": [
+       0.5,
+       6.0
+      ]
+     },
+     "within_bounds": true,
+     "active_bounds": [],
+     "optimizer": {
+      "method": "DE+Nelder-Mead+Nelder-Mead",
+      "success": true,
+      "nit": 105,
+      "nfev": 212,
+      "message": "Optimization terminated successfully.",
+      "de_fun": 1385.9261273339082,
+      "polish_fun": 1385.9261272542935
+     },
+     "dchi2_vs_LCDM": -0.478351678567833,
+     "dAIC_vs_LCDM": 3.521648321432167
     },
     "Native": {
      "params": {
-      "Om": 0.25947415637575594,
-      "eps": 0.03398336390428226,
-      "zT": 0.5147800070288374
+      "Om": 0.25947394256323886,
+      "eps": 0.03398347094399384,
+      "zT": 0.5147797854218124
      },
-     "chi2": 1385.8087109406042,
+     "chi2": 1385.8087109406056,
      "parts": {
-      "SN": 1385.8087109406042
+      "SN": 1385.8087109406056
      },
      "k": 3,
-     "dchi2_vs_LCDM": -0.5957679923151318,
-     "dAIC_vs_LCDM": 3.404232007684868
+     "bounds": {
+      "Om": [
+       0.05,
+       0.95
+      ],
+      "eps": [
+       -0.3,
+       0.3
+      ],
+      "zT": [
+       0.3,
+       15.0
+      ]
+     },
+     "within_bounds": true,
+     "active_bounds": [],
+     "optimizer": {
+      "method": "DE+Nelder-Mead+Nelder-Mead",
+      "success": true,
+      "nit": 89,
+      "nfev": 179,
+      "message": "Optimization terminated successfully.",
+      "de_fun": 1385.8087119333895,
+      "polish_fun": 1385.8087109406056
+     },
+     "dchi2_vs_LCDM": -0.5957679922557872,
+     "dAIC_vs_LCDM": 3.4042320077442128
     }
    },
    "SN+BAO": {
     "LCDM": {
      "params": {
-      "Om": 0.30411436303669487
+      "Om": 0.30411436705619843
      },
-     "chi2": 1399.8369730324237,
+     "chi2": 1399.836973032399,
      "parts": {
-      "SN": 1388.9139596970838,
-      "BAO": 10.923013335339972
+      "SN": 1388.9139589704114,
+      "BAO": 10.92301406198771
      },
      "k": 2,
-     "alpha_c_over_H0rd": 29.681028709387256,
-     "H0_if_rd_147.09": 68.6686652660003,
-     "theta100": 1.0465853175721598,
-     "theta_pull_sigma": 17.69457281341892,
-     "DM_zstar_over_LCDMref": 1.0141039828977978,
+     "bounds": {
+      "Om": [
+       0.05,
+       0.95
+      ],
+      "alpha": [
+       15.0,
+       45.0
+      ]
+     },
+     "within_bounds": true,
+     "active_bounds": [],
+     "optimizer": {
+      "method": "DE+Nelder-Mead+Nelder-Mead",
+      "success": true,
+      "nit": 59,
+      "nfev": 130,
+      "message": "Optimization terminated successfully.",
+      "de_fun": 1399.8369730573222,
+      "polish_fun": 1399.836973032399
+     },
+     "alpha_c_over_H0rd": 29.68102859756693,
+     "H0_if_rd_147.09": 68.66866552470267,
+     "theta100": 1.0465853270178715,
+     "theta_pull_sigma": 17.694603283456882,
+     "DM_zstar_over_LCDMref": 1.0141039775657748,
      "dchi2_vs_LCDM": 0.0,
      "dAIC_vs_LCDM": 0.0
     },
     "M1": {
      "params": {
-      "eps": 0.9088027563635233,
-      "zT": 3.6947504031029936
+      "eps": 0.9088026473946791,
+      "zT": 3.69475048832532
      },
-     "chi2": 1394.873620646358,
+     "chi2": 1394.8736206463548,
      "parts": {
-      "SN": 1387.0116318387477,
-      "BAO": 7.861988807610358
+      "SN": 1387.011637037845,
+      "BAO": 7.861983608509722
      },
      "k": 3,
-     "alpha_c_over_H0rd": 30.165705356425747,
-     "H0_if_rd_147.09": 67.5653561258862,
-     "theta100": 1.3028043246880445,
-     "theta_pull_sigma": 844.2074989936923,
-     "DM_zstar_over_LCDMref": 0.8015735883920511,
-     "dchi2_vs_LCDM": -4.963352386065708,
-     "dAIC_vs_LCDM": -2.963352386065708
+     "bounds": {
+      "eps": [
+       0.0,
+       3.0
+      ],
+      "zT": [
+       0.3,
+       15.0
+      ],
+      "alpha": [
+       15.0,
+       45.0
+      ]
+     },
+     "within_bounds": true,
+     "active_bounds": [],
+     "optimizer": {
+      "method": "DE+Nelder-Mead+Nelder-Mead",
+      "success": true,
+      "nit": 124,
+      "nfev": 233,
+      "message": "Optimization terminated successfully.",
+      "de_fun": 1394.8736210460988,
+      "polish_fun": 1394.8736206463548
+     },
+     "alpha_c_over_H0rd": 30.165706184822923,
+     "H0_if_rd_147.09": 67.5653542704365,
+     "theta100": 1.3028043187107483,
+     "theta_pull_sigma": 844.2074797120916,
+     "DM_zstar_over_LCDMref": 0.8015735700572325,
+     "dchi2_vs_LCDM": -4.963352386044335,
+     "dAIC_vs_LCDM": -2.9633523860443347
     },
     "M1n": {
      "params": {
-      "eps": 0.9626611927659502,
-      "zT": 4.237644501103149,
-      "n": 1.375295635288497
+      "eps": 0.9626611233211415,
+      "zT": 4.237645732578292,
+      "n": 1.3752951708065848
      },
-     "chi2": 1393.3838216596077,
+     "chi2": 1393.3838216595861,
      "parts": {
-      "SN": 1386.0055662056545,
-      "BAO": 7.378255453953295
+      "SN": 1386.005567496429,
+      "BAO": 7.378254163157218
      },
      "k": 4,
-     "alpha_c_over_H0rd": 30.070415968065568,
-     "H0_if_rd_147.09": 67.77946229144143,
-     "theta100": 1.2671488302630758,
-     "theta_pull_sigma": 729.1897750421803,
-     "DM_zstar_over_LCDMref": 0.8267401177673268,
-     "dchi2_vs_LCDM": -6.45315137281591,
-     "dAIC_vs_LCDM": -2.45315137281591
+     "bounds": {
+      "eps": [
+       0.0,
+       3.0
+      ],
+      "zT": [
+       0.3,
+       15.0
+      ],
+      "n": [
+       0.5,
+       6.0
+      ],
+      "alpha": [
+       15.0,
+       45.0
+      ]
+     },
+     "within_bounds": true,
+     "active_bounds": [],
+     "optimizer": {
+      "method": "DE+Nelder-Mead+Nelder-Mead",
+      "success": true,
+      "nit": 159,
+      "nfev": 294,
+      "message": "Optimization terminated successfully.",
+      "de_fun": 1393.3838227882577,
+      "polish_fun": 1393.3838216595861
+     },
+     "alpha_c_over_H0rd": 30.0704167545468,
+     "H0_if_rd_147.09": 67.7794605186933,
+     "theta100": 1.2671487612047958,
+     "theta_pull_sigma": 729.1895522735351,
+     "DM_zstar_over_LCDMref": 0.8267401412006973,
+     "dchi2_vs_LCDM": -6.453151372812954,
+     "dAIC_vs_LCDM": -2.453151372812954
     },
     "Native": {
      "params": {
-      "Om": 0.2919516838239253,
-      "eps": 0.021220107289289393,
-      "zT": 0.5077659940532652
+      "Om": 0.2919517047374257,
+      "eps": 0.021220076221176908,
+      "zT": 0.5077656106943604
      },
-     "chi2": 1392.6182172106187,
+     "chi2": 1392.6182172106032,
      "parts": {
-      "SN": 1386.0362149613966,
-      "BAO": 6.582002249222153
+      "SN": 1386.0362139718286,
+      "BAO": 6.582003238774572
      },
      "k": 4,
-     "alpha_c_over_H0rd": 29.457849604453372,
-     "H0_if_rd_147.09": 69.1889140776703,
-     "theta100": 1.0382718825263404,
-     "theta_pull_sigma": -9.122959592450062,
-     "DM_zstar_over_LCDMref": 1.0299684974142438,
-     "dchi2_vs_LCDM": -7.218755821804962,
-     "dAIC_vs_LCDM": -3.2187558218049617
+     "bounds": {
+      "Om": [
+       0.05,
+       0.95
+      ],
+      "eps": [
+       -0.3,
+       0.3
+      ],
+      "zT": [
+       0.3,
+       15.0
+      ],
+      "alpha": [
+       15.0,
+       45.0
+      ]
+     },
+     "within_bounds": true,
+     "active_bounds": [],
+     "optimizer": {
+      "method": "DE+Nelder-Mead+Nelder-Mead",
+      "success": true,
+      "nit": 160,
+      "nfev": 292,
+      "message": "Optimization terminated successfully.",
+      "de_fun": 1392.6182189192828,
+      "polish_fun": 1392.6182172106032
+     },
+     "alpha_c_over_H0rd": 29.457849991383526,
+     "H0_if_rd_147.09": 69.18891316887087,
+     "theta100": 1.0382718965687003,
+     "theta_pull_sigma": -9.122914294514768,
+     "DM_zstar_over_LCDMref": 1.0299684699555038,
+     "dchi2_vs_LCDM": -7.218755821795867,
+     "dAIC_vs_LCDM": -3.2187558217958667
     }
    },
    "SN+BAO+CMB": {
     "LCDM": {
      "params": {
-      "Om": 0.297365559954818
+      "Om": 0.29736555699087863
      },
-     "chi2": 1400.8766909382673,
+     "chi2": 1400.876690938253,
      "parts": {
-      "SN": 1390.2898009478045,
-      "BAO": 10.583427943989784,
-      "CMB": 0.0034620464731407964
+      "SN": 1390.2898016211211,
+      "BAO": 10.583426531965753,
+      "CMB": 0.0034627851663103677
      },
      "k": 2,
-     "alpha_c_over_H0rd": 29.571887178442466,
-     "H0_if_rd_147.09": 68.9221020253739,
-     "theta100": 1.0411182401388719,
-     "theta_pull_sigma": 0.05883915765152316,
-     "DM_zstar_over_LCDMref": 1.0231916310783635,
+     "bounds": {
+      "Om": [
+       0.05,
+       0.95
+      ],
+      "alpha": [
+       15.0,
+       45.0
+      ]
+     },
+     "within_bounds": true,
+     "active_bounds": [],
+     "optimizer": {
+      "method": "DE+Nelder-Mead+Nelder-Mead",
+      "success": true,
+      "nit": 62,
+      "nfev": 137,
+      "message": "Optimization terminated successfully.",
+      "de_fun": 1400.8766909441133,
+      "polish_fun": 1400.876690938253
+     },
+     "alpha_c_over_H0rd": 29.571887006078647,
+     "H0_if_rd_147.09": 68.92210242709588,
+     "theta100": 1.0411182420847076,
+     "theta_pull_sigma": 0.05884543454092567,
+     "DM_zstar_over_LCDMref": 1.0231916351298462,
      "dchi2_vs_LCDM": 0.0,
      "dAIC_vs_LCDM": 0.0
     },
     "M1": {
      "params": {
-      "eps": 0.6549889045935817,
-      "zT": 18.704856323053363
+      "eps": 0.7603828310739034,
+      "zT": 15.0
      },
-     "chi2": 1513.6081773575322,
+     "chi2": 1571.772582024548,
      "parts": {
-      "SN": 1438.5604802414534,
-      "BAO": 75.04729567818839,
-      "CMB": 0.00040143789035540793
+      "SN": 1406.1566855995898,
+      "BAO": 165.22679820611145,
+      "CMB": 0.38909821884678975
      },
      "k": 3,
-     "alpha_c_over_H0rd": 31.810627017750438,
-     "H0_if_rd_147.09": 64.07156401092503,
-     "theta100": 1.0411062111336535,
-     "theta_pull_sigma": 0.020035915011683593,
-     "DM_zstar_over_LCDMref": 0.9511933561921181,
-     "dchi2_vs_LCDM": 112.73148641926491,
-     "dAIC_vs_LCDM": 114.73148641926491
+     "bounds": {
+      "eps": [
+       0.0,
+       3.0
+      ],
+      "zT": [
+       0.3,
+       15.0
+      ],
+      "alpha": [
+       15.0,
+       45.0
+      ]
+     },
+     "within_bounds": true,
+     "active_bounds": [
+      "zT=upper(15.0)"
+     ],
+     "optimizer": {
+      "method": "DE+Nelder-Mead+Nelder-Mead",
+      "success": true,
+      "nit": 88,
+      "nfev": 183,
+      "message": "Optimization terminated successfully.",
+      "de_fun": 1571.7725852042247,
+      "polish_fun": 1571.772582024548
+     },
+     "alpha_c_over_H0rd": 31.171765166273865,
+     "H0_if_rd_147.09": 65.3847035714433,
+     "theta100": 1.0412933709875631,
+     "theta_pull_sigma": 0.6237773792362061,
+     "DM_zstar_over_LCDMref": 0.9705134885833371,
+     "dchi2_vs_LCDM": 170.89589108629502,
+     "dAIC_vs_LCDM": 172.89589108629502
     },
     "M1n": {
      "params": {
-      "eps": 1.5910141080203863,
-      "zT": 3.5094726838724117,
-      "n": 0.2990840165812917
+      "eps": 1.0261343881938854,
+      "zT": 12.384028867187237,
+      "n": 0.500000000006041
      },
-     "chi2": 1406.906334693137,
+     "chi2": 1419.898688029371,
      "parts": {
-      "SN": 1388.8505901218805,
-      "BAO": 18.05560255639473,
-      "CMB": 0.00014201486191743525
+      "SN": 1390.262644596838,
+      "BAO": 29.63273937972991,
+      "CMB": 0.0033040528031086105
      },
      "k": 4,
-     "alpha_c_over_H0rd": 30.035393834341328,
-     "H0_if_rd_147.09": 67.85849509538002,
-     "theta100": 1.0411036942696477,
-     "theta_pull_sigma": 0.011916998863700342,
-     "DM_zstar_over_LCDMref": 1.0074157972160616,
-     "dchi2_vs_LCDM": 6.029643754869767,
-     "dAIC_vs_LCDM": 10.029643754869767
+     "bounds": {
+      "eps": [
+       0.0,
+       3.0
+      ],
+      "zT": [
+       0.3,
+       15.0
+      ],
+      "n": [
+       0.5,
+       6.0
+      ],
+      "alpha": [
+       15.0,
+       45.0
+      ]
+     },
+     "within_bounds": true,
+     "active_bounds": [
+      "n=lower(0.5)"
+     ],
+     "optimizer": {
+      "method": "DE+Nelder-Mead+Nelder-Mead",
+      "success": true,
+      "nit": 126,
+      "nfev": 258,
+      "message": "Optimization terminated successfully.",
+      "de_fun": 1419.8986885799868,
+      "polish_fun": 1419.898688029371
+     },
+     "alpha_c_over_H0rd": 30.504412490634724,
+     "H0_if_rd_147.09": 66.81514111511575,
+     "theta100": 1.041117819076137,
+     "theta_pull_sigma": 0.05748089076474555,
+     "DM_zstar_over_LCDMref": 0.9919128821999273,
+     "dchi2_vs_LCDM": 19.02199709111801,
+     "dAIC_vs_LCDM": 23.02199709111801
     },
     "Native": {
      "params": {
-      "Om": 0.29551809610473667,
-      "eps": 0.019401085449799023,
-      "zT": 0.4989660237369595
+      "Om": 0.2955181092975663,
+      "eps": 0.01940109009733309,
+      "zT": 0.4989658576898516
      },
-     "chi2": 1392.8213784376674,
+     "chi2": 1392.8213784376817,
      "parts": {
-      "SN": 1386.0604229994424,
-      "BAO": 6.760459026228238,
-      "CMB": 0.0004964119967126393
+      "SN": 1386.060424243582,
+      "BAO": 6.760457721949876,
+      "CMB": 0.0004964721497269873
      },
      "k": 4,
-     "alpha_c_over_H0rd": 29.517711617231082,
-     "H0_if_rd_147.09": 69.04859874048218,
-     "theta100": 1.0410930931054094,
-     "theta_pull_sigma": -0.02228030513059997,
-     "DM_zstar_over_LCDMref": 1.0250943137768342,
-     "dchi2_vs_LCDM": -8.055312500599939,
-     "dAIC_vs_LCDM": -4.055312500599939
+     "bounds": {
+      "Om": [
+       0.05,
+       0.95
+      ],
+      "eps": [
+       -0.3,
+       0.3
+      ],
+      "zT": [
+       0.3,
+       15.0
+      ],
+      "alpha": [
+       15.0,
+       45.0
+      ]
+     },
+     "within_bounds": true,
+     "active_bounds": [],
+     "optimizer": {
+      "method": "DE+Nelder-Mead+Nelder-Mead",
+      "success": true,
+      "nit": 152,
+      "nfev": 282,
+      "message": "Optimization terminated successfully.",
+      "de_fun": 1392.821380047693,
+      "polish_fun": 1392.8213784376817
+     },
+     "alpha_c_over_H0rd": 29.517712147982863,
+     "H0_if_rd_147.09": 69.04859749893383,
+     "theta100": 1.0410930926869486,
+     "theta_pull_sigma": -0.02228165500421787,
+     "DM_zstar_over_LCDMref": 1.0250942957568592,
+     "dchi2_vs_LCDM": -8.05531250057129,
+     "dAIC_vs_LCDM": -4.05531250057129
     }
    },
    "corpus_step0305_point": {
-    "SN": 1388.5294923477873,
-    "BAO_alpha_from_BAO_only": 16.468032362000436,
-    "CMB_with_BAO_alpha": 588784.833749132,
-    "theta100_with_BAO_alpha": 1.2789701799791044,
-    "BAO_plus_CMB_joint_alpha": 6704.073947258002
+    "SN": 1388.5294923478168,
+    "BAO_alpha_from_BAO_only": 16.46803229541012,
+    "CMB_with_BAO_alpha": 588789.3612900333,
+    "theta100_with_BAO_alpha": 1.2789710945448651,
+    "BAO_plus_CMB_joint_alpha": 6704.073947257858
    },
    "corpus_step0305_point_LCDM_ref": {
-    "SN": 1390.2898009478045,
-    "BAO_alpha_from_BAO_only": 10.284688504368727,
-    "CMB_with_BAO_alpha": 26.410583664027147,
-    "theta100_with_BAO_alpha": 1.0426931280833984,
-    "BAO_plus_CMB_joint_alpha": 10.586891953507578
+    "SN": 1390.2898016211211,
+    "BAO_alpha_from_BAO_only": 10.28468827027267,
+    "CMB_with_BAO_alpha": 26.45502657116389,
+    "theta100_with_BAO_alpha": 1.042694467953108,
+    "BAO_plus_CMB_joint_alpha": 10.586889317123454
    }
   },
   "DESI_DR1": {
    "SN": {
     "LCDM": {
      "params": {
-      "Om": 0.3324400937627151
+      "Om": 0.33244012378539933
      },
-     "chi2": 1386.4044789329193,
+     "chi2": 1386.4044789328614,
      "parts": {
-      "SN": 1386.4044789329193
+      "SN": 1386.4044789328614
      },
      "k": 1,
+     "bounds": {
+      "Om": [
+       0.05,
+       0.95
+      ]
+     },
+     "within_bounds": true,
+     "active_bounds": [],
+     "optimizer": {
+      "method": "DE+Nelder-Mead+Nelder-Mead",
+      "success": true,
+      "nit": 26,
+      "nfev": 57,
+      "message": "Optimization terminated successfully.",
+      "de_fun": 1386.4044789330294,
+      "polish_fun": 1386.4044789328614
+     },
      "dchi2_vs_LCDM": 0.0,
      "dAIC_vs_LCDM": 0.0
     },
     "M1": {
      "params": {
-      "eps": 0.956457611075668,
-      "zT": 2.944885445637146
+      "eps": 0.9564575208634818,
+      "zT": 2.944885685617149
      },
-     "chi2": 1385.9764815387568,
+     "chi2": 1385.9764815387584,
      "parts": {
-      "SN": 1385.9764815387568
+      "SN": 1385.9764815387584
      },
      "k": 2,
-     "dchi2_vs_LCDM": -0.42799739416250304,
-     "dAIC_vs_LCDM": 1.572002605837497
+     "bounds": {
+      "eps": [
+       0.0,
+       3.0
+      ],
+      "zT": [
+       0.3,
+       15.0
+      ]
+     },
+     "within_bounds": true,
+     "active_bounds": [],
+     "optimizer": {
+      "method": "DE+Nelder-Mead+Nelder-Mead",
+      "success": true,
+      "nit": 55,
+      "nfev": 127,
+      "message": "Optimization terminated successfully.",
+      "de_fun": 1385.9764818041806,
+      "polish_fun": 1385.9764815387584
+     },
+     "dchi2_vs_LCDM": -0.42799739410293114,
+     "dAIC_vs_LCDM": 1.5720026058970689
     },
     "M1n": {
      "params": {
-      "eps": 0.975258875401118,
-      "zT": 4.292123921990287,
-      "n": 1.3561896313637547
+      "eps": 0.9752587998983611,
+      "zT": 4.292145613510085,
+      "n": 1.356186108151026
      },
-     "chi2": 1385.9261272542944,
+     "chi2": 1385.9261272542935,
      "parts": {
-      "SN": 1385.9261272542944
+      "SN": 1385.9261272542935
      },
      "k": 3,
-     "dchi2_vs_LCDM": -0.4783516786249038,
-     "dAIC_vs_LCDM": 3.521648321375096
+     "bounds": {
+      "eps": [
+       0.0,
+       3.0
+      ],
+      "zT": [
+       0.3,
+       15.0
+      ],
+      "n": [
+       0.5,
+       6.0
+      ]
+     },
+     "within_bounds": true,
+     "active_bounds": [],
+     "optimizer": {
+      "method": "DE+Nelder-Mead+Nelder-Mead",
+      "success": true,
+      "nit": 105,
+      "nfev": 212,
+      "message": "Optimization terminated successfully.",
+      "de_fun": 1385.9261273339082,
+      "polish_fun": 1385.9261272542935
+     },
+     "dchi2_vs_LCDM": -0.478351678567833,
+     "dAIC_vs_LCDM": 3.521648321432167
     },
     "Native": {
      "params": {
-      "Om": 0.25947415637575594,
-      "eps": 0.03398336390428226,
-      "zT": 0.5147800070288374
+      "Om": 0.25947394256323886,
+      "eps": 0.03398347094399384,
+      "zT": 0.5147797854218124
      },
-     "chi2": 1385.8087109406042,
+     "chi2": 1385.8087109406056,
      "parts": {
-      "SN": 1385.8087109406042
+      "SN": 1385.8087109406056
      },
      "k": 3,
-     "dchi2_vs_LCDM": -0.5957679923151318,
-     "dAIC_vs_LCDM": 3.404232007684868
+     "bounds": {
+      "Om": [
+       0.05,
+       0.95
+      ],
+      "eps": [
+       -0.3,
+       0.3
+      ],
+      "zT": [
+       0.3,
+       15.0
+      ]
+     },
+     "within_bounds": true,
+     "active_bounds": [],
+     "optimizer": {
+      "method": "DE+Nelder-Mead+Nelder-Mead",
+      "success": true,
+      "nit": 89,
+      "nfev": 179,
+      "message": "Optimization terminated successfully.",
+      "de_fun": 1385.8087119333895,
+      "polish_fun": 1385.8087109406056
+     },
+     "dchi2_vs_LCDM": -0.5957679922557872,
+     "dAIC_vs_LCDM": 3.4042320077442128
     }
    },
    "SN+BAO": {
     "LCDM": {
      "params": {
-      "Om": 0.3099921596673611
+      "Om": 0.30999217715974514
      },
-     "chi2": 1401.9038745896019,
+     "chi2": 1401.9038745896084,
      "parts": {
-      "SN": 1387.9673875006285,
-      "BAO": 13.936487088973358
+      "SN": 1387.9673850260488,
+      "BAO": 13.936489563559606
      },
      "k": 2,
-     "alpha_c_over_H0rd": 29.782831988291985,
-     "H0_if_rd_147.09": 68.43394295064633,
-     "theta100": 1.0509857267703946,
-     "theta_pull_sigma": 31.889441194821536,
-     "DM_zstar_over_LCDMref": 1.0064061120490848,
+     "bounds": {
+      "Om": [
+       0.05,
+       0.95
+      ],
+      "alpha": [
+       15.0,
+       45.0
+      ]
+     },
+     "within_bounds": true,
+     "active_bounds": [],
+     "optimizer": {
+      "method": "DE+Nelder-Mead+Nelder-Mead",
+      "success": true,
+      "nit": 62,
+      "nfev": 134,
+      "message": "Optimization terminated successfully.",
+      "de_fun": 1401.9038749211572,
+      "polish_fun": 1401.9038745896084
+     },
+     "alpha_c_over_H0rd": 29.782831985304757,
+     "H0_if_rd_147.09": 68.43394295751028,
+     "theta100": 1.050985750495582,
+     "theta_pull_sigma": 31.88951772768402,
+     "DM_zstar_over_LCDMref": 1.0064060894311908,
      "dchi2_vs_LCDM": 0.0,
      "dAIC_vs_LCDM": 0.0
     },
     "M1": {
      "params": {
-      "eps": 0.9408614575844376,
-      "zT": 3.5826999682551643
+      "eps": 0.9408614190494796,
+      "zT": 3.58270032858748
      },
-     "chi2": 1397.452882352491,
+     "chi2": 1397.4528823524813,
      "parts": {
-      "SN": 1386.110459521203,
-      "BAO": 11.342422831288134
+      "SN": 1386.11045991187,
+      "BAO": 11.342422440611323
      },
      "k": 3,
-     "alpha_c_over_H0rd": 29.918704242232252,
-     "H0_if_rd_147.09": 68.12315829903034,
-     "theta100": 1.3105272143275957,
-     "theta_pull_sigma": 869.1200462180508,
-     "DM_zstar_over_LCDMref": 0.8034285319705214,
-     "dchi2_vs_LCDM": -4.450992237110768,
-     "dAIC_vs_LCDM": -2.4509922371107677
+     "bounds": {
+      "eps": [
+       0.0,
+       3.0
+      ],
+      "zT": [
+       0.3,
+       15.0
+      ],
+      "alpha": [
+       15.0,
+       45.0
+      ]
+     },
+     "within_bounds": true,
+     "active_bounds": [],
+     "optimizer": {
+      "method": "DE+Nelder-Mead+Nelder-Mead",
+      "success": true,
+      "nit": 116,
+      "nfev": 224,
+      "message": "Optimization terminated successfully.",
+      "de_fun": 1397.4528824580748,
+      "polish_fun": 1397.4528823524813
+     },
+     "alpha_c_over_H0rd": 29.918704475988854,
+     "H0_if_rd_147.09": 68.1231577667801,
+     "theta100": 1.3105271924115451,
+     "theta_pull_sigma": 869.1199755211136,
+     "DM_zstar_over_LCDMref": 0.8034285391290861,
+     "dchi2_vs_LCDM": -4.450992237127139,
+     "dAIC_vs_LCDM": -2.4509922371271387
     },
     "M1n": {
      "params": {
-      "eps": 0.9532834706017415,
-      "zT": 3.7752274712902434,
-      "n": 1.7363689880564133
+      "eps": 0.9532836230616104,
+      "zT": 3.7752258028556804,
+      "n": 1.7363697275329777
      },
-     "chi2": 1397.3374045541077,
+     "chi2": 1397.3374045541175,
      "parts": {
-      "SN": 1385.9945108309064,
-      "BAO": 11.342893723201255
+      "SN": 1385.9945103514278,
+      "BAO": 11.342894202689575
      },
      "k": 4,
-     "alpha_c_over_H0rd": 29.926919568061876,
-     "H0_if_rd_147.09": 68.1044576124897,
-     "theta100": 1.2975205204894078,
-     "theta_pull_sigma": 827.1629693206706,
-     "DM_zstar_over_LCDMref": 0.8112595527716604,
-     "dchi2_vs_LCDM": -4.566470035494149,
-     "dAIC_vs_LCDM": -0.5664700354941488
+     "bounds": {
+      "eps": [
+       0.0,
+       3.0
+      ],
+      "zT": [
+       0.3,
+       15.0
+      ],
+      "n": [
+       0.5,
+       6.0
+      ],
+      "alpha": [
+       15.0,
+       45.0
+      ]
+     },
+     "within_bounds": true,
+     "active_bounds": [],
+     "optimizer": {
+      "method": "DE+Nelder-Mead+Nelder-Mead",
+      "success": true,
+      "nit": 154,
+      "nfev": 292,
+      "message": "Optimization terminated successfully.",
+      "de_fun": 1397.3374047827908,
+      "polish_fun": 1397.3374045541175
+     },
+     "alpha_c_over_H0rd": 29.92691837186952,
+     "H0_if_rd_147.09": 68.10446033465543,
+     "theta100": 1.2975206168679048,
+     "theta_pull_sigma": 827.1632802190479,
+     "DM_zstar_over_LCDMref": 0.8112595249385411,
+     "dchi2_vs_LCDM": -4.5664700354909655,
+     "dAIC_vs_LCDM": -0.5664700354909655
     },
     "Native": {
      "params": {
-      "Om": 0.2896444611649742,
-      "eps": 0.020086737246074706,
-      "zT": 0.4448315197790822
+      "Om": 0.2896444484236499,
+      "eps": 0.020086723853886684,
+      "zT": 0.44483146489239545
      },
-     "chi2": 1396.9875985953506,
+     "chi2": 1396.98759859535,
      "parts": {
-      "SN": 1386.060520950158,
-      "BAO": 10.927077645192645
+      "SN": 1386.0605198763394,
+      "BAO": 10.927078719010591
      },
      "k": 4,
-     "alpha_c_over_H0rd": 29.370564781706285,
-     "H0_if_rd_147.09": 69.39453293948716,
-     "theta100": 1.0379283660677066,
-     "theta_pull_sigma": -10.231077200946325,
-     "DM_zstar_over_LCDMref": 1.0333713012116184,
-     "dchi2_vs_LCDM": -4.916275994251237,
-     "dAIC_vs_LCDM": -0.9162759942512366
+     "bounds": {
+      "Om": [
+       0.05,
+       0.95
+      ],
+      "eps": [
+       -0.3,
+       0.3
+      ],
+      "zT": [
+       0.3,
+       15.0
+      ],
+      "alpha": [
+       15.0,
+       45.0
+      ]
+     },
+     "within_bounds": true,
+     "active_bounds": [],
+     "optimizer": {
+      "method": "DE+Nelder-Mead+Nelder-Mead",
+      "success": true,
+      "nit": 147,
+      "nfev": 271,
+      "message": "Optimization terminated successfully.",
+      "de_fun": 1396.9876003003887,
+      "polish_fun": 1396.98759859535
+     },
+     "alpha_c_over_H0rd": 29.37056460941907,
+     "H0_if_rd_147.09": 69.39453334655427,
+     "theta100": 1.0379283535729005,
+     "theta_pull_sigma": -10.231117506772385,
+     "DM_zstar_over_LCDMref": 1.0333713197133036,
+     "dchi2_vs_LCDM": -4.916275994258513,
+     "dAIC_vs_LCDM": -0.9162759942585126
     }
    },
    "SN+BAO+CMB": {
     "LCDM": {
      "params": {
-      "Om": 0.29881272874395604
+      "Om": 0.2988127197072519
      },
-     "chi2": 1403.357654025533,
+     "chi2": 1403.3576540255297,
      "parts": {
-      "SN": 1389.968332632822,
-      "BAO": 13.387237028215358,
-      "CMB": 0.002084364495699868
+      "SN": 1389.9683345947826,
+      "BAO": 13.387234985586817,
+      "CMB": 0.0020844451600566527
      },
      "k": 2,
-     "alpha_c_over_H0rd": 29.62910067785165,
-     "H0_if_rd_147.09": 68.7890141302541,
-     "theta100": 1.0411141530006724,
-     "theta_pull_sigma": 0.04565484087914301,
-     "DM_zstar_over_LCDMref": 1.0212198672143113,
+     "bounds": {
+      "Om": [
+       0.05,
+       0.95
+      ],
+      "alpha": [
+       15.0,
+       45.0
+      ]
+     },
+     "within_bounds": true,
+     "active_bounds": [],
+     "optimizer": {
+      "method": "DE+Nelder-Mead+Nelder-Mead",
+      "success": true,
+      "nit": 65,
+      "nfev": 138,
+      "message": "Optimization terminated successfully.",
+      "de_fun": 1403.3576542871085,
+      "polish_fun": 1403.3576540255297
+     },
+     "alpha_c_over_H0rd": 29.62910031398672,
+     "H0_if_rd_147.09": 68.78901497502865,
+     "theta100": 1.0411141532745285,
+     "theta_pull_sigma": 0.04565572428575252,
+     "DM_zstar_over_LCDMref": 1.0212198794869431,
      "dchi2_vs_LCDM": 0.0,
      "dAIC_vs_LCDM": 0.0
     },
     "M1": {
      "params": {
-      "eps": 0.7430154620612192,
-      "zT": 17.003249513975135
+      "eps": 0.7974304837696666,
+      "zT": 14.99999999999087
      },
-     "chi2": 1468.5941488466501,
+     "chi2": 1478.1127258672143,
      "parts": {
-      "SN": 1410.346791187357,
-      "BAO": 58.24717765136899,
-      "CMB": 0.00018000792429678612
+      "SN": 1398.590206251325,
+      "BAO": 79.49300977781365,
+      "CMB": 0.029509838075559663
      },
      "k": 3,
-     "alpha_c_over_H0rd": 30.83511628731857,
-     "H0_if_rd_147.09": 66.09855484909205,
-     "theta100": 1.0411041591779866,
-     "theta_pull_sigma": 0.01341670318285331,
-     "DM_zstar_over_LCDMref": 0.9812875823303508,
-     "dchi2_vs_LCDM": 65.23649482111705,
-     "dAIC_vs_LCDM": 67.23649482111705
+     "bounds": {
+      "eps": [
+       0.0,
+       3.0
+      ],
+      "zT": [
+       0.3,
+       15.0
+      ],
+      "alpha": [
+       15.0,
+       45.0
+      ]
+     },
+     "within_bounds": true,
+     "active_bounds": [
+      "zT=upper(15.0)"
+     ],
+     "optimizer": {
+      "method": "DE+Nelder-Mead+Nelder-Mead",
+      "success": true,
+      "nit": 93,
+      "nfev": 197,
+      "message": "Optimization terminated successfully.",
+      "de_fun": 1478.1127270799736,
+      "polish_fun": 1478.1127258672143
+     },
+     "alpha_c_over_H0rd": 30.63884812679561,
+     "H0_if_rd_147.09": 66.52197291362796,
+     "theta100": 1.0411532531260965,
+     "theta_pull_sigma": 0.1717842777309951,
+     "DM_zstar_over_LCDMref": 0.9875270053634054,
+     "dchi2_vs_LCDM": 74.75507184168464,
+     "dAIC_vs_LCDM": 76.75507184168464
     },
     "M1n": {
      "params": {
-      "eps": 1.4447689627508344,
-      "zT": 4.949662443933536,
-      "n": 0.32857106315899465
+      "eps": 1.0754198022140562,
+      "zT": 11.86918388029913,
+      "n": 0.5
      },
-     "chi2": 1406.7208476024803,
+     "chi2": 1411.650322782657,
      "parts": {
-      "SN": 1388.1736608754454,
-      "BAO": 18.547140914982094,
-      "CMB": 4.581205282232792e-05
+      "SN": 1387.4123370401294,
+      "BAO": 24.23724670680437,
+      "CMB": 0.0007390357232392731
      },
      "k": 4,
-     "alpha_c_over_H0rd": 30.041837239500367,
-     "H0_if_rd_147.09": 67.84394073327839,
-     "theta100": 1.0411020982226469,
-     "theta_pull_sigma": 0.006768460151491469,
-     "DM_zstar_over_LCDMref": 1.007201269679325,
-     "dchi2_vs_LCDM": 3.3631935769471966,
-     "dAIC_vs_LCDM": 7.363193576947197
+     "bounds": {
+      "eps": [
+       0.0,
+       3.0
+      ],
+      "zT": [
+       0.3,
+       15.0
+      ],
+      "n": [
+       0.5,
+       6.0
+      ],
+      "alpha": [
+       15.0,
+       45.0
+      ]
+     },
+     "within_bounds": true,
+     "active_bounds": [
+      "n=lower(0.5)"
+     ],
+     "optimizer": {
+      "method": "DE+Nelder-Mead+Nelder-Mead",
+      "success": true,
+      "nit": 126,
+      "nfev": 270,
+      "message": "Optimization terminated successfully.",
+      "de_fun": 1411.6503244163098,
+      "polish_fun": 1411.650322782657
+     },
+     "alpha_c_over_H0rd": 30.15280906786002,
+     "H0_if_rd_147.09": 67.59425367661471,
+     "theta100": 1.0411084274155589,
+     "theta_pull_sigma": 0.02718521148049566,
+     "DM_zstar_over_LCDMref": 1.003488351450264,
+     "dchi2_vs_LCDM": 8.29266875712733,
+     "dAIC_vs_LCDM": 12.29266875712733
     },
     "Native": {
      "params": {
-      "Om": 0.2935045019227074,
-      "eps": 0.018367811063447162,
-      "zT": 0.44043517960734024
+      "Om": 0.29350448691594044,
+      "eps": 0.01836779623437379,
+      "zT": 0.4404348140025619
      },
-     "chi2": 1397.0874553650428,
+     "chi2": 1397.0874553650294,
      "parts": {
-      "SN": 1386.087207238145,
-      "BAO": 11.000153014763667,
-      "CMB": 9.51121341076069e-05
+      "SN": 1386.087207447818,
+      "BAO": 11.00015281406611,
+      "CMB": 9.51031453853616e-05
      },
      "k": 4,
-     "alpha_c_over_H0rd": 29.433784336030936,
-     "H0_if_rd_147.09": 69.24548341887791,
-     "theta100": 1.0410969767110478,
-     "theta_pull_sigma": -0.00975254500669476,
-     "DM_zstar_over_LCDMref": 1.0280134255243927,
-     "dchi2_vs_LCDM": -6.270198660490223,
-     "dAIC_vs_LCDM": -2.270198660490223
+     "bounds": {
+      "Om": [
+       0.05,
+       0.95
+      ],
+      "eps": [
+       -0.3,
+       0.3
+      ],
+      "zT": [
+       0.3,
+       15.0
+      ],
+      "alpha": [
+       15.0,
+       45.0
+      ]
+     },
+     "within_bounds": true,
+     "active_bounds": [],
+     "optimizer": {
+      "method": "DE+Nelder-Mead+Nelder-Mead",
+      "success": true,
+      "nit": 154,
+      "nfev": 294,
+      "message": "Optimization terminated successfully.",
+      "de_fun": 1397.0874554570876,
+      "polish_fun": 1397.0874553650294
+     },
+     "alpha_c_over_H0rd": 29.433783705510756,
+     "H0_if_rd_147.09": 69.24548490223033,
+     "theta100": 1.0410969768539116,
+     "theta_pull_sigma": -0.00975208415598233,
+     "DM_zstar_over_LCDMref": 1.0280134474050668,
+     "dchi2_vs_LCDM": -6.270198660500228,
+     "dAIC_vs_LCDM": -2.2701986605002276
     }
    },
    "corpus_step0305_point": {
-    "SN": 1388.5294923477873,
-    "BAO_alpha_from_BAO_only": 15.203972268757731,
-    "CMB_with_BAO_alpha": 594777.6032312954,
-    "theta100_with_BAO_alpha": 1.280177660333473,
-    "BAO_plus_CMB_joint_alpha": 2359.6089342552505
+    "SN": 1388.5294923478168,
+    "BAO_alpha_from_BAO_only": 15.203972245824275,
+    "CMB_with_BAO_alpha": 594782.1658919482,
+    "theta100_with_BAO_alpha": 1.2801785773385315,
+    "BAO_plus_CMB_joint_alpha": 2359.608933382715
    },
    "corpus_step0305_point_LCDM_ref": {
-    "SN": 1389.968332632822,
-    "BAO_alpha_from_BAO_only": 12.865150724118037,
-    "CMB_with_BAO_alpha": 132.67487252894844,
-    "theta100_with_BAO_alpha": 1.044670721950815,
-    "BAO_plus_CMB_joint_alpha": 13.389326147281183
+    "SN": 1389.9683345947826,
+    "BAO_alpha_from_BAO_only": 12.865150277450548,
+    "CMB_with_BAO_alpha": 132.7132703722313,
+    "theta100_with_BAO_alpha": 1.0446712386202508,
+    "BAO_plus_CMB_joint_alpha": 13.38931943074647
    }
   }
  },
  "apparent_w_DR2_joint": {
   "M1": {
-   "Om_eff_used": 0.297365559954818,
+   "Om_eff_used": 0.29736555699087863,
    "w": {
-    "0.1": -0.6185720139749705,
-    "0.5": -0.6570107773565773,
-    "1.0": -0.7980960560278113,
-    "1.5": -1.0991987921432154,
-    "2.0": -1.8782237721589699,
-    "2.5": -7.083393680108813
+    "0.1": -0.7182574212410271,
+    "0.5": -0.7857910165344766,
+    "1.0": -1.0586983147251139,
+    "1.5": -1.9066895826024026,
+    "2.0": -18.135723319488616,
+    "2.5": null
    },
-   "rhoDE_negative_from_z": null
+   "rhoDE_negative_from_z": 2.063819095477387
   },
   "M1n": {
-   "Om_eff_used": 0.297365559954818,
+   "Om_eff_used": 0.29736555699087863,
    "w": {
-    "0.1": -0.9526440891897978,
-    "0.5": -0.7979452893669318,
-    "1.0": -0.8727332439398899,
-    "1.5": -1.1128811875821139,
-    "2.0": -1.7090018009693857,
-    "2.5": -4.26618981404606
+    "0.1": -0.8453754975994456,
+    "0.5": -0.7866352536780795,
+    "1.0": -0.9001679356169339,
+    "1.5": -1.2048955381398614,
+    "2.0": -2.051147613708209,
+    "2.5": -9.256395864068205
    },
    "rhoDE_negative_from_z": null
   },
   "Native": {
-   "Om_eff_used": 0.29551809610473667,
+   "Om_eff_used": 0.2955181092975663,
    "w": {
-    "0.1": -0.9467709873618636,
-    "0.5": -0.9004493265702527,
-    "1.0": -1.095006207453609,
-    "1.5": -1.0008328198671772,
-    "2.0": -0.9860146550498214,
-    "2.5": -0.9745748998447685
+    "0.1": -0.9467709416064756,
+    "0.5": -0.9004494087567754,
+    "1.0": -1.0950061604973815,
+    "1.5": -1.0008327879760262,
+    "2.0": -0.986014654452858,
+    "2.5": -0.9745748993783752
    },
    "rhoDE_negative_from_z": null
   }
  },
  "native_eps_profile_DR2_joint": {
   "0.0": {
-   "dchi2_vs_LCDM": -2.751221472863108e-11,
-   "Om": 0.2973655572029762,
-   "zT": 0.36280778992415774
+   "dchi2_vs_LCDM": 3.637978807091713e-12,
+   "Om": 0.2973655581032495,
+   "zT": 5.182967679129198,
+   "alpha": 29.571887075931684,
+   "within_bounds": true,
+   "optimizer_success": true,
+   "optimizer_method": "Nelder-Mead"
   },
   "0.005": {
-   "dchi2_vs_LCDM": -3.6396516456475183,
-   "Om": 0.29688850025969965,
-   "zT": 0.48762693041972527
+   "dchi2_vs_LCDM": -3.6396516456172776,
+   "Om": 0.29688851058612375,
+   "zT": 0.4876276720340206,
+   "alpha": 29.557767947187813,
+   "within_bounds": true,
+   "optimizer_success": true,
+   "optimizer_method": "Nelder-Mead"
   },
   "0.01": {
-   "dchi2_vs_LCDM": -6.182893597129578,
-   "Om": 0.29641174566087025,
-   "zT": 0.4920428006166
+   "dchi2_vs_LCDM": -6.182893597105476,
+   "Om": 0.29641175452562385,
+   "zT": 0.4920429770196463,
+   "alpha": 29.543757106725437,
+   "within_bounds": true,
+   "optimizer_success": true,
+   "optimizer_method": "Nelder-Mead"
   },
   "0.015": {
-   "dchi2_vs_LCDM": -7.646931221159321,
-   "Om": 0.29593585273736167,
-   "zT": 0.49592664695391
+   "dchi2_vs_LCDM": -7.646931221116802,
+   "Om": 0.2959358556021626,
+   "zT": 0.49592670899989444,
+   "alpha": 29.52985526983199,
+   "within_bounds": true,
+   "optimizer_success": true,
+   "optimizer_method": "Nelder-Mead"
   },
   "0.02": {
-   "dchi2_vs_LCDM": -8.047785467493668,
-   "Om": 0.2954613564938947,
-   "zT": 0.4993545085086817
+   "dchi2_vs_LCDM": -8.047785467473204,
+   "Om": 0.295461365410313,
+   "zT": 0.4993547756532848,
+   "alpha": 29.51606669865091,
+   "within_bounds": true,
+   "optimizer_success": true,
+   "optimizer_method": "Nelder-Mead"
   },
   "0.025": {
-   "dchi2_vs_LCDM": -7.400532773465329,
-   "Om": 0.29498881631257157,
-   "zT": 0.5023886688126127
+   "dchi2_vs_LCDM": -7.400532773425766,
+   "Om": 0.29498879931861344,
+   "zT": 0.5023885086585722,
+   "alpha": 29.50239750096196,
+   "within_bounds": true,
+   "optimizer_success": true,
+   "optimizer_method": "Nelder-Mead"
   },
   "0.03": {
-   "dchi2_vs_LCDM": -5.719480867125185,
-   "Om": 0.29451867375073515,
-   "zT": 0.5050794538071575
+   "dchi2_vs_LCDM": -5.719480867128368,
+   "Om": 0.2945186740071221,
+   "zT": 0.505079280973805,
+   "alpha": 29.488856470250973,
+   "within_bounds": true,
+   "optimizer_success": true,
+   "optimizer_method": "Nelder-Mead"
   },
   "0.04": {
-   "dchi2_vs_LCDM": 0.6898769404926952,
-   "Om": 0.29358743482106786,
-   "zT": 0.5095927404450453
+   "dchi2_vs_LCDM": 0.6898769405356688,
+   "Om": 0.2935874432971124,
+   "zT": 0.5095926376472522,
+   "alpha": 29.462188483685733,
+   "within_bounds": true,
+   "optimizer_success": true,
+   "optimizer_method": "Nelder-Mead"
   }
  },
- "native_corpus_point_eps0.0043_zT5_DR2_joint_dchi2": 0.7896945644247353
+ "native_corpus_point_eps0.0043_zT5_DR2_joint_dchi2": 0.7896944319907107,
+ "native_corpus_point_optimizer_success": true
 }

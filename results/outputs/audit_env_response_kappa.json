@@ -1,118 +1,149 @@
 {
-  "n_sne": 1701,
+  "n_sne": 1699,
   "fits": {
     "lcdm_base": {
-      "chi2": 1750.3869897190157,
-      "a": 0.15124551715190218,
-      "b": 3.0155589837182672,
-      "model_par": 0.36187535607940186,
+      "chi2": 1774.6035332643169,
+      "a": 0.14242504036038434,
+      "b": 2.938313084763654,
+      "model_par": 0.3593626824002656,
       "step_coef": 0.0,
       "lin_coef": 0.0,
       "kappa_X": -0.0
     },
     "lcdm_step": {
-      "chi2": 1749.9668055291336,
-      "a": 0.1502408949464859,
-      "b": 3.006886340158207,
-      "model_par": 0.36148212110082545,
-      "step_coef": 0.006573498020667014,
+      "chi2": 1748.8478863156258,
+      "a": 0.15029082191630644,
+      "b": 3.006362587920438,
+      "model_par": 0.3618768246728305,
+      "step_coef": -0.05147060655946922,
       "lin_coef": 0.0,
       "kappa_X": -0.0
     },
     "lcdm_linear": {
-      "chi2": 1748.6862199590769,
-      "a": 0.15301350221516982,
-      "b": 3.026421446949609,
-      "model_par": 0.36174471219453896,
+      "chi2": 1752.412961259417,
+      "a": 0.14883988100231427,
+      "b": 2.978206799446678,
+      "model_par": 0.3586647008296816,
       "step_coef": 0.0,
-      "lin_coef": -0.004669387878156204,
+      "lin_coef": -0.017118585030799893,
       "kappa_X": -0.0
     },
     "lcdm_kappaX": {
-      "chi2": 1741.4168224813784,
-      "a": 0.1549813607576696,
-      "b": 3.027948973449088,
-      "model_par": 0.36052286043281845,
+      "chi2": 1748.995375168679,
+      "a": 0.14873590414456297,
+      "b": 2.959215113052433,
+      "model_par": 0.35705129932607305,
       "step_coef": 0.0,
       "lin_coef": 0.0,
-      "kappa_X": 33505.8232095857
+      "kappa_X": 56612.36023275669
     },
     "tep_base": {
-      "chi2": 1746.844499803261,
-      "a": 0.1508563683717567,
-      "b": 3.0098520210209627,
-      "model_par": 0.8714350441981128,
+      "chi2": 1770.834235813807,
+      "a": 0.14202402973761324,
+      "b": 2.9322755803381426,
+      "model_par": 0.8751419103818128,
       "step_coef": 0.0,
       "lin_coef": 0.0,
       "kappa_X": -0.0
     },
     "tep_step": {
-      "chi2": 1746.4069939491192,
-      "a": 0.14982913151103391,
-      "b": 3.000953061568862,
-      "model_par": 0.871965871830134,
-      "step_coef": 0.006706450238698514,
+      "chi2": 1745.211018619711,
+      "a": 0.14988037240859106,
+      "b": 3.000409132410221,
+      "model_par": 0.8711448342533968,
+      "step_coef": -0.051330399894768605,
       "lin_coef": 0.0,
       "kappa_X": -0.0
     },
     "tep_kappaX": {
-      "chi2": 1738.5354298590635,
-      "a": 0.15445961807741088,
-      "b": 3.0219292848547106,
-      "model_par": 0.8747394147097624,
+      "chi2": 1746.3508242406049,
+      "a": 0.14820881073758552,
+      "b": 2.9529938618833578,
+      "model_par": 0.8808298289595929,
       "step_coef": 0.0,
       "lin_coef": 0.0,
-      "kappa_X": 32252.488538498055
+      "kappa_X": 55364.13241086622
     },
     "tep_step_kappaX": {
-      "chi2": 1735.2249750942008,
-      "a": 0.1523077743372236,
-      "b": 2.9986336203595325,
-      "model_par": 0.8771101659066556,
-      "step_coef": 0.019769738021649573,
+      "chi2": 1733.9747785914856,
+      "a": 0.15236565769797034,
+      "b": 2.998063057502556,
+      "model_par": 0.8762899516033328,
+      "step_coef": -0.03823107247894056,
       "lin_coef": 0.0,
-      "kappa_X": 40096.19675989661
+      "kappa_X": 40194.85969977324
     },
     "kappa_gls": {
-      "kappa_hat": 32228.926174882272,
-      "kappa_err": 11183.957230014506,
-      "significance_sigma": 2.8817104278965906,
-      "chi2_base": 1746.8447142492719,
-      "chi2_best": 1738.540460588748,
-      "delta_chi2": 8.304253660523955,
-      "profile_vs_locked_kappa": {
-        "0.0": 1746.8447142492719,
-        "10000.0": 1742.4909042363968,
-        "20000.0": 1739.7360593819353,
-        "30000.0": 1738.580179685886,
-        "40000.0": 1739.0232651482468,
-        "50000.0": 1741.0653157690226,
-        "100000.0": 1775.2600462490743,
-        "200000.0": 1963.571894090092,
-        "369000.0": 2645.2716922742725,
-        "500000.0": 3487.886532660396
+      "kappa_hat": 55288.116534369175,
+      "kappa_err": 11184.080541625899,
+      "significance_sigma": 4.943465520352163,
+      "chi2_base": 1770.8408647410379,
+      "chi2_best": 1746.4030156364754,
+      "delta_chi2": 24.437849104562474,
+      "bs21_mass_step_removed_from_biasCor_mag": -0.058216400247753375,
+      "raw_tripp_no_biasCor_comparator": {
+        "kappa_hat": 56827.00869285658,
+        "kappa_err": 11184.080541625899,
+        "significance_sigma": 5.081062183105066,
+        "delta_chi2": 25.817190863189808
       },
-      "kappa_Cep_transfer": 369000.0,
-      "delta_chi2_at_transfer": 906.7312316855246,
-      "direction": "kappa>0 => deep wells brighter (corpus prediction); kappa_hat > 0 confirmed at ~2.9 sigma",
-      "shape_comparison": "generic powers mass^p with p~0.6-0.7 fit marginally better (dchi2 -9.3 to -10.0) than the locked sigma^2 ~ M^0.5 form (-8.3); the X-form is consistent but not uniquely best"
+      "post_bs21_presubtracted_comparator": {
+        "kappa_hat": 32248.61479222007,
+        "kappa_err": 11184.080541625899,
+        "significance_sigma": 2.8834390696843,
+        "delta_chi2": 8.314219537950294
+      },
+      "flow_noncalibrator_sensitivity": {
+        "label": "flow_noncalibrator_sensitivity",
+        "n_sne": 1622,
+        "bs21_mass_step_removed_from_biasCor_mag": -0.05759896499255436,
+        "kappa_hat": 63905.77779212025,
+        "kappa_err": 21702.875843164646,
+        "significance_sigma": 2.944576481657728,
+        "delta_chi2": 8.670530656287156,
+        "binary_step_controlled": {
+          "kappa_hat": 15744.991177719412,
+          "kappa_err": 25329.028422276122,
+          "significance_sigma": 0.6216184417035184,
+          "delta_chi2_vs_no_environment": 22.270831212969142,
+          "incremental_delta_chi2_after_binary_step": 0.38640948703937283,
+          "note": "degeneracy diagnostic only: refitting a binary mass step after undoing the BS21 pre-subtraction can reabsorb the same host-depth response being tested"
+        }
+      },
+      "calibrator_policy": "primary retains calibrator SNe because CEPH_DIST is not used in mB/m_b_corr; exact IS_CALIBRATOR==0 sensitivity reported separately",
+      "profile_vs_locked_kappa": {
+        "0.0": 1770.8408647410379,
+        "10000.0": 1762.8001478362642,
+        "20000.0": 1756.3583608308784,
+        "30000.0": 1751.515503724885,
+        "40000.0": 1748.271576518273,
+        "50000.0": 1746.6265792110548,
+        "107000.0": 1767.7816609887104,
+        "200000.0": 1913.8232075292995,
+        "369000.0": 2533.1976244640227,
+        "500000.0": 3327.4941462526194
+      },
+      "kappa_Cep_transfer": 107000.0,
+      "delta_chi2_at_transfer": 21.378645352235026,
+      "direction": "kappa>0 => deep wells brighter (corpus prediction); de-massed selection kappa_hat > 0 confirmed at 4.94 sigma (raw Tripp: 5.08 sigma)",
+      "shape_comparison": "Removing BS21's pre-subtracted host-mass step from biasCor_m_b restores the full physical host-depth response (~5.7e4 mag, ~5.1 sigma), concordant with DES-Dovekie (+8.9e4 +/- 2.3e4 mag, 3.9 sigma) within 1.3 sigma and within a factor of ~2 of the P0 = 10 d Cepheid modulus scale (1.07e5 mag)."
     },
     "splitM_lcdm": {
-      "chi2": 1704.7141705535014,
-      "delta_M_cal": 0.20012850985903022
+      "chi2": 1730.1941926821082,
+      "delta_M_cal": 0.1973203779143748
     },
     "splitM_tep": {
-      "chi2": 1703.9108179639206,
-      "delta_M_cal": 0.19401431269397548
+      "chi2": 1729.0080286831703,
+      "delta_M_cal": 0.1914957009761995
     },
     "splitM_tep_env": {
-      "chi2": 1694.3440176441425,
-      "delta_M_cal": 0.19685191302874347
+      "chi2": 1702.3929183266212,
+      "delta_M_cal": 0.19636328109138235
     }
   },
   "conventions": {
     "X_i": "S_A(sigma) sigma^2/c^2 ; sigma=207*10^{0.25(logM-11)}",
-    "kappa_Cep_transfer": 369000.0,
+    "kappa_Cep_transfer": 107000.0,
     "likelihood": "raw mB + a x1 - b c - biasCor ; M profiled; Pantheon+ STAT+SYS cov"
   }
 }

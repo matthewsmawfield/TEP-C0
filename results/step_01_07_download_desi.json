@@ -1,62 +1,67 @@
 {
-  "data_sources": {
-    "desi": 2,
-    "eboss_lya": 1,
-    "eboss_qso_lya": 1
-  },
-  "ddr_constraints": [
+  "bao_constraints": [
     {
-      "D_A": 1760.1189189189188,
-      "D_A_err": 46.54054054054053,
-      "D_L": null,
-      "D_L_err": null,
-      "arxiv": "TBD",
-      "reference": "DESI Collaboration 2024 (preliminary)",
-      "source": "DESI-DR1 Lyman-\u03b1 BAO",
+      "DH_over_rs": 8.522565833956225,
+      "DH_over_rs_err": 0.17083923648082067,
+      "DM_over_rs": 39.70838281345702,
+      "DM_over_rs_err": 0.9432671561523875,
+      "D_A_err_planck_rd_Mpc": 41.66521501455096,
+      "D_A_planck_rd_Mpc": 1753.9657741836015,
+      "F_AP": 4.659205172138184,
+      "F_AP_err": 0.17562587405321756,
+      "arxiv": "2404.03001",
+      "cov_DM_DH": -0.07694771196027801,
+      "reference": "DESI Collaboration 2025, JCAP 01 (2025) 124",
+      "rho_DM_DH": -0.47750000000000004,
       "survey": "DESI-DR1",
-      "type": "Lyman-alpha",
+      "type": "Lyman-alpha GCcomb",
       "z": 2.33
     },
     {
-      "D_A": 1758.0071985602879,
-      "D_A_err": 46.48470305938812,
-      "D_L": null,
-      "D_L_err": null,
+      "DH_over_rs": 8.99,
+      "DH_over_rs_err": 0.19,
+      "DM_over_rs": 37.5,
+      "DM_over_rs_err": 1.1,
+      "D_A_err_planck_rd_Mpc": 48.52999400119976,
+      "D_A_planck_rd_Mpc": 1654.4316136772645,
+      "F_AP": 4.171301446051168,
+      "F_AP_err": 0.1801436687618185,
       "arxiv": "2004.01198",
-      "reference": "du Mas des Bourboux et al. 2020",
-      "source": "eBOSS Lyman-\u03b1 BAO",
-      "survey": "eBOSS",
-      "type": "Lyman-alpha",
+      "reference": "du Mas des Bourboux et al. 2020, ApJ 901, 153",
+      "rho_DM_DH": -0.45,
+      "survey": "eBOSS-DR16",
+      "type": "Lyman-alpha auto+cross",
       "z": 2.334
-    },
-    {
-      "D_A": 1739.1627906976744,
-      "D_A_err": 96.11162790697674,
-      "D_L": null,
-      "D_L_err": null,
-      "arxiv": "1812.02891",
-      "reference": "Blomqvist et al. 2019",
-      "source": "eBOSS Lyman-\u03b1 BAO",
-      "survey": "eBOSS",
-      "type": "QSO-Lya cross",
-      "z": 2.225
     }
   ],
-  "description": "DESI/eBOSS Lyman-\u03b1 BAO for high-z DDR test",
-  "highz_test": {
-    "n_constraints": 3,
-    "purpose": "Test TEP screening model prediction",
-    "tep_prediction_eta": "should approach unity at high z",
-    "z_range": [
-      2.0,
-      2.5
-    ]
-  },
+  "csv_file": "data/raw/ddr_constraints_highz.csv",
+  "highz_ddr_empirical_possible": false,
   "paired_constraints": [],
+  "paired_highz_sne": 0,
+  "provenance": {
+    "desi_dr1_lya_cov": {
+      "bytes": 102,
+      "downloaded_live": true,
+      "local_path": "data/raw/desi_dr1_lya/desi_2024_gaussian_bao_Lya_GCcomb_cov.txt",
+      "sha256": "f93a5d57e0039f1f8b2424f9d97cbf777000d7f293add0ecb72728ea6cfc8ae6",
+      "url": "https://raw.githubusercontent.com/CobayaSampler/bao_data/master/desi_2024_gaussian_bao_Lya_GCcomb_cov.txt"
+    },
+    "desi_dr1_lya_mean": {
+      "bytes": 98,
+      "downloaded_live": true,
+      "local_path": "data/raw/desi_dr1_lya/desi_2024_gaussian_bao_Lya_GCcomb_mean.txt",
+      "sha256": "b6894a6662ebe83a7adb1e153a87c5e13701dd8270b2472693f6b8263c4cadd6",
+      "url": "https://raw.githubusercontent.com/CobayaSampler/bao_data/master/desi_2024_gaussian_bao_Lya_GCcomb_mean.txt"
+    },
+    "eboss_dr16_lya_arxiv": "2004.01198",
+    "eboss_dr16_lya_reference": "du Mas des Bourboux et al. 2020, ApJ 901, 153"
+  },
   "status": "completed",
   "step": "step_01_07_download_desi",
   "validation": {
-    "real_data": true,
-    "sufficient_for_highz_test": true
+    "desi_dr1_downloaded": true,
+    "has_independent_highz_dl": false,
+    "note": "Official DESI DR1 Ly-alpha BAO (arXiv:2404.03001) downloaded with SHA-256 provenance and combined with published eBOSS DR16 Ly-alpha (arXiv:2004.01198). No independent luminosity-distance observations exist at z ~ 2.33, so Step 04-07 performs an r_s-independent Alcock-Paczynski F_AP = D_M/D_H geometric test rather than a model-dependent DDR substitution.",
+    "real_bao_data": true
   }
 }

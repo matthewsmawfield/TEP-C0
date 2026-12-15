@@ -7,11 +7,54 @@ spectra for downstream validation steps.
 
 from __future__ import annotations
 from dataclasses import dataclass
+import os
 from pathlib import Path
 import sys
 from typing import Any
 
 import numpy as np
+
+
+def resolve_tep_class_build(project_root: Path | None = None) -> Path | None:
+    """Locate the host-built TEP-CLASS Python extension directory dynamically.
+
+    Search order:
+      1. ``TEP_CLASS_PYTHONPATH`` environment override (if existing directory)
+      2. ``external/class/build/lib.*`` matching the active Python ``cpython-XY`` tag
+      3. Any ``external/class/build/lib.*`` directory containing a ``classy`` extension
+      4. ``external/class/python/build/lib.*`` (when built from ``external/class/python``)
+      5. ``external/class/python`` or ``external/class`` (in-place build)
+    """
+    env_override = os.environ.get("TEP_CLASS_PYTHONPATH")
+    if env_override:
+        p = Path(env_override)
+        if p.exists():
+            return p
+
+    root = project_root if project_root is not None else Path(__file__).resolve().parents[2]
+    class_root = root / "external" / "class"
+    if not class_root.exists():
+        return None
+
+    py_tag = f"cpython-{sys.version_info.major}{sys.version_info.minor}"
+    candidates: list[Path] = []
+    for build_base in (class_root / "build", class_root / "python" / "build"):
+        if build_base.is_dir():
+            libs = sorted(p for p in build_base.glob("lib.*") if p.is_dir())
+            matching = [p for p in libs if py_tag in p.name]
+            others = [p for p in libs if py_tag not in p.name]
+            candidates.extend(matching + others)
+
+    for cand in candidates:
+        if any(cand.glob("classy*.so")) or any(cand.glob("_classy*.so")) or (cand / "classy.py").exists():
+            return cand
+    if candidates:
+        return candidates[0]
+
+    for inplace in (class_root / "python", class_root):
+        if any(inplace.glob("classy*.so")) or any(inplace.glob("_classy*.so")):
+            return inplace
+    return None
 
 
 @dataclass
@@ -33,18 +76,16 @@ class CMBRun:
 
 
 def _import_classy(tep: bool = False):
-    """Import classy, preferring the built patched-CLASS engine.
+    """Import classy, preferring the host-built patched-CLASS engine.
 
     The repo build supplies both branches: with tep_mode disabled it is a
     vanilla CLASS (step_03_04 sanity-checks eps=0 -> standard d_L), so it is
     a valid LCDM reference when no system classy is installed.
     """
-    tep_build = (
-        Path(__file__).resolve().parents[2] / "external" / "class" / "build"
-        / "lib.macosx-11.1-arm64-cpython-313"
-    )
-    if tep_build.exists():
-        sys.path.insert(0, str(tep_build))
+    tep_build = resolve_tep_class_build()
+    if tep_build is not None and tep_build.exists():
+        if str(tep_build) not in sys.path:
+            sys.path.insert(0, str(tep_build))
         try:
             from classy import Class
             return Class, str(tep_build)
@@ -208,12 +249,12 @@ def resolve_cmb(
             zero_limit_ok = False
 
     research_grade = lcdm_ref is not None
+    resolved_build = resolve_tep_class_build()
     validation = {
         "class_available": True,
         "tep_class_available": tep_available,
-        "local_class_source_tep_patch_present": source_tep == str(
-            Path(__file__).resolve().parents[2] / "external" / "class" / "build"
-            / "lib.macosx-11.1-arm64-cpython-313"
+        "local_class_source_tep_patch_present": (
+            resolved_build is not None and source_tep == str(resolved_build)
         ),
         "tep_zero_limit_ok": zero_limit_ok,
         "research_grade_cmb": research_grade,

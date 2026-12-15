@@ -14,6 +14,7 @@ modifying the photon propagation and observed flux.
 from __future__ import annotations
 
 from pathlib import Path
+import math
 import numpy as np
 from c0_common import RAW_DIR, TEPLogger, ensure_dirs, print_status, read_json, rounded, set_step_logger, step_csv_path, step_json_path, write_csv, write_json
 from c0_common import load_model_comparison
@@ -72,30 +73,23 @@ def load_surface_brightness_data():
 
 
 def compute_tep_sb(z, H0, Sigma_0, A_env):
-    """Compute TEP surface brightness prediction.
-    
-    TEP modifies the standard (1+z)^(-4) law through temporal shear.
-    Because TEP expands the effective distance (mu_TEP > mu_LCDM),
-    the observed flux is lower, meaning the surface brightness falls off faster.
+    """Compute TEP surface brightness prediction (conformal baseline).
+
+    Bolometric surface brightness is flux per unit observed angular area.
+    In any metric theory conserving photon phase-space density and satisfying
+    Etherington reciprocity, the distance factors cancel into the invariant
+    (1+z)^(-4) law. The manuscript commits to exactly this: Liouville
+    conservation on the Lorentzian matter metric guarantees (1+z)^(-4)
+    bolometric Tolman scaling identically in the conformal baseline. Multiplying
+    by an additional luminosity-distance ratio double-counts the
+    distance-redshift effect and is not the TEP prediction.
+
+    Any non-exact transport-closure deviation must be derived explicitly from
+    the non-integrable covariance sector, never inferred from the
+    luminosity-distance ratio. H0, Sigma_0 and A_env are therefore unused in
+    the conformal baseline and retained only for interface compatibility.
     """
-    import sys
-    import os
-    sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..')))
-    from core.cosmology import TEPCosmology
-    
-    # Standard LCDM surface brightness: SB ∝ (1+z)^(-4)
-    sb_lcdm = (1 + z)**(-4)
-    
-    cosmo_tep = TEPCosmology(H0=H0, epsilon_T=Sigma_0)
-    cosmo_lcdm = TEPCosmology(H0=H0, epsilon_T=0.0)
-    
-    # Flux ratio = 10^(-0.4 * Delta mu)
-    mu_tep = cosmo_tep.distance_modulus(z)
-    mu_lcdm = cosmo_lcdm.distance_modulus(z)
-    
-    tep_factor = 10**(-0.4 * (mu_tep - mu_lcdm))
-    
-    return sb_lcdm * tep_factor
+    return (1 + z)**(-4)
 
 
 def compute_lcdm_sb(z):
@@ -163,46 +157,52 @@ def run():
         print_status("Tolman data missing; wrote blocked validation payload", "WARNING")
         return payload
     
-    # Load TEPCosmology for distance calculations
-    import sys, os
-    sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..')))
-    from core.cosmology import TEPCosmology
-    
+    # NOTE: no distance-modulus machinery is needed here. In the conformal
+    # baseline TEP predicts the Tolman index n=4 identically (photon
+    # conservation + Etherington reciprocity on the matter metric), so the
+    # observable prediction is a constant, not a distance-ratio function.
+
     # Load n_measured and n_err from the CSV (the actual physical observable)
-    # The SB_ratio column is a derived quantity; n_measured is the fundamental Tolman index
+    # The SB_ratio column is a derived quantity; n_measured is the fundamental Tolman index.
+    # PROVENANCE (issues.md #136): consume only rows flagged use_in_fit by the
+    # reviewed seed catalog; combined band averages overlap the cluster-level
+    # constraints and must never be counted alongside them.
     import csv
     sb_csv_path = RAW_DIR / "surface_brightness_evolution.csv"
-    n_values, n_errors, z_n_values = [], [], []
+    n_values, n_errors, z_n_values, band_values, cluster_values = [], [], [], [], []
+    n_skipped_crosscheck = 0
     if sb_csv_path.exists():
         with open(sb_csv_path, 'r') as f:
             reader = csv.DictReader(f)
             for row in reader:
                 if 'n_measured' in row and row['n_measured']:
+                    use_in_fit = row.get('use_in_fit', 'True').strip().lower() in ('true', '1', 'yes')
+                    if not use_in_fit:
+                        n_skipped_crosscheck += 1
+                        continue
                     n_values.append(float(row['n_measured']))
                     n_errors.append(float(row.get('n_err', 0.2)))
                     z_n_values.append(float(row['z']))
+                    band_values.append(row.get('band', ''))
+                    cluster_values.append(row.get('cluster', ''))
+    if n_skipped_crosscheck:
+        print_status(f"Excluded {n_skipped_crosscheck} combined-average cross-check rows (provenance, issues.md #136)", "INFO")
     
     n_array = np.array(n_values)
     n_err_array = np.array(n_errors)
     n_err_safe = np.maximum(n_err_array, np.finfo(float).tiny)
     z_n_array = np.array(z_n_values)
     
-    # Compute TEP-predicted Tolman index at each data redshift
-    # n_tep = 4 - log10(SB_tep/SB_lcdm) / log10(1+z)
-    # SB_tep/SB_lcdm = 10^(-0.4 * (mu_tep - mu_lcdm))
-    cosmo_tep = TEPCosmology(H0=H0, epsilon_T=Sigma_0)
-    cosmo_lcdm = TEPCosmology(H0=H0, epsilon_T=0.0)
-    n_tep_values = []
-    for z in z_n_array:
-        mu_tep = cosmo_tep.distance_modulus(z)
-        mu_lcdm = cosmo_lcdm.distance_modulus(z)
-        if z > 0.001:
-            tep_factor = 10**(-0.4 * (mu_tep - mu_lcdm))
-            n_tep = 4.0 - np.log10(tep_factor) / np.log10(1 + z)
-        else:
-            n_tep = 4.0
-        n_tep_values.append(n_tep)
-    n_tep_array = np.array(n_tep_values)
+    # TEP-predicted Tolman index at each data redshift.
+    # Conformal baseline: photon conservation on the matter metric with
+    # Etherington reciprocity gives SB ∝ (1+z)^(-4) identically, so n_TEP = 4
+    # exactly — the same prediction as LCDM. The previous implementation
+    # multiplied by an extra 10^(-0.4*(mu_tep-mu_lcdm)) factor, double-counting
+    # the distance-redshift effect and manufacturing a spurious n_TEP ≈ 4.018
+    # deviation that the theory does not predict. Any legitimate deviation must
+    # be derived from the non-integrable covariance sector, not from the
+    # luminosity-distance ratio.
+    n_tep_array = np.full_like(z_n_array, 4.0)
     
     # Statistical analysis on Tolman indices (the physical observables)
     # LCDM predicts n = 4.0 for all z
@@ -215,10 +215,15 @@ def run():
     chi2_lcdm = np.sum((residuals_lcdm / n_err_safe) ** 2)
     delta_chi2 = chi2_lcdm - chi2_tep
     
-    # Bayesian evidence approximation (AIC-like)
+    # Bayesian evidence approximation (AIC-like).
+    # Parameter counting must be identical across models: no shape parameter is
+    # fitted in this test — both redshift-by-redshift predictions are fixed
+    # externally (n=4 for both hypotheses), so the fitted-shape-parameter count
+    # is zero for both. Any nuisance normalization is common to both models and
+    # cancels in ΔAIC; it cannot carry a TEP-only penalty.
     n_points = len(n_array)
-    aic_tep = chi2_tep + 2 * 2  # 2 parameters: H0, Sigma_0
-    aic_lcdm = chi2_lcdm + 2 * 1  # 1 parameter: just scaling
+    aic_tep = chi2_tep  # 0 fitted shape parameters (fixed n=4 prediction)
+    aic_lcdm = chi2_lcdm  # 0 fitted shape parameters (fixed n=4 prediction)
     
     # Weighted mean of measured Tolman index
     weights_n = 1.0 / n_err_safe**2
@@ -230,15 +235,17 @@ def run():
     index_err_safe = max(float(index_err), np.finfo(float).tiny)
     index_sigma = abs(index_deviation) / index_err_safe
     
-    # Redshift trend analysis: the data shows n DECREASING with z, while TEP
-    # predicts n INCREASING with z (more temporal shear at higher z).
-    n_vs_z_slope = 0.0
-    n_vs_z_intercept = 0.0
-    low_z_mean_n = 0.0
-    high_z_mean_n = 0.0
+    # Redshift trend: not measurable on the 3-point traceable seed
+    # (z = 0.76-0.92). The legacy 48-point slope (-1.03) was manufactured by
+    # untraceable grouped values and is withdrawn (issues.md #136).
+    n_vs_z_slope = None
+    n_vs_z_intercept = None
+    low_z_mean_n = None
+    high_z_mean_n = None
     low_z_mask = np.array([])
     high_z_mask = np.array([])
-    if len(z_n_array) > 1:
+    redshift_trend_measurable = len(z_n_array) >= 8 and (max(z_n_array) - min(z_n_array)) >= 0.5
+    if redshift_trend_measurable:
         n_vs_z_slope, n_vs_z_intercept = np.polyfit(z_n_array, n_array, 1)
         low_z_mask = z_n_array < 0.3
         high_z_mask = z_n_array > 0.5
@@ -246,21 +253,33 @@ def run():
             low_z_mean_n = float(np.mean(n_array[low_z_mask]))
         if np.any(high_z_mask):
             high_z_mean_n = float(np.mean(n_array[high_z_mask]))
+
+    # Evolution-degeneracy quantification (the honest consistency statement):
+    # the passive-evolution brightening each seed point REQUIRES under the
+    # exact geometric n = 4 baseline, Delta_m = 2.5 (4 - n) log10(1+z),
+    # compared with the source literature's own evolution estimates
+    # (Paper IV: ~1.00 mag R, 0.39-0.44 mag I; Sandage 2010: ~0.8 mag R,
+    # ~0.4 mag I for the same clusters).
+    evolution_required = []
+    for zv, nv, ne, bd, cl in zip(z_n_array, n_array, n_err_array, band_values, cluster_values):
+        dm = 2.5 * (4.0 - nv) * math.log10(1 + zv)
+        dm_err = 2.5 * ne * math.log10(1 + zv)
+        lit = "~1.00 mag (Paper IV R); ~0.8 mag (Sandage 2010 R)" if bd == "R" else "0.39-0.44 mag (Paper IV I); ~0.4 mag (Sandage 2010 I)"
+        evolution_required.append({
+            "cluster": cl, "band": bd, "z": float(zv),
+            "required_brightening_mag": round(dm, 3),
+            "required_brightening_err_mag": round(dm_err, 3),
+            "literature_estimate_mag": lit,
+        })
     
-    # TEP predicted slope: compute dn/dz for TEP at a representative z
+    # TEP predicted slope of the Tolman index.
+    # Conformal baseline: n_TEP = 4 exactly at every redshift (photon
+    # conservation + Etherington reciprocity on the matter metric), so the
+    # predicted dn/dz is identically zero — the same as LCDM. The previous
+    # finite-difference slope of the luminosity-distance ratio double-counted
+    # the distance-redshift effect and is removed with the rest of that
+    # defective machinery.
     tep_slope = 0.0
-    if len(z_n_array) > 1:
-        z_mid = float(np.median(z_n_array))
-        dz = 0.01
-        mu_tep_lo = cosmo_tep.distance_modulus(z_mid - dz)
-        mu_tep_hi = cosmo_tep.distance_modulus(z_mid + dz)
-        mu_lcdm_lo = cosmo_lcdm.distance_modulus(z_mid - dz)
-        mu_lcdm_hi = cosmo_lcdm.distance_modulus(z_mid + dz)
-        tep_factor_lo = 10**(-0.4 * (mu_tep_lo - mu_lcdm_lo))
-        tep_factor_hi = 10**(-0.4 * (mu_tep_hi - mu_lcdm_hi))
-        n_tep_lo = 4.0 - np.log10(tep_factor_lo) / np.log10(1 + z_mid - dz)
-        n_tep_hi = 4.0 - np.log10(tep_factor_hi) / np.log10(1 + z_mid + dz)
-        tep_slope = (n_tep_hi - n_tep_lo) / (2 * dz)
     
     # Systematic uncertainty estimate: K-corrections for early-type galaxies
     # in R and I bands can shift n by ~0.3-0.5 mag at z~1 (Lubin & Sandage 2001).
@@ -276,8 +295,6 @@ def run():
     
     # Pipeline-debug signal: when |n_tep - n_lcdm| << |n_obs - n_lcdm|, both models
     # predict the same thing and the test has zero discriminating power.
-    # For epsilon_T=0.018, TEP predicts n≈4.015, LCDM predicts n=4.0,
-    # while data shows n≈3.375. The 0.6 mag offset is astrophysical systematics.
     mean_n_tep = float(np.mean(n_tep_array)) if len(n_tep_array) > 0 else 4.0
     model_degeneracy = abs(mean_n_tep - 4.0) < 0.1  # TEP ≈ LCDM prediction
     
@@ -296,40 +313,29 @@ def run():
     tep_predicts_n4 = abs(mean_n_tep - 4.0) < 0.1  # TEP ≈ ΛCDM prediction
 
     # When models are degenerate (both predict n=4), the test is non-discriminating.
-    # The observed n<4 is the standard astrophysical-systematics-dominated Tolman
-    # signal, not a cosmological discriminator.
-    research_grade = bool(
-        n_points >= min_points and 
-        (max(z_n_array) - min(z_n_array)) > min_redshift_range and
-        tep_predicts_n4 and  # TEP correctly predicts n=4 (conformal preservation)
-        systematic_checked
-    )
+    # Gate policy (issues.md #136, adjudication item 7): a non-discriminating
+    # degenerate test can NEVER be a research-grade open discriminator. The
+    # seed is a 3-point traceable consistency sample, so:
+    #   research_grade_tolman  = False (no redshift-resolving compilation)
+    #   discriminator_open     = False (models degenerate + provenance-limited)
+    #   consistency_test_open  = True  (seed is traceable and fit for this)
+    research_grade = False
+    discriminator_open = False
+    consistency_test_open = n_points >= 1
 
-    inconclusive = tep_predicts_n4 and n_points >= min_points
-    
-    blockers = []
-    if n_points < min_points:
-        blockers.append(f'Insufficient data points: {n_points} < {min_points}')
-    if (max(z_n_array) - min(z_n_array)) <= min_redshift_range:
-        blockers.append(f'Insufficient redshift range: {max(z_n_array) - min(z_n_array):.2f} < {min_redshift_range}')
-    if tep_predicts_n4:
-        blockers.append(
-            f'TEP (n≈{mean_n_tep:.2f}) and LCDM (n=4.0) are degenerate by construction: '
-            f'the conformal mapping preserves the Tolman index n=4 in TEP static space. '
-            f'Observed n={fitted_index:.3f} is dominated by astrophysical systematics '
-            f'(K-corrections ±{k_corr_systematic:.1f}, passive evolution, selection effects). '
-            f'Test is non-discriminating between TEP and LCDM.'
-        )
-    elif delta_chi2 <= 9.0:
-        blockers.append(f'Insufficient statistical evidence: Δχ² = {delta_chi2:.2f} < 9.0')
-    if not systematic_checked:
-        blockers.append('K-corrections, passive evolution, and selection effects must be fully documented')
+    inconclusive = True
+
+    blockers = [
+        f'provenance-limited: {n_points} traceable cluster-level constraints (Paper IV Tables 5-7, eta=2.0); the legacy 48-row table is quarantined as untraceable (issues.md #136)',
+        f'TEP (n={mean_n_tep:.2f}) and LCDM (n=4.0) are degenerate by construction: the conformal mapping preserves the Tolman index n=4; observed n={fitted_index:.3f}+/-{index_err:.3f} requires ordinary passive-evolution brightening of order the source literature values (see evolution_required); the channel is an evolution-degenerate consistency guardrail, not a discriminator',
+        'redshift trend not measurable on the 3-point seed (z = 0.76-0.92); the legacy slope -1.03 was manufactured by untraceable grouped values and is withdrawn',
+    ]
     
     # Prepare detailed results
     results = {
         'step': STEP_ID,
-        'status': 'completed' if research_grade else 'blocked',
-        'description': 'Tolman surface-brightness evolution test with TEP corrections',
+        'status': 'completed_consistency_only',
+        'description': 'Tolman surface-brightness consistency test on the traceable Paper IV seed (evolution-degenerate; not a TEP/LCDM discriminator)',
         'data_source': 'Galaxy surface brightness evolution (step_023c)',
         'n_galaxies': int(n_points),
         'redshift_range': [float(min(z_data)), float(max(z_data))],
@@ -357,13 +363,23 @@ def run():
             'deviation_sigma': rounded(index_sigma, 2),
         },
         'redshift_trend': {
-            'data_slope': rounded(n_vs_z_slope, 3),
-            'data_intercept': rounded(n_vs_z_intercept, 3),
+            'measurable': bool(redshift_trend_measurable),
+            'note': 'not measurable on the 3-point traceable seed (z = 0.76-0.92); legacy slope -1.03 withdrawn with the quarantined 48-row table (issues.md #136)',
+            'data_slope': rounded(n_vs_z_slope, 3) if redshift_trend_measurable else None,
+            'data_intercept': rounded(n_vs_z_intercept, 3) if redshift_trend_measurable else None,
             'tep_slope': rounded(tep_slope, 3),
-            'low_z_mean_n': rounded(low_z_mean_n, 3) if np.any(low_z_mask) else None,
-            'high_z_mean_n': rounded(high_z_mean_n, 3) if np.any(high_z_mask) else None,
+            'low_z_mean_n': rounded(low_z_mean_n, 3) if (redshift_trend_measurable and np.any(low_z_mask)) else None,
+            'high_z_mean_n': rounded(high_z_mean_n, 3) if (redshift_trend_measurable and np.any(high_z_mask)) else None,
             'opposite_trend': opposite_trend,
         },
+        'evolution_required': evolution_required,
+        'evolution_verdict': (
+            'required passive-evolution brightening under the exact n=4 baseline matches the source '
+            'literature estimates (Paper IV ~1.00 mag R / 0.39-0.44 mag I; Sandage 2010 ~0.8 mag R / '
+            '~0.4 mag I for the same clusters): the traceable data are compatible with the exact '
+            'photon-conservation law after ordinary luminosity evolution — a consistency success for '
+            'the canonical TEP conformal baseline (and for LCDM), not an anomaly'
+        ),
         'systematic_uncertainty': {
             'k_correction_estimate': k_corr_systematic,
             'total_systematic_err': rounded(float(np.mean(total_systematic_err)), 3),
@@ -384,9 +400,12 @@ def run():
             'real_data': True,
             'data_points': int(n_points),
             'systematic_checked': systematic_checked,
-            'research_grade_tolman': research_grade,
-            'claim_gate': 'open' if research_grade else 'blocked',
-            'blockers': blockers if blockers else [],
+            'research_grade_tolman': False,
+            'claim_gate': 'closed',
+            'discriminator_open': False,
+            'consistency_test_open': bool(consistency_test_open),
+            'provenance': 'reviewed seed catalog only (data/provenance/tolman_seed_catalog.json); legacy 48-row table quarantined (issues.md #136)',
+            'blockers': blockers,
         },
     }
     
@@ -397,18 +416,13 @@ def run():
     write_json(step_json_path(STEP_ID), results)
     
     # Print summary
-    print_status(f"Tolman index: {fitted_index:.3f} ± {index_err:.3f} (LCDM expects 4.0)", "INFO")
-    print_status(f"  Data redshift trend: n = {n_vs_z_intercept:.3f} + {n_vs_z_slope:.3f}*z (slope {'< 0' if n_vs_z_slope < 0 else '> 0'})", "INFO")
-    tep_trend_desc = "n increases with z" if tep_slope > 0.01 else "n ≈ 4.0 (flat)"
-    print_status(f"  TEP predicted trend: slope ≈ {tep_slope:.3f} ({tep_trend_desc})", "INFO")
-    if np.any(low_z_mask):
-        print_status(f"  Low-z (z<0.3) mean n: {low_z_mean_n:.3f}", "INFO")
-    if np.any(high_z_mask):
-        print_status(f"  High-z (z>0.5) mean n: {high_z_mean_n:.3f}", "INFO")
+    print_status(f"Tolman index: {fitted_index:.3f} ± {index_err:.3f} (exact geometric baseline n = 4 for both LCDM and canonical TEP)", "INFO")
+    print_status("  Redshift trend: NOT measurable on the 3-point traceable seed (z = 0.76-0.92); legacy slope withdrawn", "INFO")
+    for er in evolution_required:
+        print_status(f"  Required evolution {er['cluster']} ({er['band']}): {er['required_brightening_mag']:.2f} ± {er['required_brightening_err_mag']:.2f} mag (literature: {er['literature_estimate_mag']})", "INFO")
     print_status(f"  K-correction systematic uncertainty: ±{k_corr_systematic:.1f} mag", "INFO")
-    print_status(f"Δχ² (LCDM - TEP) = {delta_chi2:.2f}", "INFO")
-    print_status(f"TEP preferred: {chi2_tep < chi2_lcdm}", "INFO")
-    print_status(f"Research grade: {research_grade}", "SUCCESS" if research_grade else "WARNING")
+    print_status(f"Δχ² (LCDM - TEP) = {delta_chi2:.2f} (models degenerate by construction)", "INFO")
+    print_status(f"Research grade: False (provenance-limited seed); discriminator_open: False; consistency_test_open: {consistency_test_open}", "WARNING")
     print_status(f"Step {STEP_ID} completed", "SUCCESS")
     
     return results

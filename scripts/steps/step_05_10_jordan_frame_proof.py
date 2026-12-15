@@ -34,7 +34,7 @@ _lib_dirs = glob.glob(str(_build_dir / "lib.*"))
 if _lib_dirs:
     CLASS_BUILD_PATH_STR = str(_lib_dirs[0])
 else:
-    CLASS_BUILD_PATH_STR = str(_build_dir / "lib.macosx-11.1-arm64-cpython-313")
+    CLASS_BUILD_PATH_STR = str(_build_dir)
 CLASS_PATH = Path(CLASS_BUILD_PATH_STR)
 sys.path.insert(0, str(CLASS_PATH))
 

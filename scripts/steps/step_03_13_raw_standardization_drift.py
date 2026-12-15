@@ -229,5 +229,13 @@ def main() -> None:
     print_status(f"{STEP_ID} complete", "SUCCESS")
 
 
+
+def run() -> dict:
+    """Canonical pipeline runner entry point for step_03_13_raw_standardization_drift."""
+    res = main()
+    if isinstance(res, dict):
+        return res
+    return {"step": "step_03_13_raw_standardization_drift", "status": "completed"}
+
 if __name__ == "__main__":
     main()

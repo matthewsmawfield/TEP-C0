@@ -16,110 +16,110 @@
     "z_above_0.01": {
       "n": 1590,
       "LCDM": {
-        "chi2": 1402.9191282618867,
+        "chi2": 1402.9191282618858,
         "logZ": 836.59848645723,
-        "logZ_error": 1.6203792228559769e-12,
+        "logZ_error": 1.6135676933894555e-12,
         "parameters": {
-          "Om0": 0.3315757783330049,
-          "M": -19.351381473685944
+          "Om0": 0.33157577833064084,
+          "M": -19.3513814736867
         },
         "k": 2,
         "method": "bounded Gaussian intercept integral and adaptive shape quadrature"
       },
       "TEP": {
-        "chi2": 1402.8489969881562,
-        "logZ": 836.5574944768476,
-        "logZ_error": 4.8463378462312075e-08,
+        "chi2": 1402.848996988158,
+        "logZ": 836.557494476848,
+        "logZ_error": 4.846331416527766e-08,
         "parameters": {
-          "epsilon_shear_los": 0.9409342728111285,
-          "M": -19.34559938674709
+          "epsilon_shear_los": 0.9409342539773468,
+          "M": -19.34559938358909
         },
         "k": 2,
         "method": "bounded Gaussian intercept integral and adaptive shape quadrature"
       },
-      "delta_chi2": -0.07013127373056705,
-      "BF_vs_LCDM": 0.9598368274412605
+      "delta_chi2": -0.07013127372783856,
+      "BF_vs_LCDM": 0.9598368274415878
     },
     "z_above_0.023": {
       "n": 1371,
       "LCDM": {
-        "chi2": 1209.6956368085155,
-        "logZ": 760.8315425018397,
-        "logZ_error": 1.3883754108045624e-12,
+        "chi2": 1209.6956368085166,
+        "logZ": 760.8315425018394,
+        "logZ_error": 1.3931750765223113e-12,
         "parameters": {
-          "Om0": 0.3279775094925229,
-          "M": -19.356497092929136
+          "Om0": 0.3279775095266052,
+          "M": -19.356497092917888
         },
         "k": 2,
         "method": "bounded Gaussian intercept integral and adaptive shape quadrature"
       },
       "TEP": {
-        "chi2": 1210.4934856060704,
-        "logZ": 760.371066647947,
-        "logZ_error": 1.5424483837796554e-08,
+        "chi2": 1210.493485606071,
+        "logZ": 760.3710666479473,
+        "logZ_error": 1.542459321575459e-08,
         "parameters": {
-          "epsilon_shear_los": 0.9490278079090121,
-          "M": -19.35069614198179
+          "epsilon_shear_los": 0.9490278080577215,
+          "M": -19.35069614200744
         },
         "k": 2,
         "method": "bounded Gaussian intercept integral and adaptive shape quadrature"
       },
-      "delta_chi2": 0.7978487975549342,
-      "BF_vs_LCDM": 0.6309833181884317
+      "delta_chi2": 0.7978487975544795,
+      "BF_vs_LCDM": 0.6309833181887904
     },
     "z_above_0.05": {
       "n": 1056,
       "LCDM": {
-        "chi2": 922.5145023023643,
-        "logZ": 584.8112870150507,
-        "logZ_error": 5.1364848815674115e-08,
+        "chi2": 922.5145023023653,
+        "logZ": 584.8112870150505,
+        "logZ_error": 5.1364528252774304e-08,
         "parameters": {
-          "Om0": 0.3321639671420945,
-          "M": -19.354441596279106
+          "Om0": 0.3321639670835065,
+          "M": -19.354441596302838
         },
         "k": 2,
         "method": "bounded Gaussian intercept integral and adaptive shape quadrature"
       },
       "TEP": {
-        "chi2": 923.7752735464021,
-        "logZ": 584.1534739300645,
-        "logZ_error": 1.203827796268214e-09,
+        "chi2": 923.7752735464035,
+        "logZ": 584.1534739300641,
+        "logZ_error": 1.2038474324546955e-09,
         "parameters": {
-          "epsilon_shear_los": 0.9262763019398773,
-          "M": -19.343820330855305
+          "epsilon_shear_los": 0.9262763646609974,
+          "M": -19.34382034423039
         },
         "k": 2,
         "method": "bounded Gaussian intercept integral and adaptive shape quadrature"
       },
-      "delta_chi2": 1.2607712440377554,
-      "BF_vs_LCDM": 0.5179828812823704
+      "delta_chi2": 1.2607712440382102,
+      "BF_vs_LCDM": 0.5179828812822526
     },
     "remove_calibrators": {
       "n": 1624,
       "LCDM": {
-        "chi2": 1456.3484787979778,
-        "logZ": 813.2595777584821,
-        "logZ_error": 1.3504658781776568e-12,
+        "chi2": 1456.3484787979783,
+        "logZ": 813.2595777584818,
+        "logZ_error": 1.3391697590643846e-12,
         "parameters": {
-          "Om0": 0.33427215823301654,
-          "M": -19.352214312424294
+          "Om0": 0.334272180327185,
+          "M": -19.352214305309428
         },
         "k": 2,
         "method": "bounded Gaussian intercept integral and adaptive shape quadrature"
       },
       "TEP": {
-        "chi2": 1455.7447961752205,
-        "logZ": 813.4784856427381,
-        "logZ_error": 4.611436404586319e-08,
+        "chi2": 1455.7447961752214,
+        "logZ": 813.4784856427382,
+        "logZ_error": 4.6114625629848177e-08,
         "parameters": {
-          "epsilon_shear_los": 0.9343582432123165,
-          "M": -19.346143273276994
+          "epsilon_shear_los": 0.9343582039459305,
+          "M": -19.346143266643995
         },
         "k": 2,
         "method": "bounded Gaussian intercept integral and adaptive shape quadrature"
       },
-      "delta_chi2": -0.6036826227573329,
-      "BF_vs_LCDM": 1.244716613409479
+      "delta_chi2": -0.6036826227568781,
+      "BF_vs_LCDM": 1.244716613410045
     }
   }
 }

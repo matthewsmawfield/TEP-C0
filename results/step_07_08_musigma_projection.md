@@ -12,7 +12,7 @@ GS z_peak: Baseline_no_prior=0.668 [0.574,0.701], Baseline+LSS_no_prior=0.68 [0.
 ## eps_T profile (DR2 joint) -- z_T stays pinned near z ~ 0.5, Omega_X peak at z ~ 0.63-0.66
 | eps_T | z_T | z_peak(Omega_X) | w_X(0.3) | w_X(0.7) | dchi2 |
 |---|---|---|---|---|---|
-| 0.0 | 0.363 | n/a (LCDM limit) | -1.000 | -1.000 | -0.00 |
+| 0.0 | 5.183 | n/a (LCDM limit) | -1.000 | -1.000 | 0.00 |
 | 0.005 | 0.488 | 0.629 | -0.962 | -1.012 | -3.64 |
 | 0.01 | 0.492 | 0.635 | -0.925 | -1.022 | -6.18 |
 | 0.015 | 0.496 | 0.640 | -0.888 | -1.031 | -7.65 |
@@ -44,16 +44,17 @@ Bandpower-weighted <Sigma>_CMB = 1.019; mid-L bins 5-7 = [0.963, 0.92, 0.96]
 
 | class | g_b/g_t | recovered R | Sigma_eff=sqrt(R) |
 |---|---|---|---|
-| cluster_outskirt_R2Mpc_Mb5e13 | 5.12e-03 | 0.824 | 0.908 |
-| proto_cluster_filament_R3Mpc_Mb5e13 | 2.28e-03 | 1.474 | 1.214 |
-| group_filament+supercluster_sheet (mean) | 8.20e-04 | 3.337 | 1.827 |
+| cluster_outskirt_R2Mpc_Mb5e13 | 5.12e-03 | 2.310 | 1.520 |
+| proto_cluster_filament_R3Mpc_Mb5e13 | 2.28e-03 | 4.548 | 2.133 |
+| group_filament+supercluster_sheet (mean) | 8.20e-04 | 11.277 | 3.358 |
 
-Limber kernel-ratio projection (native TEP vs Planck LCDM Om=0.3153): Sigma_proj(DES) = 0.942, Sigma_proj(CMB) = 0.949
-Predicted <Sigma>S_8: 0.784 (DES window, +0.47 sigma vs DES-Y3, -0.42 sigma vs DES-Y6); 0.791 (zero-param ambient + halo transition, +0.13 sigma vs DES-Y6)
-Exact two-branch screening crossover (Sigma_eff = 1 at ell = 100): q = g_b/g_t = 3.869e-03 (g_b = 1.32e-12 m/s^2)
+Reference-dependent geometric kernel-ratio diagnostic (reduced weight; native TEP vs Planck LCDM Om=0.3153): Sigma_proj(DES) = 0.942, Sigma_proj(CMB) = 0.949; scale-factor-complete values = 0.942/0.955
+Matched-cosmology control (joint step_03_14 LCDM Om=0.2974): Sigma_proj(DES/CMB) = 0.995/0.995; scale-factor-complete = 0.993/0.996. These ratios are geometric projection diagnostics, not native perturbation-chain Sigma evidence.
+Fixed-filter <Sigma>S_8 projection: 0.784 (DES window, +0.47 sigma vs DES-Y3, -0.42 sigma vs DES-Y6); 0.791 (zero-param ambient + halo transition, +0.13 sigma vs DES-Y6). These are conditional filter-level comparisons, not direct shear angular-power measurements.
+Exact two-branch screening crossover (Sigma_eff = 1 at ell = 100): q = g_b/g_t = 1.545e-02 (g_b = 5.25e-12 m/s^2)
 
 ## Unified summary (zero auxiliary lensing parameters)
-- Omega_X bump at z = 0.644-0.661 (within 0.09-0.56 sigma of all four GS reconstructions), w_X crosses -1 at the peak, selected at dchi2 = -8.06 (SNR = 2.84 sigma)
+- Omega_X bump at z = 0.644-0.661 (within 0.09-0.56 sigma of all four GS reconstructions), w_X crosses -1 at the peak, selected at dchi2 = -8.06 (parametric-bootstrap p = 0.025, ~1.96 sigma; dAIC = -4.06; step_03_14b)
 - Conformal Weyl invariance (alpha_B + alpha_M = 0) gives Delta_Sigma_5th = 0 and Delta_mu_5th = +2.83e-3 > 0 (mu - 1 = +1.78e-3 at z = 0 in Boltzmann) at c_GW = c_gamma
-- Projecting the native TEP background onto the Planck LCDM kernel yields Sigma_proj = 0.942 (DES, z_eff = 0.46) and 0.949 (CMB, z_eff = 2.53), shifting <Sigma>S_8 from 0.832 to 0.784-0.791 (matching DES-Y3 0.776 +/- 0.017 and DES-Y6 0.789 +/- 0.012 to <0.5 sigma) while S_8 stays fixed
-- When Omega_X(z) is freed simultaneously, it absorbs the z <= 1 expansion bump M(z), leaving the z ~ 2 CMB window (3.33x larger comoving scale across ell_Silk ~ 300) to carry the residual dip Sigma_eff = 0.92-0.96 across L ~ 195-286, with (mu - 1)(Sigma - 1) < 0 throughout
+- Sigma_proj is isolated as a reference-dependent geometric diagnostic: fixed Planck/HC-like filters give 0.942-0.952, whereas the matched joint-LCDM control gives ~0.995 (0.993-0.996 scale-factor-complete); the sub-unity fixed-filter value is therefore not independent evidence of intrinsic Weyl suppression or of a physical negative Horndeski sign product
+- Native perturbation/lensing evidence is carried separately by quiet screened growth (sigma8 ratio ~0.99945), Delta_Sigma_5th = 0 with Delta_mu_5th = +2.83e-3, and the zero-parameter baryon-only Planck lensing closure; mid-L bandpower ratios dip to Sigma_eff = 0.92-0.96 while the weighted mean remains near unity

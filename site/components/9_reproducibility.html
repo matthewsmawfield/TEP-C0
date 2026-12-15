@@ -15,9 +15,9 @@
         GitHub Repository: <a href="https://github.com/matthewsmawfield/TEP-C0">github.com/matthewsmawfield/TEP-C0</a>
     </p>
     <p>
-        The repository contains a deterministic, version-controlled cosmological analysis pipeline with 72 analysis steps
+        The repository contains a deterministic, version-controlled cosmological analysis pipeline with 75 orchestrated analysis steps
         for supernova distance-redshift, distance-duality constraints, CMB acoustic scales, BBN preservation, structure growth, and systematic validation.
-        All steps are orchestrated by <code>scripts/run_pipeline.py</code> with comprehensive per-step logging.
+        All 75 steps expose a uniform <code>run()</code> interface orchestrated by <code>scripts/run_pipeline.py</code> (verifiable via <code>python scripts/run_pipeline.py --validate</code>) with comprehensive per-step logging.
     </p>
     <p>
         All MCMC chains, posterior samples, and the exact <code>cobaya</code> YAML configuration files are released in the Zenodo repository (<a href="https://doi.org/10.5281/zenodo.20370143" target="_blank">DOI: 10.5281/zenodo.20370143</a>) under CC-BY 4.0. The <code>scripts/run_pipeline.py</code> orchestration script and all step scripts are provided in the GitHub repository.
@@ -31,11 +31,12 @@ TEP-C0/
 │   ├── raw/                       # Downloaded source catalogs (Pantheon+, DDR, etc.)
 │   └── processed/                 # Ingested and filtered datasets
 ├── scripts/
-│   ├── steps/                     # 72 deterministic pipeline steps
-│   ├── utils/                     # Logging and validation utilities
-│   └── run_pipeline.py            # Master orchestration script
+│   ├── steps/                     # 75 deterministic pipeline steps
+│   ├── utils/                     # Logging, CLASS resolver, and validation utilities
+│   ├── build_external.sh          # Host-native builder for patched CLASS v3.3.4 &amp; AlterBBN
+│   └── run_pipeline.py            # Master orchestration script (--validate / --core / --resume)
 ├── core/                          # Cosmology and model libraries
-├── external/                      # Patched CLASS, AlterBBN dependencies
+├── external/                      # Upstream CLASS v3.3.4 + patches/class_v3.3.4_tep.patch, AlterBBN
 ├── results/
 │   ├── outputs/                   # JSON/CSV analytical outputs
 │   └── figures/                   # Generated plots
@@ -95,10 +96,10 @@ TEP-C0/
                 <td style="padding: 0.5em;"><code>data/raw/strong_lensing_da.csv</code></td>
             </tr>
             <tr style="border-bottom: 1px solid #d0d7e0; background: #f8f9fb;">
-                <td style="padding: 0.5em;">DESI/eBOSS Lyman-alpha</td>
-                <td style="padding: 0.5em;">DESI-DR1, eBOSS</td>
-                <td style="padding: 0.5em;">Auto-downloaded</td>
-                <td style="padding: 0.5em;">3 measurements</td>
+                <td style="padding: 0.5em;">DESI DR1 &amp; eBOSS DR16 Ly-$\alpha$ BAO</td>
+                <td style="padding: 0.5em;">DESI (2404.03001), eBOSS (2004.01198)</td>
+                <td style="padding: 0.5em;">DESI auto-downloaded (SHA-256) + eBOSS lit.</td>
+                <td style="padding: 0.5em;">2 $(D_M/r_d, D_H/r_d)$ pairs</td>
                 <td style="padding: 0.5em;"><code>data/raw/ddr_constraints_highz.csv</code></td>
             </tr>
             <tr style="border-bottom: 1px solid #d0d7e0;">
@@ -127,7 +128,7 @@ TEP-C0/
 
     <h3>Pipeline Architecture</h3>
     <p>
-        The analysis pipeline comprises 72 deterministic steps organized into eight logical stages.
+        The analysis pipeline comprises 75 orchestrated deterministic steps organized into eight logical stages (including <code>refresh_observer_comparison.py</code> for the observer-consistent headline evidence table).
         Each step is a standalone Python script in <code>scripts/steps/</code> that produces JSON/CSV outputs and
         detailed logs in <code>logs/step_*.log</code>. Dependencies are resolved automatically by the runner.
     </p>
@@ -331,7 +332,7 @@ TEP-C0/
                 <td style="padding: 0.4em;">Core</td>
                 <td style="padding: 0.4em;">3.12</td>
                 <td style="padding: 0.4em;"><code>step_03_12_env_composite_kernel.py</code></td>
-                <td style="padding: 0.4em;">Unified two-branch k-essence action closure across background $D_L(z)$, acoustic horizon, and SN standardization</td>
+                <td style="padding: 0.4em;">Unified two-branch chronometric action closure across background $D_L(z)$, acoustic horizon, and SN standardization</td>
                 <td style="padding: 0.4em;">~10 s</td>
             </tr>
             <tr style="border-bottom: 1px solid #d0d7e0; background: #f8f9fb;">
@@ -398,7 +399,7 @@ TEP-C0/
                 <td style="padding: 0.4em;">DDR</td>
                 <td style="padding: 0.4em;">4.6</td>
                 <td style="padding: 0.4em;"><code>step_04_07_highz_ddr.py</code></td>
-                <td style="padding: 0.4em;">High-redshift Lyman-alpha DDR test (DESI, eBOSS)</td>
+                <td style="padding: 0.4em;">High-$z$ Ly-$\alpha$ BAO $r_s$-independent Alcock–Paczyński $F_{\rm AP}(z)$ test (DESI DR1, eBOSS DR16); high-$z$ DDR explicitly marked unconstrained pending independent $z\approx 2.3$ $D_L$ data (empirical DDR is Step 04-10)</td>
                 <td style="padding: 0.4em;">~1 s</td>
             </tr>
             <tr style="border-bottom: 1px solid #d0d7e0; background: #f8f9fb;">
@@ -620,7 +621,7 @@ TEP-C0/
                 <td style="padding: 0.4em;">Validation</td>
                 <td style="padding: 0.4em;">7.8</td>
                 <td style="padding: 0.4em;"><code>step_07_08_musigma_projection.py</code></td>
-                <td style="padding: 0.4em;">Zero-parameter projection of the native TEP background and Jordan-frame perturbation closure onto the {&Omega;<sub>X</sub>, &mu;, &Sigma;} reconstruction basis (Gallavotti &amp; Silvestri 2026) and DES/CMB Limber lensing kernels</td>
+                <td style="padding: 0.4em;">Reference-controlled projection of the native TEP background and Jordan-frame perturbation closure onto the {&Omega;<sub>X</sub>, &mu;, &Sigma;} reconstruction basis (Gallavotti &amp; Silvestri 2026), explicitly separating geometric Limber kernel diagnostics from native perturbation/lensing-chain evidence</td>
                 <td style="padding: 0.4em;">~1 s</td>
             </tr>
 
@@ -738,7 +739,7 @@ TEP-C0/
         </tr>
         <tr style="border-bottom: 2px solid #4a7fb5; font-weight: 600;">
             <td style="padding: 0.4em;">Total</td>
-            <td style="padding: 0.4em;">72</td>
+            <td style="padding: 0.4em;">75</td>
             <td style="padding: 0.4em;">~95 min (~1.6 h)</td>
         </tr>
     </table>
@@ -752,10 +753,14 @@ TEP-C0/
 git clone https://github.com/matthewsmawfield/TEP-C0.git
 cd TEP-C0
 
-# 2. Install dependencies
+# 2. Install Python dependencies and build host-native patched CLASS v3.3.4 &amp; AlterBBN
 pip install -r requirements.txt
+bash scripts/build_external.sh
 
-# 3. Run full pipeline (generates all results and figures)
+# 3. Validate all 75 orchestrated step imports, run() interfaces, and dependency DAG
+python scripts/run_pipeline.py --validate
+
+# 4. Run full pipeline (generates all results and figures)
 python scripts/run_pipeline.py
 
 # 4. Results will be in:
@@ -842,7 +847,7 @@ python scripts/run_pipeline.py --steps step_04_04_distance_duality step_04_05_dd
     <h4>Log Files</h4>
     <p>Each step produces detailed logs with timestamps, SHA-256 checksums, and execution status:</p>
     <ul>
-        <li><code>logs/step_*.log</code> — Individual step logs (72 files, one per step)</li>
+        <li><code>logs/step_*.log</code> — Individual step logs (75 files, one per step)</li>
         <li><code>logs/verbose/</code> — Verbose Cobaya and nested sampling logs</li>
     </ul>
 
@@ -899,7 +904,7 @@ python scripts/run_pipeline.py --steps step_04_04_distance_duality step_04_05_dd
             <td style="padding: 0.4em;">CMB Boltzmann solver (patched for TEP)</td>
         </tr>
     </table>
-    <p>All dependencies are specified in <code>requirements.txt</code>. External dependencies (patched CLASS, AlterBBN) are included in the <code>external/</code> directory.</p>
+    <p>All Python dependencies are specified in <code>requirements.txt</code> (with optional developer tools in <code>requirements-dev.txt</code>). External compiled dependencies are built reproducibly for the host platform via <code>bash scripts/build_external.sh</code>, which applies the reviewable source-only patch <code>external/patches/class_v3.3.4_tep.patch</code> onto upstream CLASS <code>v3.3.4</code> (<code>e858083</code>) and compiles upstream AlterBBN (<code>d3cc09a</code>), with dynamic host-platform discovery in <code>scripts/utils/cmb_class_resolver.py</code>.</p>
 
     <h3>Appendix Figures</h3>
 

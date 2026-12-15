@@ -40,7 +40,7 @@ _lib_dirs = glob.glob(str(_build_dir / "lib.*"))
 if _lib_dirs:
     CLASS_BUILD_PATH_STR = str(_lib_dirs[0])
 else:
-    CLASS_BUILD_PATH_STR = str(_build_dir / "lib.macosx-11.1-arm64-cpython-313")
+    CLASS_BUILD_PATH_STR = str(_build_dir)
 TEP_CLASS_BUILD = Path(CLASS_BUILD_PATH_STR)
 if str(TEP_CLASS_BUILD) not in sys.path:
     sys.path.insert(0, str(TEP_CLASS_BUILD))

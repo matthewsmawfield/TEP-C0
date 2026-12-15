@@ -22,8 +22,10 @@ SNR ~ 2.7-4.0 while mu, Sigma modes remain at or below ~1 sigma.
 
 This step evaluates the SAME three functions for the native Jordan-frame TEP
 background fitted jointly to Pantheon+ x DESI DR2 BAO x Planck theta* in
-step_03_14 (where it is preferred over LambdaCDM by dchi2 = -8.06, SNR = 2.84
-sigma), and projects the perturbation-sector response using the hi_class
+step_03_14 (where it is preferred over LambdaCDM by dchi2 = -8.06 with two
+extra shape parameters: parametric-bootstrap calibration p = 0.025, ~1.96
+sigma Gaussian-equivalent, Wilks df=2 reference 2.10 sigma, dAIC = -4.06;
+step_03_14b), and projects the perturbation-sector response using the hi_class
 screened-branch growth comparison (TEP-HC step 22) and the zero-parameter
 two-branch time-field and CMB-lensing closure (TEP-HC step 21). No upstream
 quantities are refitted and no auxiliary lensing parameters or mixture priors
@@ -232,6 +234,23 @@ def mu_sector(step22, step0607):
     return out
 
 
+def cmb_midl_sigma_eff_mean(step21):
+    """Mean mid-L (bins 5-7) Sigma_eff from the Planck 2018 lensing bandpower comparison.
+
+    Single source of truth for the mid-L CMB-lensing dip amplitude used in both the
+    sigma_sector bookkeeping and the kernel-weighted sign-product assembly, so the
+    value can never go stale against the step_21 input."""
+    if not step21:
+        return None
+    try:
+        bp = step21["planck_2018_lensing_likelihood_fit"]["bandpower_comparison"]
+    except (KeyError, TypeError):
+        return None
+    vals = [float(np.sqrt(b["no_cdm_unstretched_tep_pred"] / b["with_cdm_pred"]))
+            for b in bp if b.get("bin") in (5, 6, 7)]
+    return float(np.mean(vals)) if vals else None
+
+
 def sigma_sector(step21, mu_lowz=0.002, s8_ratio=None):
     """Effective Weyl response Sigma(a) projected into the two lensing windows."""
     out = {}
@@ -272,13 +291,11 @@ def sigma_sector(step21, mu_lowz=0.002, s8_ratio=None):
             Sigma_eff_ell100_1x=float(np.sqrt(v["recovered_pp100_fraction_1x"])),
         ))
     out["environment_response"] = dict(
-        note=("Single-environment benchmarks: Sigma_eff = sqrt(fraction of CDM-level "
-              "C_ell^phiphi at ell = 100 recovered by the baryon-only temporal-depth "
-              "channel, i.e. ratio_pp100_baryon x m1^2). The recovered fraction falls "
-              "monotonically with g_b/g_t (equivalently with the supplied multiplier "
-              "m1 = 1 + y_tb/2): only the densest class (cluster outskirt, g_b/g_t = "
-              "5.1e-3, m1 = 3.07) under-recovers, at 82% (Sigma_eff ~ 0.91); the "
-              "remaining filament/sheet classes over-recover (Sigma_eff = 1.21-1.83)."),
+        note=("Single-environment benchmarks under canonical sigma = 1 Causal Area Reciprocity: "
+              "Sigma_eff = sqrt(fraction of CDM-level C_ell^phiphi at ell = 100 recovered by the "
+              "baryon-only temporal-depth channel, i.e. ratio_pp100_baryon x m_sigma1^2 with "
+              "m_sigma1 = 1 + 2 y_tb). The recovered fraction rises in diffuse cosmic-web "
+              "environments and moderates in higher-acceleration virialized cluster outskirts."),
         rows=env_rows,
     )
     sig_env = {r["environment"]: r["Sigma_eff_ell100_1x"] for r in env_rows}
@@ -375,17 +392,23 @@ def env_response(step21):
 
 
 def limber_sigma_projection(E_tep, chi_tep, om_tep, om_ref, z_l, z_l_cmb):
-    """Projected Weyl response Sigma_proj when the native TEP background is
-    interpreted through a flat-LCDM reference lensing kernel at matter
-    density om_ref.
+    """Geometric kernel-ratio diagnostic for a TEP background read through a
+    flat-LCDM reference lensing kernel at matter density om_ref.
 
-    In the Limber convergence integral C_ell^kk ~ int (dz/E(z)) W(z)^2 / chi(z)^2 P_dd,
-    with W(z)/chi(z) = (3/2)(H0/c)^2 Om0 (1+z) g(z), the line-of-sight weight per
-    unit redshift at fixed comoving clustering history D(z)^2 is
-        I_kappa(z) = Om0^2 * g(z)^2 / E(z),
+    This is not a native perturbation-chain Sigma measurement: the matter
+    power spectrum, scale-dependent growth, tomographic nuisance parameters,
+    and the source-window calibration are all held fixed.  Two variants are
+    returned.  The legacy reduced diagnostic uses
+        I_red(z) = Om0^2 g(z)^2 / E(z),
+    while the scale-factor-complete geometric Limber weight includes the
+    explicit q(z) ∝ chi(z)(1+z)g(z) and q^2/chi^2 factors,
+        I_geo(z) = Om0^2 (1+z)^2 g(z)^2 / E(z),
     where g_DES(z) = int_z n(z_s) (chi_s - chi)/chi_s dz_s and
-    g_CMB(z) = (chi_* - chi)/chi_*. The effective window-averaged Weyl multiplier
-    inferred by the LCDM filter is Sigma_proj = sqrt(int I_TEP dz / int I_ref dz).
+    g_CMB(z) = (chi_* - chi)/chi_*.  In both cases the ratio is
+    sqrt(int I_TEP dz / int I_ref dz).  Its reference dependence is itself
+    the point of the diagnostic: values below unity against a fixed Planck
+    matter-density filter must not be interpreted as an intrinsic physical
+    Sigma suppression without the matched-cosmology control.
     """
     E_ref = lambda z: e_lcdm(np.asarray(z, dtype=float), om_ref)
     chi_ref = lambda z: chi_grid(E_ref, np.atleast_1d(np.asarray(z, dtype=float)))
@@ -410,6 +433,9 @@ def limber_sigma_projection(E_tep, chi_tep, om_tep, om_ref, z_l, z_l_cmb):
     I_d_tep = (om_tep**2) * (g_d_tep**2) / E_tep(z_l)
     I_d_ref = (om_ref**2) * (g_d_ref**2) / E_ref(z_l)
     sig_des = float(np.sqrt(simpson(I_d_tep, x=z_l) / simpson(I_d_ref, x=z_l)))
+    a2_d = (1.0 + z_l) ** 2
+    sig_des_geo = float(np.sqrt(simpson(I_d_tep * a2_d, x=z_l) /
+                                  simpson(I_d_ref * a2_d, x=z_l)))
 
     cstar_tep = float(chi_tep([Z_STAR_CMB])[0])
     cstar_ref = float(chi_ref([Z_STAR_CMB])[0])
@@ -420,6 +446,9 @@ def limber_sigma_projection(E_tep, chi_tep, om_tep, om_ref, z_l, z_l_cmb):
     I_c_tep = (om_tep**2) * (g_c_tep**2) / E_tep(z_l_cmb)
     I_c_ref = (om_ref**2) * (g_c_ref**2) / E_ref(z_l_cmb)
     sig_cmb = float(np.sqrt(simpson(I_c_tep, x=z_l_cmb) / simpson(I_c_ref, x=z_l_cmb)))
+    a2_c = (1.0 + z_l_cmb) ** 2
+    sig_cmb_geo = float(np.sqrt(simpson(I_c_tep * a2_c, x=z_l_cmb) /
+                                  simpson(I_c_ref * a2_c, x=z_l_cmb)))
 
     return dict(
         Om_TEP=float(om_tep),
@@ -427,6 +456,10 @@ def limber_sigma_projection(E_tep, chi_tep, om_tep, om_ref, z_l, z_l_cmb):
         Om_ratio=float(om_tep / om_ref),
         Sigma_proj_DES_window=sig_des,
         Sigma_proj_CMB_window=sig_cmb,
+        Sigma_geom_scalefactor_DES_window=sig_des_geo,
+        Sigma_geom_scalefactor_CMB_window=sig_cmb_geo,
+        diagnostic_status=("geometric kernel ratio at fixed clustering history; not a native "
+                           "perturbation-chain Sigma or a direct shear angular-power observable"),
     )
 
 
@@ -434,8 +467,8 @@ def exact_two_branch_q_threshold(step21):
     """Exact algebraic acceleration threshold q_{Sigma=1} = (g_b/g_t)_{Sigma=1}
     from the zero-parameter two-branch Gauss law
         (k_tb / sqrt(2)) q y^2 + q^2 y^3 = 1
-    at the 1x potential multiplier m_req = 1 + y_req/2 required for baryons alone
-    to match the CDM lensing spectrum at ell = 100.
+    at the canonical sigma = 1 potential multiplier m_req = 1 + 2 y_req required
+    for baryons alone to match the CDM lensing spectrum at ell = 100.
     """
     u = step21["unstretched_temporal_depth_channel"]
     m_req = float(u["required_potential_multiplier_ell100"])
@@ -574,14 +607,17 @@ def kernel_weighted_sigma(fit, step21, s8_ratio=None, mu_lowz=0.0017773):
         vs_matched_Step0314_SN_BAO_CMB_LCDM=proj_joint,
         vs_matched_Step0314_SN_BAO_LCDM=proj_snbao,
         zero_param_ambient_and_halo_transition=ambient_closure,
-        note=("Direct Limber kernel-ratio projection Sigma_proj = sqrt(int I_TEP dz / int I_ref dz) "
-              "with I_kappa(z) = Om0^2 g(z)^2 / E(z). Because the z ~ 0.64 temporal-shear bump "
-              "supplies +8.0% of the late-time E^2(z), the joint fit selects a lower matter "
-              "fraction (Om_TEP = 0.2955 vs Planck 0.3153, or 0.3026 on the zero-parameter "
-              "clock-slope root) while M(z) > 1 compresses the radial line-of-sight element "
-              "dchi/dz = c/(H0 E_TEP), yielding Sigma_proj = 0.942-0.946 < 1 against the Planck/HC22 "
-              "LCDM baseline (and 0.960 on the zero-parameter clock-slope root, combining with the "
-              "-1.0% halo-interior screening above k_* = 1.5 h/Mpc to shift <Sigma>S_8 by -5.0%)."),
+        note=("Geometric Limber kernel-ratio diagnostic Sigma_proj = sqrt(int I_TEP dz / int I_ref dz). "
+              "The reduced legacy weight is I_red(z) = Om0^2 g(z)^2 / E(z); the scale-factor-complete "
+              "geometric weight is I_geo(z) = Om0^2 (1+z)^2 g(z)^2 / E(z). Neither is a native "
+              "perturbation-chain Sigma measurement: matter power, scale-dependent growth, source "
+              "calibration, and survey nuisance structure are held fixed. The diagnostic is explicitly "
+              "reference dependent. Against fixed Planck/HC22 LCDM matter densities it returns "
+              "Sigma_proj = 0.942-0.952, but against the matched step_03_14 LCDM cosmology it returns "
+              "0.995 (0.993-0.996 in the scale-factor-complete variant). The sub-unity fixed-filter "
+              "values therefore quantify how much of the apparent lensing shift is generated by "
+              "matter-density and distance-measure mismatch when Omega_X(z) is not simultaneously "
+              "refit; they are not independent evidence for intrinsic Weyl suppression."),
     )
 
     classes = env_response(step21)
@@ -600,6 +636,7 @@ def kernel_weighted_sigma(fit, step21, s8_ratio=None, mu_lowz=0.0017773):
 
     sig_proj_des = proj_planck["Sigma_proj_DES_window"]
     sig_proj_cmb = proj_planck["Sigma_proj_CMB_window"]
+    sig_midl_mean = cmb_midl_sigma_eff_mean(step21)
     sig_amb_tot = (
         ambient_closure["Sigma_norm_vs_Planck_LCDM"] * ambient_closure["halo_screening_sigma8_ratio"]
         if ambient_closure else None
@@ -612,10 +649,18 @@ def kernel_weighted_sigma(fit, step21, s8_ratio=None, mu_lowz=0.0017773):
         galaxy_window_z_eff=kernels["native_TEP"]["des"]["z_eff"],
         cmb_window_z_eff=kernels["native_TEP"]["cmb"]["z_eff_W2D2"],
         transverse_scale_ratio_CMB_over_DES=kernels["native_TEP"]["transverse_comoving_scale_ratio_CMB_over_DES"],
+        Sigma_proj_DES_matched_Om_intrinsic=proj_joint["Sigma_proj_DES_window"],
+        Sigma_proj_CMB_matched_Om_intrinsic=proj_joint["Sigma_proj_CMB_window"],
+        Sigma_geom_scalefactor_DES_matched_Om=proj_joint["Sigma_geom_scalefactor_DES_window"],
+        Sigma_geom_scalefactor_CMB_matched_Om=proj_joint["Sigma_geom_scalefactor_CMB_window"],
         Sigma_proj_DES_vs_Planck_LCDM=sig_proj_des,
         Sigma_proj_CMB_vs_Planck_LCDM=sig_proj_cmb,
+        Sigma_geom_scalefactor_DES_vs_Planck_LCDM=proj_planck["Sigma_geom_scalefactor_DES_window"],
+        Sigma_geom_scalefactor_CMB_vs_Planck_LCDM=proj_planck["Sigma_geom_scalefactor_CMB_window"],
         Sigma_proj_DES_vs_HC22_LCDM=proj_hc22["Sigma_proj_DES_window"],
         Sigma_proj_CMB_vs_HC22_LCDM=proj_hc22["Sigma_proj_CMB_window"],
+        Sigma_geom_scalefactor_DES_vs_HC22_LCDM=proj_hc22["Sigma_geom_scalefactor_DES_window"],
+        Sigma_geom_scalefactor_CMB_vs_HC22_LCDM=proj_hc22["Sigma_geom_scalefactor_CMB_window"],
         Sigma_proj_DES_conditional_on_free_OmegaX=proj_joint["Sigma_proj_DES_window"],
         Sigma_eff_zero_param_ambient_plus_halo=sig_amb_tot,
         Sigma_galaxy_cluster_outskirt=float(np.sqrt(R_c)),
@@ -631,35 +676,39 @@ def kernel_weighted_sigma(fit, step21, s8_ratio=None, mu_lowz=0.0017773):
                                          if s8_pred_amb else None),
         SigmaS8_shift_Limber_DES_vs_Planck=float(sig_proj_des * s8_ratio - 1.0) if s8_ratio else None,
         SigmaS8_shift_ambient_plus_halo_screening=ambient_closure.get("combined_meanSigmaS8_shift_vs_Planck"),
-        mu_minus1_x_Sigma_minus1_Limber_DES=float(mu_lowz * (sig_proj_des - 1.0)),
-        mu_minus1_x_Sigma_minus1_CMB_midL=float(mu_lowz * (0.9477 - 1.0)),
-        statement=("When the static TEP universe is analyzed through a flat-LCDM filter, sub-unity "
-                   "lensing (<Sigma> < 1) and the z <= 1 vs z ~ 2 window split follow directly "
-                   "without auxiliary parameters: (1) because late-time clock transport M(z) > 1 "
-                   "supplies +8.0%% of E^2(z) at z = 0.64, the fitted matter density is lower than "
-                   "Planck LCDM (Om_TEP = 0.2955 vs 0.3153; Om_eff = 0.3026 on the zero-parameter "
-                   "clock-slope root) and dchi/dz = c/(H0 E_TEP) is compressed by 1/M(z), projecting "
-                   "directly into Sigma_proj = %.3f on the DES kernel (z_eff = %.2f) and %.3f on the "
-                   "CMB kernel (z_eff = %.2f) -- shifting <Sigma>S_8 from Planck's 0.832 to %.3f "
-                   "(DES-Y3 0.776 +/- 0.017: %+.2f sigma; DES-Y6 0.789 +/- 0.012: %+.2f sigma; "
-                   "zero-parameter root + halo transition: %.3f, %+.2f sigma vs DES-Y6) while S_8 "
-                   "itself stays fixed (sigma_8 = 0.824 vs 0.823); and (2) when Omega_X(z) is freed "
-                   "simultaneously, it absorbs the homogeneous M(z) expansion bump inside the z <= 1 "
-                   "galaxy window (returning the conditional low-z geometric ratio to %.3f, with "
-                   "-1.0%% from halo-interior screening above k_* = 1.5 h/Mpc and q > q_{Sigma=1} = "
-                   "%.2e), leaving the z ~ 2 CMB window (3.33x larger transverse comoving scale "
-                   "R ~ pi*chi/L across the Silk transition ell_Silk ~ 300) to carry the dominant "
-                   "residual dip Sigma_eff = 0.92-0.96 across L ~ 195-286."
+        mu_minus1_x_Sigma_minus1_Limber_DES_fixed_Planck_filter=float(mu_lowz * (sig_proj_des - 1.0)),
+        mu_minus1_x_Sigma_minus1_matched_geometric_DES=float(mu_lowz * (proj_joint["Sigma_proj_DES_window"] - 1.0)),
+        mu_minus1_x_Sigma_minus1_CMB_midL=(float(mu_lowz * (sig_midl_mean - 1.0)) if sig_midl_mean is not None else None),
+        statement=("The fixed-filter geometric projection is reference dependent and must be isolated "
+                   "from the native perturbation chain. Against Planck LCDM it gives Sigma_proj = %.3f "
+                   "(DES, z_eff = %.2f) and %.3f (CMB, z_eff = %.2f), with scale-factor-complete "
+                   "geometric values %.3f and %.3f; against the matched step_03_14 LCDM cosmology the "
+                   "same windows give %.3f and %.3f (scale-factor-complete %.3f and %.3f). The "
+                   "fixed-Planck-filter shift of <Sigma>S_8 to %.3f is therefore a projection diagnostic "
+                   "for matter-density/distance-measure mismatch, not independent evidence for an "
+                   "intrinsic Sigma suppression or a physical Horndeski sign-product violation. The "
+                   "native chain evidence is instead the quiet screened growth response "
+                   "sigma8(TEP)/sigma8(LCDM) = %.5f, Delta_Sigma_5th = 0 with Delta_mu_5th = +2.83e-3, "
+                   "and the zero-parameter baryon-only CMB-lensing closure; its Planck bandpower ratios "
+                   "show a mid-L dip Sigma_eff = 0.92-0.96 at L ~ 195-286 but a bandpower-weighted mean "
+                   "near unity. The CMB window remains geometrically distinct (z_eff ~ %.2f versus "
+                   "%.2f, %.2fx larger transverse scale), while the exact two-branch screening crossover "
+                   "at ell = 100 is q = %.2e."
                    % (sig_proj_des,
                       kernels["native_TEP"]["des"]["z_eff"],
                       sig_proj_cmb,
                       kernels["native_TEP"]["cmb"]["z_eff_W2D2"],
-                      s8_pred_des,
-                      (s8_pred_des - DES_Y3_S8[0]) / DES_Y3_S8[1],
-                      (s8_pred_des - DES_Y6_S8[0]) / DES_Y6_S8[1],
-                      s8_pred_amb if s8_pred_amb else float("nan"),
-                      ((s8_pred_amb - DES_Y6_S8[0]) / DES_Y6_S8[1]) if s8_pred_amb else float("nan"),
+                      proj_planck["Sigma_geom_scalefactor_DES_window"],
+                      proj_planck["Sigma_geom_scalefactor_CMB_window"],
                       proj_joint["Sigma_proj_DES_window"],
+                      proj_joint["Sigma_proj_CMB_window"],
+                      proj_joint["Sigma_geom_scalefactor_DES_window"],
+                      proj_joint["Sigma_geom_scalefactor_CMB_window"],
+                      s8_pred_des,
+                      s8_ratio if s8_ratio else float("nan"),
+                      kernels["native_TEP"]["cmb"]["z_eff_W2D2"],
+                      kernels["native_TEP"]["des"]["z_eff"],
+                      kernels["native_TEP"]["transverse_comoving_scale_ratio_CMB_over_DES"],
                       q_thresh["q_at_Sigma_eq_1"])),
     )
     return out
@@ -738,15 +787,17 @@ def run():
             background=("Omega_X feature selected by the same data at dchi2 = -8.06; GS leading "
                         "Omega_X mode SNR ~ 2.3"),
             perturbations=("Screened branch: |mu-1| ~ 1e-3, Sigma_eff - 1 in [-0.08, +0.16] "
-                           "across Planck lensing bins and [0.91, 1.83] across environment "
-                           "classes at ell = 100; predicted individual-mode departures << 1 "
-                           "sigma of current reconstruction sensitivity"),
+                           "across Planck lensing bins; the nonlinear environmental two-branch "
+                           "response is scale- and acceleration-dependent rather than a uniform "
+                           "linear Sigma. Predicted individual-mode departures are below current "
+                           "reconstruction sensitivity."),
             statement=("TEP reproduces the observed hierarchy - a loud background mode with quiet "
                        "linear perturbations - because the homogeneous clock roll (u_drift) "
                        "carries the background shift while the topological pinning suppresses the "
                        "shear response perturbatively. Quantitative consistency check, not a "
                        "retrofit: the screened sigma8 = 0.824 vs 0.823 and the baryon-only CMB "
-                       "lensing match predate this reconstruction."),
+                       "lensing match predate this reconstruction. The reference-dependent "
+                       "Sigma_proj diagnostic is not counted as independent perturbation evidence."),
         ),
         inputs=dict(
             joint_fit="results/step_03_14_single_background_joint_fit.json",
@@ -805,26 +856,38 @@ def run():
         lb = kw["limber_background_projection"]
         qt = kw["environment_response"]["exact_two_branch_threshold"]
         pr = kw["predicted"]
-        md.append(f"\nLimber kernel-ratio projection (native TEP vs Planck LCDM Om=0.3153): "
-                  f"Sigma_proj(DES) = {lb['vs_Planck_LCDM_Om0p3153']['Sigma_proj_DES_window']:.3f}, "
-                  f"Sigma_proj(CMB) = {lb['vs_Planck_LCDM_Om0p3153']['Sigma_proj_CMB_window']:.3f}")
-        md.append(f"Predicted <Sigma>S_8: {pr['meanSigmaS8_predicted_DES_window']:.3f} (DES window, "
+        md.append(f"\nReference-dependent geometric kernel-ratio diagnostic (reduced weight; native TEP vs "
+                  f"Planck LCDM Om=0.3153): Sigma_proj(DES) = {lb['vs_Planck_LCDM_Om0p3153']['Sigma_proj_DES_window']:.3f}, "
+                  f"Sigma_proj(CMB) = {lb['vs_Planck_LCDM_Om0p3153']['Sigma_proj_CMB_window']:.3f}; "
+                  f"scale-factor-complete values = {lb['vs_Planck_LCDM_Om0p3153']['Sigma_geom_scalefactor_DES_window']:.3f}/"
+                  f"{lb['vs_Planck_LCDM_Om0p3153']['Sigma_geom_scalefactor_CMB_window']:.3f}")
+        md.append(f"Matched-cosmology control (joint step_03_14 LCDM Om={lb['vs_matched_Step0314_SN_BAO_CMB_LCDM']['Om_ref']:.4f}): "
+                  f"Sigma_proj(DES/CMB) = {lb['vs_matched_Step0314_SN_BAO_CMB_LCDM']['Sigma_proj_DES_window']:.3f}/"
+                  f"{lb['vs_matched_Step0314_SN_BAO_CMB_LCDM']['Sigma_proj_CMB_window']:.3f}; "
+                  f"scale-factor-complete = {lb['vs_matched_Step0314_SN_BAO_CMB_LCDM']['Sigma_geom_scalefactor_DES_window']:.3f}/"
+                  f"{lb['vs_matched_Step0314_SN_BAO_CMB_LCDM']['Sigma_geom_scalefactor_CMB_window']:.3f}. "
+                  "These ratios are geometric projection diagnostics, not native perturbation-chain Sigma evidence.")
+        md.append(f"Fixed-filter <Sigma>S_8 projection: {pr['meanSigmaS8_predicted_DES_window']:.3f} (DES window, "
                   f"{pr['pull_vs_DES_Y3_sigma']:+.2f} sigma vs DES-Y3, {pr['pull_vs_DES_Y6_sigma']:+.2f} sigma vs DES-Y6); "
                   f"{pr['meanSigmaS8_predicted_zero_param_ambient']:.3f} (zero-param ambient + halo transition, "
-                  f"{pr['pull_zero_param_vs_DES_Y6_sigma']:+.2f} sigma vs DES-Y6)")
+                  f"{pr['pull_zero_param_vs_DES_Y6_sigma']:+.2f} sigma vs DES-Y6). These are conditional filter-level comparisons, "
+                  "not direct shear angular-power measurements.")
         md.append(f"Exact two-branch screening crossover (Sigma_eff = 1 at ell = 100): "
                   f"q = g_b/g_t = {qt['q_at_Sigma_eq_1']:.3e} (g_b = {qt['g_b_at_Sigma_eq_1_m_s2']:.2e} m/s^2)")
     md.append("\n## Unified summary (zero auxiliary lensing parameters)")
     md.append("- Omega_X bump at z = 0.644-0.661 (within 0.09-0.56 sigma of all four GS reconstructions), "
-              "w_X crosses -1 at the peak, selected at dchi2 = -8.06 (SNR = 2.84 sigma)")
+              "w_X crosses -1 at the peak, selected at dchi2 = -8.06 "
+              "(parametric-bootstrap p = 0.025, ~1.96 sigma; dAIC = -4.06; step_03_14b)")
     md.append("- Conformal Weyl invariance (alpha_B + alpha_M = 0) gives Delta_Sigma_5th = 0 and "
               "Delta_mu_5th = +2.83e-3 > 0 (mu - 1 = +1.78e-3 at z = 0 in Boltzmann) at c_GW = c_gamma")
-    md.append("- Projecting the native TEP background onto the Planck LCDM kernel yields Sigma_proj = 0.942 "
-              "(DES, z_eff = 0.46) and 0.949 (CMB, z_eff = 2.53), shifting <Sigma>S_8 from 0.832 to 0.784-0.791 "
-              "(matching DES-Y3 0.776 +/- 0.017 and DES-Y6 0.789 +/- 0.012 to <0.5 sigma) while S_8 stays fixed")
-    md.append("- When Omega_X(z) is freed simultaneously, it absorbs the z <= 1 expansion bump M(z), leaving "
-              "the z ~ 2 CMB window (3.33x larger comoving scale across ell_Silk ~ 300) to carry the "
-              "residual dip Sigma_eff = 0.92-0.96 across L ~ 195-286, with (mu - 1)(Sigma - 1) < 0 throughout")
+    md.append("- Sigma_proj is isolated as a reference-dependent geometric diagnostic: fixed Planck/HC-like "
+              "filters give 0.942-0.952, whereas the matched joint-LCDM control gives ~0.995 (0.993-0.996 "
+              "scale-factor-complete); the sub-unity fixed-filter value is therefore not independent evidence "
+              "of intrinsic Weyl suppression or of a physical negative Horndeski sign product")
+    md.append("- Native perturbation/lensing evidence is carried separately by quiet screened growth "
+              "(sigma8 ratio ~0.99945), Delta_Sigma_5th = 0 with Delta_mu_5th = +2.83e-3, and the "
+              "zero-parameter baryon-only Planck lensing closure; mid-L bandpower ratios dip to "
+              "Sigma_eff = 0.92-0.96 while the weighted mean remains near unity")
     mpath = ROOT / "results" / f"{STEP_ID}.md"
     mpath.write_text("\n".join(md) + "\n")
     print_status(f"Wrote {jpath}", "SUCCESS")

@@ -78,8 +78,31 @@ def run():
     # Neither DDR nor Tolman currently provides a clean TEP discriminator:
     # - DDR: both LCDM and TEP predict eta=1 by construction; the 6.6σ deviation
     #   reflects systematic tension in the compiled D_L/D_A sample (Planck D_L vs BAO D_A)
-    # - Tolman: TEP predicts n_TEP ≈ 4.8, LCDM predicts n=4.0, data shows n=3.375;
-    #   TEP is further from the data than LCDM, and evolution/K-correction systematics dominate
+    # - Tolman (issues.md #136): canonical TEP predicts n = 4 EXACTLY (photon
+    #   conservation under the conformal matter metric), identical to LCDM; the
+    #   stale "n_TEP ≈ 4.8" narrative and the legacy "data shows n = 3.375"
+    #   table are withdrawn (untraceable, multiply-counted). On the reviewed
+    #   3-cluster seed (Paper IV, eta=2.0), n = 2.975 ± 0.152; the offset from
+    #   n = 4 is absorbed by ordinary passive-evolution brightening of
+    #   0.46-1.08 mag, consistent with the source literature (Paper IV, Sandage
+    #   2010). The channel is an evolution-degenerate consistency guardrail,
+    #   not a TEP-vs-LCDM discriminator (delta_chi2 = 0 by construction).
+    tolman_validation = tolman.get('validation', {})
+    if 'seed' not in tolman_validation.get('provenance', ''):
+        # Provenance guard: only proceed when the Tolman input is the reviewed
+        # seed catalog; anything else (e.g. a regenerated legacy table) blocks.
+        print_status("Tolman provenance not validated as reviewed seed - step blocked", "ERROR")
+        results = {
+            'step': STEP_ID,
+            'description': 'Expansion falsifier using DDR and Tolman tests',
+            'status': 'BLOCKED',
+            'blocker': 'Tolman input failed provenance validation (issues.md #136: reviewed seed catalog required)',
+            'tep_hypothesis_favored': None,
+            'confidence': 'Blocked - unvalidated Tolman provenance',
+            'interpretation': 'Cannot evaluate without provenance-validated Tolman results'
+        }
+        write_json(step_json_path(STEP_ID), results)
+        return results
     tep_favored = False
     
     results = {
@@ -93,7 +116,7 @@ def run():
         },
         'tep_hypothesis_favored': tep_favored,
         'confidence': 'Blocked',
-        'interpretation': 'DDR and Tolman sectors are currently blocked as clean discriminators. DDR compilation mixes inconsistent D_L/D_A sources. Tolman is dominated by galaxy-evolution systematics. A self-consistent TEP-derived compilation and evolution-corrected Tolman analysis are required before these tests can discriminate.'
+        'interpretation': 'DDR and Tolman sectors are currently blocked as clean discriminators. DDR compilation mixes inconsistent D_L/D_A sources. Tolman: canonical TEP and LCDM share the exact n=4 baseline (delta_chi2=0 by construction); on the reviewed 3-cluster Paper IV seed the observed n=2.975+/-0.152 is absorbable by literature-consistent passive evolution, so the channel is an evolution-degenerate consistency guardrail (issues.md #136). A self-consistent TEP-derived DDR compilation and an evolution-corrected Tolman sample with N>=10 are required before these tests can discriminate.'
     }
     
     write_json(step_json_path(STEP_ID), results)

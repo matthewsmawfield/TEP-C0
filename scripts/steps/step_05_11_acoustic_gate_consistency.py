@@ -120,5 +120,13 @@ def main() -> None:
     print_status(f"wrote {out_path}")
 
 
+
+def run() -> dict:
+    """Canonical pipeline runner entry point for step_05_11_acoustic_gate_consistency."""
+    res = main()
+    if isinstance(res, dict):
+        return res
+    return {"step": "step_05_11_acoustic_gate_consistency", "status": "completed"}
+
 if __name__ == "__main__":
     main()

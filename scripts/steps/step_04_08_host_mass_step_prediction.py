@@ -78,8 +78,23 @@ def load_pantheon_with_mass():
     valid = (np.isfinite(z_raw) & np.isfinite(mb_raw) & np.isfinite(host_mass)
              & (host_mass > 5.0) & (z_raw > 0.001) & (z_raw < 3.0))
     z = z_raw[valid]
-    mb = mb_raw[valid]
+    mb_post_bs21 = mb_raw[valid]
     host_mass = host_mass[valid]
+
+    # Remove BS21's pre-subtracted binary host-mass step from biasCor_m_b so
+    # the physical Pantheon+ host-mass step is evaluated without pre-subtraction,
+    # while retaining Malmquist selection efficiency and zHEL observer frame.
+    if all(k in df.columns for k in ("mB", "x1", "c", "biasCor_m_b")):
+        x1_v = df["x1"].values[valid]
+        c_v = df["c"].values[valid]
+        bcor_v = df["biasCor_m_b"].values[valid]
+        step_v = (host_mass > HOST_MASS_THRESHOLD).astype(float)
+        X_bc = np.column_stack([np.ones(len(z)), z, z**2, z**3, x1_v, c_v, step_v])
+        beta_bc = np.linalg.lstsq(X_bc, bcor_v, rcond=None)[0]
+        # m_b_corr = mB + alpha*x1 - beta*c - biasCor_m_b + const -> add back beta_bc[-1]*step_v
+        mb = mb_post_bs21 + float(beta_bc[-1]) * step_v
+    else:
+        mb = mb_post_bs21
 
     # Load covariance
     cov_candidates = [
@@ -190,7 +205,9 @@ def run() -> dict:
     # kappa_SN ~ 3.2e4, an order of magnitude smaller.
     from core import constants as tep_const
 
-    KAPPA_SN = 3.69e5          # mag; frozen kappa_Cep-equivalent benchmark
+    # Baseline P0 = 10 d Cepheid distance-modulus scale (0.107 mag per (100 km/s)^2,
+    # Paper 11), replacing the unphysical 31x long-period (55 d / 10 d)^2 Cepheid transfer.
+    KAPPA_SN = 1.07e5          # mag; P0 = 10 d baseline environmental modulus scale
     SIGMA_T_SA = 65.0          # km/s; amplitude-sector scale (step_52)
 
     def host_sigma_kms(log_mass_solar, r_eff_kpc):
@@ -259,12 +276,12 @@ def run() -> dict:
         eps, M = params
         if not (0.0 <= eps <= 2.0):
             return 1e10
-        # Fair comparison: use same matter density as LCDM best-fit
-        tep = TEPCosmology(H0=70.0, Omega_m=om_lcdm_mle, epsilon_T=eps, z_T=5.0)
+        # Physical M1 background: Einstein-de Sitter matter-only (Omega_m = 1.0, Omega_L = 0.0)
+        tep = TEPCosmology(H0=70.0, Omega_m=1.0, epsilon_T=eps, z_T=5.0)
         mu_pred = tep.distance_modulus(z) + M + predicted_offset * mass_flag
         return compute_chi2(mb - mu_pred, L)
 
-    res3 = minimize(chi2_tep_locked, [0.1, -19.3], method="L-BFGS-B", bounds=[(0.0, 2.0), (-21.0, -16.0)])
+    res3 = minimize(chi2_tep_locked, [0.87, -19.3], method="L-BFGS-B", bounds=[(0.0, 2.0), (-21.0, -16.0)])
     chi2_3 = res3.fun
 
     # --- Model 4: TEP + fitted residual environmental term ---
@@ -272,12 +289,12 @@ def run() -> dict:
         eps, M, gamma_env = params
         if not (0.0 <= eps <= 2.0):
             return 1e10
-        # Fair comparison: use same matter density as LCDM best-fit
-        tep = TEPCosmology(H0=70.0, Omega_m=om_lcdm_mle, epsilon_T=eps, z_T=5.0)
+        # Physical M1 background: Einstein-de Sitter matter-only (Omega_m = 1.0, Omega_L = 0.0)
+        tep = TEPCosmology(H0=70.0, Omega_m=1.0, epsilon_T=eps, z_T=5.0)
         mu_pred = tep.distance_modulus(z) + M + predicted_offset * mass_flag + gamma_env * mass_flag
         return compute_chi2(mb - mu_pred, L)
 
-    res4 = minimize(chi2_tep_fitted_env, [0.1, -19.3, 0.0], method="L-BFGS-B",
+    res4 = minimize(chi2_tep_fitted_env, [0.87, -19.3, 0.0], method="L-BFGS-B",
                     bounds=[(0.0, 2.0), (-21.0, -16.0), (-0.1, 0.1)])
     chi2_4 = res4.fun
     gamma_residual = float(res4.x[2])

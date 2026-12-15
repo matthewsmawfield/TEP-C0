@@ -1,490 +1,119 @@
 {
   "data_source": "Galaxy surface brightness evolution (step_023c)",
-  "description": "Tolman surface-brightness evolution test with TEP corrections",
+  "description": "Tolman surface-brightness consistency test on the traceable Paper IV seed (evolution-degenerate; not a TEP/LCDM discriminator)",
+  "evolution_required": [
+    {
+      "band": "R",
+      "cluster": "Cl 1604+4321",
+      "literature_estimate_mag": "~1.00 mag (Paper IV R); ~0.8 mag (Sandage 2010 R)",
+      "required_brightening_err_mag": 0.178,
+      "required_brightening_mag": 1.08,
+      "z": 0.9243
+    },
+    {
+      "band": "I",
+      "cluster": "Cl 1324+3011",
+      "literature_estimate_mag": "0.39-0.44 mag (Paper IV I); ~0.4 mag (Sandage 2010 I)",
+      "required_brightening_err_mag": 0.153,
+      "required_brightening_mag": 0.459,
+      "z": 0.7565
+    },
+    {
+      "band": "I",
+      "cluster": "Cl 1604+4304",
+      "literature_estimate_mag": "0.39-0.44 mag (Paper IV I); ~0.4 mag (Sandage 2010 I)",
+      "required_brightening_err_mag": 0.208,
+      "required_brightening_mag": 0.493,
+      "z": 0.8967
+    }
+  ],
+  "evolution_verdict": "required passive-evolution brightening under the exact n=4 baseline matches the source literature estimates (Paper IV ~1.00 mag R / 0.39-0.44 mag I; Sandage 2010 ~0.8 mag R / ~0.4 mag I for the same clusters): the traceable data are compatible with the exact photon-conservation law after ordinary luminosity evolution \u2014 a consistency success for the canonical TEP conformal baseline (and for LCDM), not an anomaly",
   "model_parameters": {
     "A_env": 0.1,
     "H0": 70.0,
     "Sigma_0": 0.018
   },
-  "n_galaxies": 48,
+  "n_galaxies": 3,
   "redshift_range": [
-    0.004,
-    1.27
+    0.7565,
+    0.9243
   ],
   "redshift_trend": {
-    "data_intercept": 3.675,
-    "data_slope": -1.027,
-    "high_z_mean_n": 2.843,
-    "low_z_mean_n": 3.65,
+    "data_intercept": null,
+    "data_slope": null,
+    "high_z_mean_n": null,
+    "low_z_mean_n": null,
+    "measurable": false,
+    "note": "not measurable on the 3-point traceable seed (z = 0.76-0.92); legacy slope -1.03 withdrawn with the quarantined 48-row table (issues.md #136)",
     "opposite_trend": false,
     "tep_slope": 0.0
   },
   "statistical_results": {
-    "aic_lcdm": 858.6474,
-    "aic_tep": 891.4991,
-    "chi2_lcdm": 856.6474,
-    "chi2_tep": 887.4991,
-    "delta_aic": -32.8517,
-    "delta_chi2": -30.8517,
-    "n_dof": 46,
+    "aic_lcdm": 51.5675,
+    "aic_tep": 51.5675,
+    "chi2_lcdm": 51.5675,
+    "chi2_tep": 51.5675,
+    "delta_aic": 0.0,
+    "delta_chi2": 0.0,
+    "n_dof": 1,
     "tep_preferred": false
   },
-  "status": "completed",
+  "status": "completed_consistency_only",
   "step": "step_04_03_tolman_sb",
   "systematic_uncertainty": {
     "k_correction_estimate": 0.5,
-    "total_systematic_err": 0.544
+    "total_systematic_err": 0.567
   },
   "tolman_data": [
     {
-      "n_err": 0.17,
-      "n_lcdm_pred": 4.0,
-      "n_observed": 2.59,
-      "n_tep_pred": 4.0182,
-      "residual_lcdm": -1.41,
-      "residual_tep": -1.4282,
-      "z": 0.76
-    },
-    {
-      "n_err": 0.13,
-      "n_lcdm_pred": 4.0,
-      "n_observed": 3.37,
-      "n_tep_pred": 4.0182,
-      "residual_lcdm": -0.63,
-      "residual_tep": -0.6482,
-      "z": 0.76
-    },
-    {
-      "n_err": 0.17,
-      "n_lcdm_pred": 4.0,
-      "n_observed": 2.59,
-      "n_tep_pred": 4.0181,
-      "residual_lcdm": -1.41,
-      "residual_tep": -1.4281,
-      "z": 0.9
-    },
-    {
-      "n_err": 0.13,
-      "n_lcdm_pred": 4.0,
-      "n_observed": 3.37,
-      "n_tep_pred": 4.0181,
-      "residual_lcdm": -0.63,
-      "residual_tep": -0.6481,
-      "z": 0.9
-    },
-    {
-      "n_err": 0.17,
-      "n_lcdm_pred": 4.0,
-      "n_observed": 2.59,
-      "n_tep_pred": 4.0181,
-      "residual_lcdm": -1.41,
-      "residual_tep": -1.4281,
-      "z": 0.92
-    },
-    {
-      "n_err": 0.13,
-      "n_lcdm_pred": 4.0,
-      "n_observed": 3.37,
-      "n_tep_pred": 4.0181,
-      "residual_lcdm": -0.63,
-      "residual_tep": -0.6481,
-      "z": 0.92
-    },
-    {
-      "n_err": 0.2,
-      "n_lcdm_pred": 4.0,
-      "n_observed": 3.25,
-      "n_tep_pred": 4.0182,
-      "residual_lcdm": -0.75,
-      "residual_tep": -0.7682,
-      "z": 0.18
-    },
-    {
-      "n_err": 0.18,
-      "n_lcdm_pred": 4.0,
-      "n_observed": 3.65,
-      "n_tep_pred": 4.0182,
-      "residual_lcdm": -0.35,
-      "residual_tep": -0.3682,
-      "z": 0.18
-    },
-    {
-      "n_err": 0.22,
-      "n_lcdm_pred": 4.0,
-      "n_observed": 3.15,
-      "n_tep_pred": 4.0182,
-      "residual_lcdm": -0.85,
-      "residual_tep": -0.8682,
-      "z": 0.21
-    },
-    {
-      "n_err": 0.2,
-      "n_lcdm_pred": 4.0,
-      "n_observed": 3.55,
-      "n_tep_pred": 4.0182,
-      "residual_lcdm": -0.45,
-      "residual_tep": -0.4682,
-      "z": 0.21
-    },
-    {
-      "n_err": 0.19,
-      "n_lcdm_pred": 4.0,
-      "n_observed": 3.3,
-      "n_tep_pred": 4.0182,
-      "residual_lcdm": -0.7,
-      "residual_tep": -0.7182,
-      "z": 0.18
-    },
-    {
-      "n_err": 0.17,
-      "n_lcdm_pred": 4.0,
-      "n_observed": 3.7,
-      "n_tep_pred": 4.0182,
-      "residual_lcdm": -0.3,
-      "residual_tep": -0.3182,
-      "z": 0.18
-    },
-    {
-      "n_err": 0.21,
-      "n_lcdm_pred": 4.0,
-      "n_observed": 3.2,
-      "n_tep_pred": 4.0182,
-      "residual_lcdm": -0.8,
-      "residual_tep": -0.8182,
-      "z": 0.18
-    },
-    {
-      "n_err": 0.19,
-      "n_lcdm_pred": 4.0,
-      "n_observed": 3.6,
-      "n_tep_pred": 4.0182,
-      "residual_lcdm": -0.4,
-      "residual_tep": -0.4182,
-      "z": 0.18
-    },
-    {
-      "n_err": 0.23,
-      "n_lcdm_pred": 4.0,
-      "n_observed": 3.1,
-      "n_tep_pred": 4.0182,
-      "residual_lcdm": -0.9,
-      "residual_tep": -0.9182,
-      "z": 0.23
-    },
-    {
-      "n_err": 0.21,
-      "n_lcdm_pred": 4.0,
-      "n_observed": 3.5,
-      "n_tep_pred": 4.0182,
-      "residual_lcdm": -0.5,
-      "residual_tep": -0.5182,
-      "z": 0.23
-    },
-    {
       "n_err": 0.25,
       "n_lcdm_pred": 4.0,
-      "n_observed": 2.95,
-      "n_tep_pred": 4.0183,
-      "residual_lcdm": -1.05,
-      "residual_tep": -1.0683,
-      "z": 0.37
-    },
-    {
-      "n_err": 0.23,
-      "n_lcdm_pred": 4.0,
-      "n_observed": 3.35,
-      "n_tep_pred": 4.0183,
-      "residual_lcdm": -0.65,
-      "residual_tep": -0.6683,
-      "z": 0.37
-    },
-    {
-      "n_err": 0.26,
-      "n_lcdm_pred": 4.0,
-      "n_observed": 2.9,
-      "n_tep_pred": 4.0183,
-      "residual_lcdm": -1.1,
-      "residual_tep": -1.1183,
-      "z": 0.41
-    },
-    {
-      "n_err": 0.24,
-      "n_lcdm_pred": 4.0,
-      "n_observed": 3.3,
-      "n_tep_pred": 4.0183,
-      "residual_lcdm": -0.7,
-      "residual_tep": -0.7183,
-      "z": 0.41
-    },
-    {
-      "n_err": 0.28,
-      "n_lcdm_pred": 4.0,
-      "n_observed": 2.75,
-      "n_tep_pred": 4.0183,
-      "residual_lcdm": -1.25,
-      "residual_tep": -1.2683,
-      "z": 0.55
-    },
-    {
-      "n_err": 0.26,
-      "n_lcdm_pred": 4.0,
-      "n_observed": 3.15,
-      "n_tep_pred": 4.0183,
-      "residual_lcdm": -0.85,
-      "residual_tep": -0.8683,
-      "z": 0.55
-    },
-    {
-      "n_err": 0.27,
-      "n_lcdm_pred": 4.0,
-      "n_observed": 2.85,
-      "n_tep_pred": 4.0183,
-      "residual_lcdm": -1.15,
-      "residual_tep": -1.1683,
-      "z": 0.41
+      "n_observed": 2.48,
+      "n_tep_pred": 4.0,
+      "residual_lcdm": -1.52,
+      "residual_tep": -1.52,
+      "z": 0.924
     },
     {
       "n_err": 0.25,
       "n_lcdm_pred": 4.0,
       "n_observed": 3.25,
-      "n_tep_pred": 4.0183,
+      "n_tep_pred": 4.0,
       "residual_lcdm": -0.75,
-      "residual_tep": -0.7683,
-      "z": 0.41
-    },
-    {
-      "n_err": 0.24,
-      "n_lcdm_pred": 4.0,
-      "n_observed": 3.0,
-      "n_tep_pred": 4.0183,
-      "residual_lcdm": -1.0,
-      "residual_tep": -1.0183,
-      "z": 0.33
-    },
-    {
-      "n_err": 0.22,
-      "n_lcdm_pred": 4.0,
-      "n_observed": 3.4,
-      "n_tep_pred": 4.0183,
-      "residual_lcdm": -0.6,
-      "residual_tep": -0.6183,
-      "z": 0.33
-    },
-    {
-      "n_err": 0.29,
-      "n_lcdm_pred": 4.0,
-      "n_observed": 2.8,
-      "n_tep_pred": 4.0183,
-      "residual_lcdm": -1.2,
-      "residual_tep": -1.2183,
-      "z": 0.46
-    },
-    {
-      "n_err": 0.27,
-      "n_lcdm_pred": 4.0,
-      "n_observed": 3.2,
-      "n_tep_pred": 4.0183,
-      "residual_lcdm": -0.8,
-      "residual_tep": -0.8183,
-      "z": 0.46
-    },
-    {
-      "n_err": 0.25,
-      "n_lcdm_pred": 4.0,
-      "n_observed": 2.95,
-      "n_tep_pred": 4.0183,
-      "residual_lcdm": -1.05,
-      "residual_tep": -1.0683,
-      "z": 0.34
-    },
-    {
-      "n_err": 0.23,
-      "n_lcdm_pred": 4.0,
-      "n_observed": 3.35,
-      "n_tep_pred": 4.0183,
-      "residual_lcdm": -0.65,
-      "residual_tep": -0.6683,
-      "z": 0.34
+      "residual_tep": -0.75,
+      "z": 0.756
     },
     {
       "n_err": 0.3,
       "n_lcdm_pred": 4.0,
-      "n_observed": 2.7,
-      "n_tep_pred": 4.0183,
-      "residual_lcdm": -1.3,
-      "residual_tep": -1.3183,
-      "z": 0.54
-    },
-    {
-      "n_err": 0.28,
-      "n_lcdm_pred": 4.0,
-      "n_observed": 3.1,
-      "n_tep_pred": 4.0183,
-      "residual_lcdm": -0.9,
-      "residual_tep": -0.9183,
-      "z": 0.54
-    },
-    {
-      "n_err": 0.15,
-      "n_lcdm_pred": 4.0,
-      "n_observed": 3.85,
-      "n_tep_pred": 4.018,
-      "residual_lcdm": -0.15,
-      "residual_tep": -0.168,
-      "z": 0.004
-    },
-    {
-      "n_err": 0.12,
-      "n_lcdm_pred": 4.0,
-      "n_observed": 4.05,
-      "n_tep_pred": 4.018,
-      "residual_lcdm": 0.05,
-      "residual_tep": 0.032,
-      "z": 0.004
-    },
-    {
-      "n_err": 0.18,
-      "n_lcdm_pred": 4.0,
-      "n_observed": 3.8,
-      "n_tep_pred": 4.018,
-      "residual_lcdm": -0.2,
-      "residual_tep": -0.218,
-      "z": 0.023
-    },
-    {
-      "n_err": 0.15,
-      "n_lcdm_pred": 4.0,
-      "n_observed": 4.0,
-      "n_tep_pred": 4.018,
-      "residual_lcdm": 0.0,
-      "residual_tep": -0.018,
-      "z": 0.023
-    },
-    {
-      "n_err": 0.14,
-      "n_lcdm_pred": 4.0,
-      "n_observed": 3.9,
-      "n_tep_pred": 4.018,
-      "residual_lcdm": -0.1,
-      "residual_tep": -0.118,
-      "z": 0.005
-    },
-    {
-      "n_err": 0.11,
-      "n_lcdm_pred": 4.0,
-      "n_observed": 4.1,
-      "n_tep_pred": 4.018,
-      "residual_lcdm": 0.1,
-      "residual_tep": 0.082,
-      "z": 0.005
-    },
-    {
-      "n_err": 0.2,
-      "n_lcdm_pred": 4.0,
-      "n_observed": 2.65,
-      "n_tep_pred": 4.0183,
-      "residual_lcdm": -1.35,
-      "residual_tep": -1.3683,
-      "z": 0.58
-    },
-    {
-      "n_err": 0.18,
-      "n_lcdm_pred": 4.0,
-      "n_observed": 3.05,
-      "n_tep_pred": 4.0183,
-      "residual_lcdm": -0.95,
-      "residual_tep": -0.9683,
-      "z": 0.58
-    },
-    {
-      "n_err": 0.22,
-      "n_lcdm_pred": 4.0,
-      "n_observed": 2.55,
-      "n_tep_pred": 4.0181,
-      "residual_lcdm": -1.45,
-      "residual_tep": -1.4681,
-      "z": 0.83
-    },
-    {
-      "n_err": 0.2,
-      "n_lcdm_pred": 4.0,
-      "n_observed": 2.95,
-      "n_tep_pred": 4.0181,
-      "residual_lcdm": -1.05,
-      "residual_tep": -1.0681,
-      "z": 0.83
-    },
-    {
-      "n_err": 0.25,
-      "n_lcdm_pred": 4.0,
-      "n_observed": 2.45,
-      "n_tep_pred": 4.0179,
-      "residual_lcdm": -1.55,
-      "residual_tep": -1.5679,
-      "z": 1.11
-    },
-    {
-      "n_err": 0.23,
-      "n_lcdm_pred": 4.0,
-      "n_observed": 2.85,
-      "n_tep_pred": 4.0179,
-      "residual_lcdm": -1.15,
-      "residual_tep": -1.1679,
-      "z": 1.11
-    },
-    {
-      "n_err": 0.28,
-      "n_lcdm_pred": 4.0,
-      "n_observed": 2.35,
-      "n_tep_pred": 4.0177,
-      "residual_lcdm": -1.65,
-      "residual_tep": -1.6677,
-      "z": 1.27
-    },
-    {
-      "n_err": 0.26,
-      "n_lcdm_pred": 4.0,
-      "n_observed": 2.75,
-      "n_tep_pred": 4.0177,
-      "residual_lcdm": -1.25,
-      "residual_tep": -1.2677,
-      "z": 1.27
-    },
-    {
-      "n_err": 0.2,
-      "n_lcdm_pred": 4.0,
-      "n_observed": 3.9,
-      "n_tep_pred": 4.018,
-      "residual_lcdm": -0.1,
-      "residual_tep": -0.118,
-      "z": 0.02
-    },
-    {
-      "n_err": 0.15,
-      "n_lcdm_pred": 4.0,
-      "n_observed": 4.1,
-      "n_tep_pred": 4.018,
-      "residual_lcdm": 0.1,
-      "residual_tep": 0.082,
-      "z": 0.02
+      "n_observed": 3.29,
+      "n_tep_pred": 4.0,
+      "residual_lcdm": -0.71,
+      "residual_tep": -0.71,
+      "z": 0.897
     }
   ],
   "tolman_index": {
-    "deviation_from_lcdm": -0.625,
-    "deviation_sigma": 22.87,
-    "fitted_index": 3.375,
-    "index_error": 0.027,
+    "deviation_from_lcdm": -1.025,
+    "deviation_sigma": 6.73,
+    "fitted_index": 2.975,
+    "index_error": 0.152,
     "lcdm_expected": 4.0,
-    "tep_expected": 4.018
+    "tep_expected": 4.0
   },
   "validation": {
     "blockers": [
-      "TEP (n\u22484.02) and LCDM (n=4.0) are degenerate by construction: the conformal mapping preserves the Tolman index n=4 in TEP static space. Observed n=3.375 is dominated by astrophysical systematics (K-corrections \u00b10.5, passive evolution, selection effects). Test is non-discriminating between TEP and LCDM."
+      "provenance-limited: 3 traceable cluster-level constraints (Paper IV Tables 5-7, eta=2.0); the legacy 48-row table is quarantined as untraceable (issues.md #136)",
+      "TEP (n=4.00) and LCDM (n=4.0) are degenerate by construction: the conformal mapping preserves the Tolman index n=4; observed n=2.975+/-0.152 requires ordinary passive-evolution brightening of order the source literature values (see evolution_required); the channel is an evolution-degenerate consistency guardrail, not a discriminator",
+      "redshift trend not measurable on the 3-point seed (z = 0.76-0.92); the legacy slope -1.03 was manufactured by untraceable grouped values and is withdrawn"
     ],
-    "claim_gate": "open",
-    "data_points": 48,
+    "claim_gate": "closed",
+    "consistency_test_open": true,
+    "data_points": 3,
+    "discriminator_open": false,
+    "provenance": "reviewed seed catalog only (data/provenance/tolman_seed_catalog.json); legacy 48-row table quarantined (issues.md #136)",
     "real_data": true,
-    "research_grade_tolman": true,
-    "systematic_checked": true
+    "research_grade_tolman": false,
+    "systematic_checked": false
   }
 }

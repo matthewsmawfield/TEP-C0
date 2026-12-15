@@ -39,46 +39,28 @@
             <td>Adopted closure evaluated from $\alpha_A$</td>
         </tr>
         <tr>
-            <td>$\epsilon_T^{\rm los}$</td>
-            <td>Late-time line-of-sight transport amplitude (C0 supernova fit)</td>
+            <td>$\epsilon_T$</td>
+            <td>Single physical late-time cosmic-web drift-turnover amplitude ($z_T\simeq 0.50$, vanishing at $z\gg z_T$; pure-conformal null-path check $\epsilon_{\rm los}=0.8826\pm 0.0502$)</td>
             <td>TEP-C0</td>
-            <td>$0.8826\pm0.0502$ (multi-domain joint, §3.5); $0.871$ (SNe-only $z_T=5$)</td>
+            <td>$0.0194$ ($z_T=0.50$, $\Delta\chi^2=-8.06$ on Pantheon+ + DESI DR2 BAO + Planck $\theta_*$)</td>
         </tr>
         <tr>
-            <td>$\epsilon_T^{\rm CMB}$</td>
-            <td>C0 background/acoustic diagnostic amplitude</td>
-            <td>TEP-C0</td>
-            <td>$-0.0015\pm0.0037$</td>
-        </tr>
-        <tr>
-            <td>$\epsilon_T^{\rm HC}$</td>
-            <td>Native hi_class homogeneous conformal amplitude</td>
-            <td>TEP-HC</td>
-            <td>$0.0043\pm0.0025$ (full high-$\ell$ likelihood); $0.00547\pm0.00429$ (historical low-$\ell$ active chain)</td>
-        </tr>
-        <tr>
-            <td>$\epsilon_{\rm dyn}$</td>
-            <td>Dynamical temporal-horizon response</td>
-            <td>TEP-TH</td>
-            <td>Determined by late-time shear</td>
+            <td>$\epsilon_{\rm diag}$</td>
+            <td>Model-independent high-$z$ homogeneous background-spline null diagnostic in <code>CLASS</code>/<code>hi_class</code> (subsumes retired $\epsilon_T^{\rm CMB}$, $\epsilon_T^{\rm HC}$, and $\epsilon_{\rm dyn}$ labels)</td>
+            <td>TEP-C0 / TEP-HC</td>
+            <td>$-0.0015\pm0.0037$ (C0); $0.0043\pm0.0025$ ($&lt;0.0087$ at 95% CL, HC high-$\ell$ TTTEEE)</td>
         </tr>
         <tr>
             <td>$\epsilon_{\rm field}$</td>
-            <td>Primordial spectral-flow parameter constrained by $n_s$</td>
+            <td>Logarithmic horizon-roll slope $n_s - 1 = -2\epsilon_{\rm field}$ on Paper 0 Step 87's trajectory</td>
             <td>TEP-TH</td>
             <td>$0.01755$ (from $n_s=0.9649$)</td>
         </tr>
         <tr>
-            <td>$z_T^{\rm los}$</td>
-            <td>C0 line-of-sight supernova transport turnover</td>
+            <td>$z_T$</td>
+            <td>Late-time cosmic-web drift-turnover redshift scale (paired with $\epsilon_T$)</td>
             <td>TEP-C0</td>
-            <td>$5$ (conservative), $100$ (benchmark), free (broad)</td>
-        </tr>
-        <tr>
-            <td>$z_T^{\rm HC}$</td>
-            <td>Homogeneous/acoustic hi_class profile scale</td>
-            <td>TEP-HC</td>
-            <td>Fitted jointly with $\epsilon_T$</td>
+            <td>$0.50$ (joint Pantheon+ + DESI DR2 BAO + Planck $\theta_*$)</td>
         </tr>
         <tr>
             <td>$p$</td>
@@ -102,13 +84,13 @@
             <td>$r(k_{\rm pivot})$</td>
             <td>Native tensor-to-scalar ratio at Planck pivot</td>
             <td>TEP-TH</td>
-            <td>$1.9\times10^{-9}$</td>
+            <td>$1.28\times10^{-121}$ (Planck-normalized; Paper 27 §10.6)</td>
         </tr>
         <tr>
             <td>$r_{\rm max}$</td>
             <td>Maximum tensor-to-scalar ratio across transition profile</td>
             <td>TEP-TH</td>
-            <td>$5.2\times10^{-7}$ (fiducial $p=0.1$); $6.1\times10^{-5}$ over all tested profiles $0\lt p\le1$</td>
+            <td>$1.26\times10^{-116}$ (fiducial $p=0.1$); $\le 1.47\times10^{-114}$ over all tested profiles $0\lt p\le1$ (Planck-normalized; Paper 27 §10.6)</td>
         </tr>
         <tr>
             <td>$H_0$</td>
@@ -123,10 +105,10 @@
             <td>$\approx 20$ g cm$^{-3}$ ($S_\oplus\approx0.65$; $R_T(M_\oplus)\approx4{,}146$ km)</td>
         </tr>
         <tr>
-            <td>$\rho_{\rm half}$</td>
-            <td>Ambient half-suppression density of the shear-sector operator $\mathcal{S}_\Sigma(\mathcal E)$; density argument is the coarse-grained environmental mean, not material density</td>
-            <td>TEP-C0</td>
-            <td>$\approx 0.5\,M_\odot\,{\rm pc}^{-3}\approx3.4\times10^{-23}$ g cm$^{-3}$</td>
+            <td>$\xi_{\rm disk}$</td>
+            <td>Zero-parameter planar galactic-disk kinetic invariant $g_{\rm disk}^2/(2a_t^2)$ with $g_{\rm disk}=4\pi G\rho_* z_d$ (replaces retired $\rho_{\rm half}$)</td>
+            <td>TEP / TEP-H0</td>
+            <td>Crosses $g_{\rm disk}=a_t$ at $\rho_*=a_t/(4\pi G z_d)\simeq 0.48\,M_\odot\,{\rm pc}^{-3}$ for median $z_d\simeq 388$ pc</td>
         </tr>
         <tr>
             <td>$g_t \equiv a_t/c^2$</td>
@@ -150,5 +132,5 @@
 </table>
 
 <p style="font-size:0.9em; color:#666; margin-top:1em;">
-    <strong>Note:</strong> Parameters with superscript labels ($^{\rm los}$, $^{\rm HC}$) are related projections of the same temporal sector but are not numerically interchangeable. The turnover scales $z_T^{\rm los}$ and $z_T^{\rm HC}$ describe different physical regimes; the amplitudes $\epsilon_T^{\rm los}$, $\epsilon_T^{\rm CMB}$, $\epsilon_T^{\rm HC}$, and $\epsilon_{\rm field}$ are constrained by different observables. Two cases are the same functional rather than related projections: the EdS-diagnostic $\epsilon_T^{\rm hom} = 0.018$ of §4.4 and the joint-fit $\epsilon_T^{\rm CMB} = -0.0015 \pm 0.0037$ both set the patched-CLASS <code>tep_epsilon_T</code> parameter and differ only in the background branch — EdS ($\Omega_\Lambda = 0$) versus the $\Lambda$CDM-compatible branch selected by Pantheon+ + Planck. Their $5.3\sigma$ separation (Step 05-11) records that the no-$\Lambda$ acoustic recovery is a counterfactual existence proof, not a property of the joint-fit cosmology.
+    <em>Note:</em> Early-universe acoustics and CMB lensing operate at $\omega_{\rm cdm}=0$ with zero free $\epsilon$ parameters ($\omega_\phi=0.11815$; Paper 18 Step 21), leaving $\epsilon_T=0.0194$ ($z_T=0.50$, Step 03-14) as the single physical late-time cosmic-web drift-turnover amplitude. The EdS-diagnostic $\epsilon_T^{\rm hom} = 0.018$ (§4.4) and the high-$z$ spline null control $\epsilon_{\rm diag} = -0.0015 \pm 0.0037$ evaluate the same patched-CLASS <code>tep_epsilon_T</code> functional on counterfactual ($\Omega_\Lambda=0$) versus physical backgrounds (Step 05-11).
 </p>

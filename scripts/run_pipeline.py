@@ -38,6 +38,7 @@ PIPELINE_STEPS = [
     ("step_02_03_physics_implementation", "Physics implementation", []),
     ("step_03_01_three_model_comparison", "Three model comparison", ["step_01_02_data_ingestion", "step_02_01_transport_kernel"]),
     ("step_03_02_independent_mcmc", "Independent mcmc", ["step_03_01_three_model_comparison"]),
+    ("step_03_04_minimize", "Cobaya MAP minimize", ["step_03_01_three_model_comparison"]),
     ("step_03_04_cobaya_mcmc", "Cobaya mcmc", ["step_03_01_three_model_comparison"]),
     ("step_03_05_analyze_cobaya", "Analyze cobaya", ["step_03_04_cobaya_mcmc"]),
     ("step_03_05_joint_global_screening", "Joint global screening", ["step_01_02_data_ingestion", "step_02_01_transport_kernel"]),
@@ -46,8 +47,10 @@ PIPELINE_STEPS = [
     ("step_03_09_lcdm_null_injection", "LCDM null injection", ["step_03_01_three_model_comparison"]),
     ("step_03_10_pantheon_subset_robustness", "Pantheon subset robustness", ["step_03_01_three_model_comparison"]),
     ("step_03_11_env_modulated_kernel", "Env modulated kernel", ["step_03_01_three_model_comparison"]),
+    ("step_03_11_sn_luminosity_drift_profile", "SN luminosity drift profile", ["step_03_01_three_model_comparison"]),
     ("step_03_12_env_composite_kernel", "Env composite kernel", ["step_03_11_env_modulated_kernel"]),
     ("step_03_13_raw_standardization_drift", "Raw standardization drift", ["step_03_11_env_modulated_kernel"]),
+    ("step_03_14_single_background_joint_fit", "Single background joint fit", ["step_01_02_data_ingestion", "step_03_01_three_model_comparison"]),
     ("step_03_07_likelihood_synthesis", "Likelihood synthesis", ["step_03_01_three_model_comparison", "step_03_02_independent_mcmc", "step_03_04_cobaya_mcmc"]),
     ("step_04_01_sn_time_dilation", "Sn time dilation", ["step_03_01_three_model_comparison"]),
     ("step_04_02_sn_tolman", "Sn tolman", ["step_03_01_three_model_comparison"]),
@@ -55,8 +58,10 @@ PIPELINE_STEPS = [
     ("step_04_04_distance_duality", "Distance duality", ["step_03_01_three_model_comparison", "step_01_03_download_ddr"]),
     ("step_04_05_ddr_threeway", "Ddr threeway", ["step_04_04_distance_duality"]),
     ("step_04_06_screening_fit", "Screening fit", ["step_03_01_three_model_comparison"]),
-    ("step_04_07_highz_ddr", "Highz ddr", ["step_03_01_three_model_comparison", "step_01_07_download_desi"]),
+    ("step_04_07_highz_ddr", "Highz BAO Alcock-Paczynski and DDR status", ["step_03_01_three_model_comparison", "step_01_07_download_desi"]),
     ("step_04_08_host_mass_step_prediction", "Host mass step prediction", ["step_03_01_three_model_comparison"]),
+    ("step_04_09_ppn_constraints", "PPN constraints", ["step_02_01_transport_kernel"]),
+    ("step_04_10_tep_native_ddr", "TEP native r_s-independent DDR", ["step_03_01_three_model_comparison", "step_01_03_download_ddr"]),
     ("step_04_11_sn_robustness_systematics", "SN robustness systematics", ["step_03_01_three_model_comparison"]),
     ("step_04_12_external_sn_validation", "External SN validation", ["step_01_01_data_download"]),
     ("step_05_01_cmb_blackbody", "Cmb blackbody", []),
@@ -68,12 +73,15 @@ PIPELINE_STEPS = [
     ("step_05_08_cmb_acoustic", "Cmb acoustic", ["step_05_03_cmb_boltzmann"]),
     ("step_05_09_minimal_perturbations", "Minimal perturbations", []),
     ("step_05_10_jordan_frame_proof", "Jordan frame proof", []),
+    ("step_05_10_tephc_spectra_crosscheck", "TEP-HC spectra crosscheck", ["step_05_03_cmb_boltzmann"]),
     ("step_05_11_acoustic_gate_consistency", "Acoustic gate consistency", ["step_05_10_jordan_frame_proof", "step_03_05_analyze_cobaya"]),
     ("step_06_01_bao_projection", "Bao projection", ["step_03_01_three_model_comparison"]),
     ("step_06_02_bao_likelihood", "Bao likelihood", ["step_03_01_three_model_comparison"]),
     ("step_06_03_growth_solver", "Growth solver", ["step_03_01_three_model_comparison"]),
     ("step_06_04_growth_validation", "Growth validation", ["step_06_03_growth_solver"]),
     ("step_06_05_growth_rsd", "Growth rsd", ["step_03_01_three_model_comparison"]),
+    ("step_06_06_nonlinear_growth_closure", "Nonlinear growth closure", ["step_06_03_growth_solver"]),
+    ("step_06_07_alphaM_growth_validation", "Alpha_M growth validation", ["step_06_03_growth_solver"]),
     ("step_07_01_mixed_forecast", "Mixed forecast", ["step_03_01_three_model_comparison"]),
     ("step_07_02_redshift_drift", "Redshift drift", ["step_03_01_three_model_comparison"]),
     ("step_07_03_jwst_test", "Jwst test", ["step_03_01_three_model_comparison"]),
@@ -81,7 +89,8 @@ PIPELINE_STEPS = [
     ("step_07_05_weak_lensing_plan", "Weak lensing plan", []),
     ("step_07_06_weak_lensing", "Weak lensing", []),
     ("step_07_07_blind_injection", "Blind injection", ["step_03_01_three_model_comparison"]),
-    ("step_07_08_musigma_projection", "Mu Sigma projection", []),
+    ("step_07_08_musigma_projection", "Mu Sigma projection", ["step_03_14_single_background_joint_fit"]),
+    ("refresh_observer_comparison", "Observer-consistent headline evidence table", ["step_03_01_three_model_comparison", "step_03_02_independent_mcmc", "step_03_04_cobaya_mcmc"]),
     ("step_08_01_expansion_falsifier", "Expansion falsifier", ["step_04_04_distance_duality", "step_04_03_tolman_sb"]),
     ("step_08_02_comparison_stats", "Comparison stats", ["step_03_01_three_model_comparison"]),
     ("step_08_03_sensitivity_analysis", "Sensitivity analysis", ["step_03_01_three_model_comparison"]),
@@ -186,12 +195,44 @@ def run_pipeline(specific_steps: list[str] | None = None, resume: bool = False) 
     return results
 
 
+def validate_pipeline() -> dict:
+    """Validate that every orchestrated step exists, exposes run(), and has valid dependencies."""
+    seen: set[str] = set()
+    errors: list[str] = []
+    for step_module, _desc, deps in PIPELINE_STEPS:
+        if step_module in seen:
+            errors.append(f"Duplicate step in PIPELINE_STEPS: {step_module}")
+        for dep in deps:
+            if dep not in seen:
+                errors.append(f"{step_module} depends on '{dep}' which does not precede it")
+        try:
+            module = __import__(step_module)
+            if not hasattr(module, "run") or not callable(module.run):
+                errors.append(f"{step_module} is missing a callable top-level run() function")
+        except Exception as exc:
+            errors.append(f"{step_module} failed to import: {exc}")
+        seen.add(step_module)
+    return {
+        "n_steps": len(PIPELINE_STEPS),
+        "valid": len(errors) == 0,
+        "errors": errors,
+    }
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="TEP-C0 Pipeline")
     parser.add_argument("--steps", nargs="+", help="Specific step module names to run")
     parser.add_argument("--core", action="store_true", help="Run the core statistical steps")
     parser.add_argument("--resume", action="store_true", help="Skip steps whose result JSON already exists")
+    parser.add_argument("--validate", action="store_true", help="Validate all step imports, run() interfaces, and DAG ordering without executing")
     args = parser.parse_args()
+
+    if args.validate:
+        report = validate_pipeline()
+        print(f"Validated {report['n_steps']} orchestrated steps: valid={report['valid']}")
+        for err in report["errors"]:
+            print(f"  ERROR: {err}")
+        return 0 if report["valid"] else 1
 
     if args.core:
         steps = [

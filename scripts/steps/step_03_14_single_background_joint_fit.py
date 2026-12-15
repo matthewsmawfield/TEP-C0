@@ -208,24 +208,102 @@ def total(model, p, sn, bao, use, alpha):
     return (tot if np.isfinite(tot) else 1e12), parts
 
 
+def _within_bounds(x, bounds, tol=1e-9):
+    return all((lo - tol) <= float(val) <= (hi + tol) for val, (lo, hi) in zip(x, bounds))
+
+
+def _active_bounds(names, x, bounds, tol=1e-5):
+    active = []
+    for name, val, (lo, hi) in zip(names, x, bounds):
+        if abs(float(val) - lo) <= tol:
+            active.append(f"{name}=lower({lo})")
+        elif abs(float(val) - hi) <= tol:
+            active.append(f"{name}=upper({hi})")
+    return active
+
+
+def _bounded_polish(f, x0, bounds, fast=False):
+    """Run strictly bounded local polishers and return the best strictly feasible solution."""
+    x0_clipped = np.clip(np.asarray(x0, dtype=float), [b[0] for b in bounds], [b[1] for b in bounds])
+    nm_maxiter = 4000 if fast else 20000
+    candidates = []
+    for method, options in (
+        ("L-BFGS-B", dict(ftol=1e-12, gtol=1e-9, maxiter=1000)),
+        ("Nelder-Mead", dict(xatol=1e-8, fatol=1e-8, maxiter=nm_maxiter)),
+    ):
+        res = minimize(f, x0_clipped, method=method, bounds=bounds, options=options)
+        x_cand = np.clip(np.asarray(res.x, dtype=float), [b[0] for b in bounds], [b[1] for b in bounds])
+        fun_cand = float(f(x_cand))
+        candidates.append((fun_cand, method, res, x_cand))
+    candidates.sort(key=lambda item: item[0])
+    best_fun, best_method, best_res, best_x = candidates[0]
+    if not fast:
+        final_res = minimize(
+            f,
+            best_x,
+            method="Nelder-Mead",
+            bounds=bounds,
+            options=dict(xatol=1e-9, fatol=1e-9, maxiter=nm_maxiter),
+        )
+        x_fin = np.clip(np.asarray(final_res.x, dtype=float), [b[0] for b in bounds], [b[1] for b in bounds])
+        fun_fin = float(f(x_fin))
+        if fun_fin <= best_fun:
+            best_fun, best_method, best_res, best_x = fun_fin, f"{best_method}+Nelder-Mead", final_res, x_fin
+    return best_x, best_fun, best_method, best_res
+
+
 def fit(model, sn, bao, use, seed=1):
     spec = SPECS[model]
     need_alpha = ("BAO" in use) or ("CMB" in use)
-    bounds = spec["bounds"] + ([ALPHA_B] if need_alpha else [])
+    names = list(spec["names"]) + (["alpha"] if need_alpha else [])
+    bounds = list(spec["bounds"]) + ([ALPHA_B] if need_alpha else [])
 
     def f(v):
+        if not _within_bounds(v, bounds, tol=1e-12):
+            return 1e12
         p = v[: len(spec["names"])]
         a = v[-1] if need_alpha else 30.0
         return total(model, p, sn, bao, use, a)[0]
 
-    de = differential_evolution(f, bounds, seed=seed, tol=1e-7, maxiter=300, popsize=20, polish=False)
-    res = minimize(f, de.x, method="Nelder-Mead", options=dict(xatol=1e-7, fatol=1e-6, maxiter=20000))
-    v = res.x if res.fun <= de.fun else de.x
+    de = differential_evolution(f, bounds, seed=seed, tol=1e-8, maxiter=400, popsize=20, polish=False)
+    best_x, best_fun, best_method, best_res = _bounded_polish(f, de.x, bounds)
+    if best_fun <= float(de.fun):
+        v = best_x
+        chosen_method = f"DE+{best_method}"
+        opt_success = bool(best_res.success)
+        opt_nit = int(getattr(best_res, "nit", 0))
+        opt_nfev = int(getattr(best_res, "nfev", 0))
+        opt_msg = str(getattr(best_res, "message", ""))
+    else:
+        v = np.clip(np.asarray(de.x, dtype=float), [b[0] for b in bounds], [b[1] for b in bounds])
+        chosen_method = "DE"
+        opt_success = bool(de.success)
+        opt_nit = int(getattr(de, "nit", 0))
+        opt_nfev = int(getattr(de, "nfev", 0))
+        opt_msg = str(getattr(de, "message", ""))
+
+    assert _within_bounds(v, bounds), f"{model} fit escaped declared bounds: {v} vs {bounds}"
     p = v[: len(spec["names"])]
     a = float(v[-1]) if need_alpha else None
     chi2, parts = total(model, p, sn, bao, use, a if a else 30.0)
-    out = dict(params=dict(zip(spec["names"], map(float, p))), chi2=float(chi2),
-               parts={k: float(x) for k, x in parts.items()}, k=len(bounds))
+    out = dict(
+        params=dict(zip(spec["names"], map(float, p))),
+        chi2=float(chi2),
+        parts={k: float(x) for k, x in parts.items()},
+        k=len(bounds),
+        bounds={nm: [float(lo), float(hi)] for nm, (lo, hi) in zip(names, bounds)},
+        within_bounds=bool(_within_bounds(v, bounds)),
+        active_bounds=_active_bounds(names, v, bounds),
+        optimizer=dict(
+            method=chosen_method,
+            success=opt_success,
+            nit=opt_nit,
+            nfev=opt_nfev,
+            message=opt_msg,
+            de_fun=float(de.fun),
+            polish_fun=float(best_fun),
+        ),
+    )
     if a is not None:
         z, dC, e = background(model, p)
         out["alpha_c_over_H0rd"] = a
@@ -237,11 +315,20 @@ def fit(model, sn, bao, use, seed=1):
 
 
 def probe_at(model, p, sn, bao):
-    """chi2 per probe at fixed shape params, alpha optimised on BAO+CMB."""
+    """chi2 per probe at fixed shape params, alpha optimised strictly within ALPHA_B on BAO+CMB."""
     z, dC, e = background(model, p)
-    best = minimize(lambda a: chi2_bao(bao, z, dC, e, a[0]) + chi2_cmb(dC, a[0]), [30.0],
-                    method="Nelder-Mead").x[0]
-    a_bao = minimize(lambda a: chi2_bao(bao, z, dC, e, a[0]), [30.0], method="Nelder-Mead").x[0]
+    best_x, _, _, _ = _bounded_polish(
+        lambda a: chi2_bao(bao, z, dC, e, float(a[0])) + chi2_cmb(dC, float(a[0])),
+        [30.0],
+        [ALPHA_B],
+    )
+    a_bao_x, _, _, _ = _bounded_polish(
+        lambda a: chi2_bao(bao, z, dC, e, float(a[0])),
+        [30.0],
+        [ALPHA_B],
+    )
+    best = float(best_x[0])
+    a_bao = float(a_bao_x[0])
     return dict(SN=chi2_sn(sn, z, dC),
                 BAO_alpha_from_BAO_only=chi2_bao(bao, z, dC, e, a_bao),
                 CMB_with_BAO_alpha=chi2_cmb(dC, a_bao),
@@ -268,6 +355,12 @@ def main():
                data=dict(SN=f"Pantheon+SH0ES, N={sn['n']} (z_HD>0.01, non-calibrators), full cov",
                          CMB=f"Planck 2018 100theta*={THETA100_OBS}+/-{THETA100_ERR}, z*={Z_STAR}",
                          ruler=f"r_s*/r_d={RS_STAR_OVER_RD:.5f} fixed; alpha=c/(H0 r_d) free, shared"),
+               bounds_declaration={
+                   m: {nm: [float(lo), float(hi)] for nm, (lo, hi) in zip(s["names"], s["bounds"])}
+                   for m, s in SPECS.items()
+               },
+               alpha_bounds=[float(ALPHA_B[0]), float(ALPHA_B[1])],
+               optimization_policy="Strictly bounded global differential_evolution followed by bounded L-BFGS-B/Nelder-Mead/Powell local polish; all solutions asserted within declared SPECS bounds.",
                fits={})
     for tag in ("DR2", "DR1"):
         bao = load_desi(tag)
@@ -293,26 +386,54 @@ def main():
         w, zneg = apparent_w(m, p, om_eff)
         aw[m] = dict(Om_eff_used=om_eff, w=w, rhoDE_negative_from_z=zneg)
     out["apparent_w_DR2_joint"] = aw
-    # profile of the native branch over eps (DR2, SN+BAO+CMB), Om, z_T, alpha re-optimised
+    # profile of the native branch over eps (DR2, SN+BAO+CMB), Om, z_T, alpha strictly bounded
     bao = load_desi("DR2")
     L = j["LCDM"]["chi2"]
+    prof_bounds = [SPECS["Native"]["bounds"][0], SPECS["Native"]["bounds"][2], ALPHA_B]
     prof = {}
     for eps in (0.0, 0.005, 0.01, 0.015, 0.02, 0.025, 0.03, 0.04):
-        best = None
+        best_tuple = None
         for zt0 in (0.35, 0.5, 1.0, 2.0, 5.0):
-            r = minimize(lambda v: total("Native", [v[0], eps, v[1]], sn, bao, ("SN", "BAO", "CMB"), v[2])[0],
-                         [0.3, zt0, 30.0], method="Nelder-Mead", options=dict(maxiter=8000, xatol=1e-7, fatol=1e-6))
-            if best is None or r.fun < best.fun:
-                best = r
-        prof[f"{eps}"] = dict(dchi2_vs_LCDM=float(best.fun - L), Om=float(best.x[0]), zT=float(best.x[1]))
+            x_opt, f_opt, meth, res_opt = _bounded_polish(
+                lambda v: total("Native", [float(v[0]), eps, float(v[1])], sn, bao, ("SN", "BAO", "CMB"), float(v[2]))[0],
+                [0.3, zt0, 30.0],
+                prof_bounds,
+                fast=True,
+            )
+            if best_tuple is None or f_opt < best_tuple[0]:
+                best_tuple = (f_opt, x_opt, meth, bool(res_opt.success))
+        f_opt, x_opt, meth, ok = best_tuple
+        assert _within_bounds(x_opt, prof_bounds)
+        prof[f"{eps}"] = dict(
+            dchi2_vs_LCDM=float(f_opt - L),
+            Om=float(x_opt[0]),
+            zT=float(x_opt[1]),
+            alpha=float(x_opt[2]),
+            within_bounds=True,
+            optimizer_success=ok,
+            optimizer_method=meth,
+        )
     out["native_eps_profile_DR2_joint"] = prof
-    out["native_corpus_point_eps0.0043_zT5_DR2_joint_dchi2"] = float(
-        minimize(lambda v: total("Native", [v[0], 0.0043, 5.0], sn, bao, ("SN", "BAO", "CMB"), v[1])[0],
-                 [0.3, 30.0], method="Nelder-Mead").fun - L)
+    corpus_bounds = [SPECS["Native"]["bounds"][0], ALPHA_B]
+    _, corpus_fun, _, corpus_res = _bounded_polish(
+        lambda v: total("Native", [float(v[0]), 0.0043, 5.0], sn, bao, ("SN", "BAO", "CMB"), float(v[1]))[0],
+        [0.3, 30.0],
+        corpus_bounds,
+    )
+    out["native_corpus_point_eps0.0043_zT5_DR2_joint_dchi2"] = float(corpus_fun - L)
+    out["native_corpus_point_optimizer_success"] = bool(corpus_res.success)
     path = ROOT / "results" / "step_03_14_single_background_joint_fit.json"
     path.write_text(json.dumps(out, indent=1))
     print("wrote", path)
 
+
+
+def run() -> dict:
+    """Canonical pipeline runner entry point for step_03_14_single_background_joint_fit."""
+    res = main()
+    if isinstance(res, dict):
+        return res
+    return {"step": "step_03_14_single_background_joint_fit", "status": "completed"}
 
 if __name__ == "__main__":
     main()

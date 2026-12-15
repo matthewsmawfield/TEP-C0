@@ -1,8 +1,8 @@
 {
   "conclusion": {
     "alpha_M_explains_0_55_suppression": false,
-    "alpha_M_percent_effect_eds": 1.05,
-    "alpha_M_percent_effect_lcdm": 0.38,
+    "alpha_M_percent_effect_eds": 0.73,
+    "alpha_M_percent_effect_lcdm": 0.34,
     "reason": "alpha_M running yields only a percent-level modification around any background, not the ~45% suppression required to reconcile EdS (sigma_8 ~ 1.5) with Planck (sigma_8 ~ 0.838).",
     "required_suppression_percent": 44.2,
     "tep_hc_reference": {
@@ -15,8 +15,8 @@
   "diagnostics": {
     "alpha_M_at_z": [
       {
-        "alpha_M_eps006": -0.0,
-        "alpha_M_eps018": -0.0,
+        "alpha_M_eps006": 0.012,
+        "alpha_M_eps018": 0.036,
         "z": 0.0
       },
       {
@@ -54,12 +54,13 @@
       "H0": 70.0,
       "Omega_L": 0.0,
       "Omega_m": 1.0,
-      "alpha_M_percent_effect": 1.05,
+      "alpha_M_percent_effect": 0.73,
       "epsilon_T": 0.018,
-      "growth_factor_z1": 0.4947,
+      "growth_factor_z1": 0.4951,
       "n_T": 2.0,
-      "ratio_vs_eds_at_z1": 0.9895,
-      "sigma_8": 1.485,
+      "ratio_vs_eds_at_z1": 0.9927,
+      "sigma_8": 1.49,
+      "unnormalized_growth_ratio_z0": 0.9927,
       "z_T": 5.0
     },
     "lcdm_baseline": {
@@ -74,12 +75,13 @@
       "H0": 67.36,
       "Omega_L": 0.685,
       "Omega_m": 0.315,
-      "alpha_M_percent_effect": 0.38,
+      "alpha_M_percent_effect": 0.34,
       "epsilon_T": 0.006,
       "growth_factor_z1": 0.6053,
       "n_T": 2.0,
-      "ratio_vs_lcdm_at_z1": 0.9962,
+      "ratio_vs_lcdm_at_z1": 0.9966,
       "sigma_8": 0.835,
+      "unnormalized_growth_ratio_z0": 0.9966,
       "z_T": 5.0
     }
   },

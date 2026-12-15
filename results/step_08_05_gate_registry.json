@@ -33,8 +33,9 @@
       "key_finding": "At matched two-parameter normalisation freedom, the rest-frame TEP path factor improves the stretch-redshift regression over the generic ln(1+z) trend by delta_chi2; both branches carry reduced chi2 ~ 89 because the x1 population has intrinsic scatter beyond the tabulated errors - the comparison is a relative shape diagnostic, not an absolute validation"
     },
     "step_04_03_tolman_sb": {
+      "blocked_reason": "provenance-limited: 3 traceable cluster-level constraints (Paper IV Tables 5-7, eta=2.0); the legacy 48-row table is quarantined as untraceable (issues.md #136)",
       "completed": true,
-      "gate_status": "passed",
+      "gate_status": "blocked",
       "interpretation": "N/A...",
       "key_finding": "N/A"
     },
@@ -123,10 +124,10 @@
       "key_finding": "Redshift drift predictions differ from LCDM, testable with next-generation cosmic chronometers"
     }
   },
-  "n_tests_blocked": 0,
+  "n_tests_blocked": 1,
   "n_tests_completed": 20,
   "n_tests_failed": 0,
-  "n_tests_passed": 20,
+  "n_tests_passed": 19,
   "n_tests_total": 20,
   "step": "step_08_05_gate_registry"
 }

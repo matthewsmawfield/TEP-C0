@@ -1,0 +1,88 @@
+{
+  "provenance_file": "tolman_seed_catalog.json",
+  "created": "2026-12-08",
+  "purpose": "Traceable seed catalog for the Tolman surface-brightness test, replacing the quarantined hard-coded 48-row table (issues.md #136). Every row carries paper/table/band/eta/correction-state provenance. Only rows whose numerical values are externally verifiable against the cited publications are admitted.",
+  "theory_baseline": {
+    "geometric_tolman_index": 4.0,
+    "statement": "Both LCDM (expanding space) and the TEP canonical conformal matter metric predict exact bolometric surface-brightness scaling SB ~ (1+z)^-4 via photon-number (Liouville) conservation. A measurement consistent with n=4 after ordinary luminosity evolution is a consistency success for BOTH frameworks; this channel is an evolution-degenerate consistency guardrail, not a TEP/LCDM discriminator. The stale 'TEP predicts n~0 constant SB' tired-light framing is rejected.",
+    "radius_reconstruction_warning": "Paper IV tabulated radii use q0=1/2, H0=50 Mattig relations. Copying compressed n values derived under that expansion cosmology is a known theory-mixing limitation of this seed; a fully self-consistent static-conformal re-reduction from raw surface brightnesses is registered as open work."
+  },
+  "quarantined_legacy_table": {
+    "description": "The previous 48-row table typed into step_01_04_download_sb.py (24 cluster labels x R/I) is quarantined: Paper IV combined band averages were triplicated onto per-cluster rows; 'Paper II'/'Paper I' rows are untraceable to those papers' contents; Sandage 2010 rows misattribute a 3-cluster re-reduction to 4 independent higher-z clusters that would double-count the Paper IV sample; the Pahre row is not a published quantity; R/I rows share galaxies and corrections and are not independent.",
+    "status": "withdrawn_untraceable",
+    "issue": "issues.md #136"
+  },
+  "seed_constraints": [
+    {
+      "cluster": "Cl 1604+4321",
+      "z": 0.9243,
+      "band": "R",
+      "n_measured": 2.48,
+      "n_err": 0.25,
+      "petrosian_eta": 2.0,
+      "paper": "Lubin & Sandage 2001d (Paper IV), AJ 122, 1084-1103, Tables 5-7",
+      "correction_state": "compressed exponent at fixed Petrosian radius eta=2.0 (least PSF-biased radius); radii under q0=1/2, H0=50 Mattig cosmology; no passive-evolution correction applied to this row",
+      "constraint_type": "cluster_level",
+      "use_in_fit": true,
+      "covariance_notes": "eta=1.7 and eta=2.0 entries for the same galaxies are correlated; only eta=2.0 is encoded. R-band analysis in Paper IV uses this cluster."
+    },
+    {
+      "cluster": "Cl 1324+3011",
+      "z": 0.7565,
+      "band": "I",
+      "n_measured": 3.25,
+      "n_err": 0.25,
+      "petrosian_eta": 2.0,
+      "paper": "Lubin & Sandage 2001d (Paper IV), AJ 122, 1084-1103, Tables 5-7",
+      "correction_state": "compressed exponent at fixed Petrosian radius eta=2.0; radii under q0=1/2, H0=50 Mattig cosmology; no passive-evolution correction applied to this row",
+      "constraint_type": "cluster_level",
+      "use_in_fit": true,
+      "covariance_notes": "I-band analysis in Paper IV uses this cluster and Cl 1604+4304."
+    },
+    {
+      "cluster": "Cl 1604+4304",
+      "z": 0.8967,
+      "band": "I",
+      "n_measured": 3.29,
+      "n_err": 0.30,
+      "petrosian_eta": 2.0,
+      "paper": "Lubin & Sandage 2001d (Paper IV), AJ 122, 1084-1103, Tables 5-7",
+      "correction_state": "compressed exponent at fixed Petrosian radius eta=2.0; radii under q0=1/2, H0=50 Mattig cosmology; no passive-evolution correction applied to this row",
+      "constraint_type": "cluster_level",
+      "use_in_fit": true,
+      "covariance_notes": "Shares I-band calibration and evolution systematics with Cl 1324+3011."
+    },
+    {
+      "cluster": "Paper IV three-cluster combined (R)",
+      "z": 0.9243,
+      "band": "R",
+      "n_measured": 2.59,
+      "n_err": 0.17,
+      "petrosian_eta": "1.7+2.0 combined",
+      "paper": "Lubin & Sandage 2001d (Paper IV), AJ 122, 1084-1103, abstract",
+      "correction_state": "value of n averaged over Petrosian radii eta=1.7,2.0 for the cluster sample; NOT a per-cluster measurement",
+      "constraint_type": "combined_band_average",
+      "use_in_fit": false,
+      "covariance_notes": "Overlaps the cluster-level rows; must never be counted alongside them. Documented as a cross-check only."
+    },
+    {
+      "cluster": "Paper IV three-cluster combined (I)",
+      "z": 0.8266,
+      "band": "I",
+      "n_measured": 3.37,
+      "n_err": 0.13,
+      "petrosian_eta": "1.7+2.0 combined",
+      "paper": "Lubin & Sandage 2001d (Paper IV), AJ 122, 1084-1103, abstract",
+      "correction_state": "value of n averaged over Petrosian radii eta=1.7,2.0 for the cluster sample; NOT a per-cluster measurement; effective z is the unweighted mean of the two I-band cluster redshifts",
+      "constraint_type": "combined_band_average",
+      "use_in_fit": false,
+      "covariance_notes": "Overlaps the cluster-level rows; must never be counted alongside them. Documented as a cross-check only."
+    }
+  ],
+  "evolution_context": {
+    "paper_IV_required_corrections_mag": {"R": "~1.00", "I": "0.39-0.44"},
+    "sandage_2010_mean_evolution_mag": {"R": "~0.8", "I": "~0.4"},
+    "sandage_2010_note": "Sandage 2010 (AJ 139, 728) is a re-reduction of the SAME three HST clusters (Cl 1324+3011, Cl 1604+4304, Cl 1604+4321); it is used only for its evolution-estimate context, never as independent clusters.",
+    "pahre_1996_note": "Pahre et al. 1996 (ApJ 456, 79) performed a radius-SB intercept Tolman test (Coma, Abell 2390, Abell 851) with explicit evolution assumptions; it published no single-band n summary row and is not represented in this seed."
+  }
+}

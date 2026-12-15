@@ -38,7 +38,7 @@ from step_03_11_env_modulated_kernel import (
 from audit_dovekie_env_kernel import load_dovekie
 
 C_KMS = 299792.458
-KAPPA_CEP_TRANSFER = 3.69e5
+KAPPA_CEP_TRANSFER = 1.07e5
 OUT = ROOT / "results" / "outputs" / "audit_kappa_crosscatalog.json"
 RNG = np.random.default_rng(20261011)
 
@@ -87,16 +87,30 @@ def perm_null(y, Ci, Dbase, X, obs_dchi2, n_perm=200):
 
 
 def pantheon_block():
-    z, mb_corr, mass, is_cal, cov, _ = load_pantheon()
+    z_all, mb_corr_all, mass_all, is_cal_all, cov_all, _ = load_pantheon()
     df = pd.read_csv(ROOT / "data/raw/pantheon_plus_shoes.dat",
                      sep=r"\s+", comment="#")
     valid = (np.isfinite(df["zHD"]) & np.isfinite(df["m_b_corr"])
              & (df["zHD"] > 0.001) & (df["zHD"] < 3.0))
     sub = df[valid]
-    mB, x1, cc_, bcor = (sub[k].values for k in
-                         ("mB", "x1", "c", "biasCor_m_b"))
+    mB_all, x1_all, cc_all, bcor_all = (sub[k].values for k in
+                                        ("mB", "x1", "c", "biasCor_m_b"))
+    keep = np.isfinite(mass_all) & (mass_all > 5.0)
+    z = z_all[keep]
+    mb_corr = mb_corr_all[keep]
+    mass = mass_all[keep]
+    is_cal = is_cal_all[keep]
+    cov = cov_all[np.ix_(keep, keep)]
+    mB, x1, cc_, bcor_raw = mB_all[keep], x1_all[keep], cc_all[keep], bcor_all[keep]
+
     Ci = np.linalg.inv(cov)
     X, _ = depth_X(mass)
+
+    step_flag = (mass >= MASS_SPLIT).astype(float)
+    X_bcor = np.column_stack([np.ones(len(z)), z, z**2, z**3, x1, cc_, step_flag])
+    beta_bcor = np.linalg.lstsq(X_bcor, bcor_raw, rcond=None)[0]
+    bs21_mass_step_in_bcor = float(beta_bcor[-1])
+    bcor = bcor_raw - bs21_mass_step_in_bcor * step_flag
 
     # TEP reference prediction at the corpus epsilon (fixed-shape
     # shear; nuisance Tripp coefficients fitted exactly).
@@ -105,13 +119,14 @@ def pantheon_block():
     y0 = mB - bcor - pred0
     D = np.column_stack([x1, -cc_, np.ones(len(z))])
 
-    out = {"n": int(len(z))}
+    out = {"n": int(len(z)), "bs21_mass_step_removed_from_biasCor_mag": bs21_mass_step_in_bcor}
     out["full"] = kappa_fit(y0, Ci, D, X)
+    out["raw_tripp_no_biasCor"] = kappa_fit(mB - pred0, Ci, D, X)
+    out["post_bs21_presubtracted"] = kappa_fit(mB - bcor_raw - pred0, Ci, D, X)
 
     # Subset fits additionally marginalize the binary host-mass step:
     # the conservative test asks whether the continuous depth
     # coordinate carries signal beyond the generic mass correlation.
-    step_flag = (mass >= MASS_SPLIT).astype(float)
     D_step = np.column_stack([D, step_flag])
     for tag, msk in [
         ("calibrator_block", is_cal),

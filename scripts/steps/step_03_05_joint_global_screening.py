@@ -804,5 +804,13 @@ def main():
     print_status("Production joint global screening inference complete.", "SUCCESS")
 
 
+
+def run() -> dict:
+    """Canonical pipeline runner entry point for step_03_05_joint_global_screening."""
+    res = main()
+    if isinstance(res, dict):
+        return res
+    return {"step": "step_03_05_joint_global_screening", "status": "completed"}
+
 if __name__ == "__main__":
     main()

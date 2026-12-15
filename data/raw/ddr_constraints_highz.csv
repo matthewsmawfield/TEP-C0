@@ -1,4 +1,5 @@
-z,D_A,D_A_err,D_L,D_L_err,source,survey,type,reference,arxiv
-2.33,1760.1189189189188,46.54054054054053,,,DESI-DR1 Lyman-α BAO,DESI-DR1,Lyman-alpha,DESI Collaboration 2024 (preliminary),TBD
-2.334,1758.0071985602879,46.48470305938812,,,eBOSS Lyman-α BAO,eBOSS,Lyman-alpha,du Mas des Bourboux et al. 2020,2004.01198
-2.225,1739.1627906976744,96.11162790697674,,,eBOSS Lyman-α BAO,eBOSS,QSO-Lya cross,Blomqvist et al. 2019,1812.02891
+# High-redshift Lyman-alpha BAO constraints (DESI DR1 downloaded + eBOSS DR16 published)
+# Note: No independent high-z SNe luminosity distances exist at z ~ 2.33; empirical DDR is in Step 04-10.
+z,DM_over_rs,DM_over_rs_err,DH_over_rs,DH_over_rs_err,rho_DM_DH,F_AP,F_AP_err,D_A_planck_rd,D_A_err_planck_rd,source,arxiv
+2.3300,39.708383,0.943267,8.522566,0.170839,-0.477500,4.659205,0.175626,1753.9658,41.6652,DESI-DR1,2404.03001
+2.3340,37.500000,1.100000,8.990000,0.190000,-0.450000,4.171301,0.180144,1654.4316,48.5300,eBOSS-DR16,2004.01198
