@@ -1,0 +1,78 @@
+{
+  "schema": "tep_c0_cobaya_chain_evidence/v1",
+  "note": "Canonical compressed MCMC chain evidence. Decompress with gzip -dc file.txt.gz > file.txt to recover byte-identical chain files.",
+  "files": [
+    {
+      "set": "current",
+      "chain_file": "results/outputs/tep_cobaya_joint_chain0.1.txt",
+      "compressed_evidence_file": "results/outputs/tep_cobaya_joint_chain0.1.txt.gz",
+      "uncompressed_size_bytes": 112800752,
+      "compressed_size_bytes": 23526761,
+      "uncompressed_sha256": "b5de51de10eb545197c0f7f09114631a27b39e7fc5fa14b61c0292c6c618df60",
+      "compressed_sha256": "0d8ba15545c303efd4f5667c1fad1b1cd9e9f1e0dd9186f1d148c870b85b880f"
+    },
+    {
+      "set": "current",
+      "chain_file": "results/outputs/tep_cobaya_joint_chain1.1.txt",
+      "compressed_evidence_file": "results/outputs/tep_cobaya_joint_chain1.1.txt.gz",
+      "uncompressed_size_bytes": 112800752,
+      "compressed_size_bytes": 23409571,
+      "uncompressed_sha256": "b68945b299a66e2d9da2ecac4ceb1870b43c8fa78771f71e9d34bac6f2acc6b8",
+      "compressed_sha256": "111ea03c59c0118b9c37ab4f8799bf5df909f50c84bb1ef84169a0d389ad71e7"
+    },
+    {
+      "set": "current",
+      "chain_file": "results/outputs/tep_cobaya_joint_chain2.1.txt",
+      "compressed_evidence_file": "results/outputs/tep_cobaya_joint_chain2.1.txt.gz",
+      "uncompressed_size_bytes": 112800752,
+      "compressed_size_bytes": 23605496,
+      "uncompressed_sha256": "5322b35202aa97b27c0764c145bd54959c7c8771f40ed750ee73d15f739667c8",
+      "compressed_sha256": "efc87702a91077fcff943fe6b50c7eb51a444191ed971aaa63e4e61d4a7df364"
+    },
+    {
+      "set": "current",
+      "chain_file": "results/outputs/tep_cobaya_joint_chain3.1.txt",
+      "compressed_evidence_file": "results/outputs/tep_cobaya_joint_chain3.1.txt.gz",
+      "uncompressed_size_bytes": 112800752,
+      "compressed_size_bytes": 23508526,
+      "uncompressed_sha256": "2214826c142484ae86df3012c015fede0bfcebcee05831c91a99c1deeb43ecff",
+      "compressed_sha256": "49f0fa6239909bf710b57c117b138012b6524299175f69116cf20dcabaaed18f"
+    },
+    {
+      "set": "legacy_nT1",
+      "chain_file": "results/outputs/legacy_nT1_chains/tep_cobaya_joint_chain0.1.txt",
+      "compressed_evidence_file": "results/outputs/legacy_nT1_chains/tep_cobaya_joint_chain0.1.txt.gz",
+      "uncompressed_size_bytes": 112800752,
+      "compressed_size_bytes": 23729586,
+      "uncompressed_sha256": "488b2aee92ce42855a5c06e5f6758eb88b07a73f37a7a9e4915bb32e949f54aa",
+      "compressed_sha256": "ec6abda016deb1bc9f17fe8b320d8d638d0a58f8d499b7b1d8ffe5f8ca7041b6"
+    },
+    {
+      "set": "legacy_nT1",
+      "chain_file": "results/outputs/legacy_nT1_chains/tep_cobaya_joint_chain1.1.txt",
+      "compressed_evidence_file": "results/outputs/legacy_nT1_chains/tep_cobaya_joint_chain1.1.txt.gz",
+      "uncompressed_size_bytes": 112800752,
+      "compressed_size_bytes": 23753481,
+      "uncompressed_sha256": "4c756e4184396af1029f2932f89bcdeb9f27ae5d7a8dd0c94ee49ec1407f3b4c",
+      "compressed_sha256": "b744d682ea94da93b01c9d54c79f806de1fdc09a63f7737e0b691ae4f9fc24bc"
+    },
+    {
+      "set": "legacy_nT1",
+      "chain_file": "results/outputs/legacy_nT1_chains/tep_cobaya_joint_chain2.1.txt",
+      "compressed_evidence_file": "results/outputs/legacy_nT1_chains/tep_cobaya_joint_chain2.1.txt.gz",
+      "uncompressed_size_bytes": 112800752,
+      "compressed_size_bytes": 23634236,
+      "uncompressed_sha256": "6937e5db1e7c880fbfe78bb6368cfc488fbcb4509e404085b7f2bc936226a864",
+      "compressed_sha256": "b23867e7b64962c488d491724cda43f55aed6ac9354a211307f7c769b1471f3c"
+    },
+    {
+      "set": "legacy_nT1",
+      "chain_file": "results/outputs/legacy_nT1_chains/tep_cobaya_joint_chain3.1.txt",
+      "compressed_evidence_file": "results/outputs/legacy_nT1_chains/tep_cobaya_joint_chain3.1.txt.gz",
+      "uncompressed_size_bytes": 112800752,
+      "compressed_size_bytes": 23829741,
+      "uncompressed_sha256": "bfc1699da0ccd05619004840a6ca35548d562103ed55c3caaff4afed6c5cf55d",
+      "compressed_sha256": "8f95b3ae4186ec624895a99c5c40cf660111d2d11b9af460d6c5f2a934c948f8"
+    }
+  ]
+}

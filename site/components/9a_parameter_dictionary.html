@@ -1,136 +1,136 @@
 <h1>Unified TEP Parameter Dictionary</h1>
 
 <p>
-    The TEP corpus uses related but distinct symbols across its papers. This dictionary maps every parameter, its definition, the paper where it is primary, and its fiducial or fitted value.
+ The TEP corpus uses related but distinct symbols across its papers. This dictionary maps every parameter, its definition, the paper where it is primary, and its fiducial or fitted value.
 </p>
 
 <table class="data-table">
-    <thead>
-        <tr>
-            <th>Symbol</th>
-            <th>Definition</th>
-            <th>Primary Paper</th>
-            <th>Fiducial / Fitted Value</th>
-        </tr>
-    </thead>
-    <tbody>
-        <tr>
-            <td>$A_{\rm clock}(z)$</td>
-            <td>Exact observational clock/redshift map: $A_{\rm clock}=(1+z)^{-1}$</td>
-            <td>TEP-TH</td>
-            <td>$(1+z)^{-1}$ (exact)</td>
-        </tr>
-        <tr>
-            <td>$A_{\rm dyn}(z)$</td>
-            <td>Dynamical shear response: $\left(1+z/z_t\right)^{-\epsilon_t}$</td>
-            <td>TEP-TH</td>
-            <td>Modifies late-time evolution</td>
-        </tr>
-        <tr>
-            <td>$\alpha_A$</td>
-            <td>Runtime logarithmic derivative $\alpha_A=d\ln A_{\rm HC}/d\ln a$; distinct from the exact endpoint map $A_{\rm clock}$</td>
-            <td>TEP-HC</td>
-            <td>Redshift-dependent; zero at the finite-profile turnover</td>
-        </tr>
-        <tr>
-            <td>$\alpha_M$, $\alpha_B$, $\alpha_K$, $\alpha_T$</td>
-            <td>Adopted runtime Jordan-frame Bellini–Sawicki EFT functions: $\alpha_M=-2\mathcal{S}_\Sigma\alpha_A$, $\alpha_B=2\mathcal{S}_\Sigma\alpha_A$, $\alpha_K=w_c\,\alpha_A^2$ with $w_c=Z_E-6$ independent of $\mathcal{S}_\Sigma$ (production $w_c=700$; the canonical image $w_c=-5$ is linearly unstable — Paper 18 closure audit), $\alpha_T=0$</td>
-            <td>TEP-HC</td>
-            <td>Adopted closure evaluated from $\alpha_A$</td>
-        </tr>
-        <tr>
-            <td>$\epsilon_T$</td>
-            <td>Single physical late-time cosmic-web drift-turnover amplitude ($z_T\simeq 0.50$, vanishing at $z\gg z_T$; pure-conformal null-path check $\epsilon_{\rm los}=0.8826\pm 0.0502$)</td>
-            <td>TEP-C0</td>
-            <td>$0.0194$ ($z_T=0.50$, $\Delta\chi^2=-8.06$ on Pantheon+ + DESI DR2 BAO + Planck $\theta_*$)</td>
-        </tr>
-        <tr>
-            <td>$\epsilon_{\rm diag}$</td>
-            <td>Model-independent high-$z$ homogeneous background-spline null diagnostic in <code>CLASS</code>/<code>hi_class</code> (subsumes retired $\epsilon_T^{\rm CMB}$, $\epsilon_T^{\rm HC}$, and $\epsilon_{\rm dyn}$ labels)</td>
-            <td>TEP-C0 / TEP-HC</td>
-            <td>$-0.0015\pm0.0037$ (C0); $0.0043\pm0.0025$ ($&lt;0.0087$ at 95% CL, HC high-$\ell$ TTTEEE)</td>
-        </tr>
-        <tr>
-            <td>$\epsilon_{\rm field}$</td>
-            <td>Logarithmic horizon-roll slope $n_s - 1 = -2\epsilon_{\rm field}$ on Paper 0 Step 87's trajectory</td>
-            <td>TEP-TH</td>
-            <td>$0.01755$ (from $n_s=0.9649$)</td>
-        </tr>
-        <tr>
-            <td>$z_T$</td>
-            <td>Late-time cosmic-web drift-turnover redshift scale (paired with $\epsilon_T$)</td>
-            <td>TEP-C0</td>
-            <td>$0.50$ (joint Pantheon+ + DESI DR2 BAO + Planck $\theta_*$)</td>
-        </tr>
-        <tr>
-            <td>$p$</td>
-            <td>Temporal-horizon conformal exponent: $A_{\rm clock}\sim\eta^{-p}$</td>
-            <td>TEP-TH</td>
-            <td>$0 \lt p\le\tfrac12$ (regular branch)</td>
-        </tr>
-        <tr>
-            <td>$r_s^{\rm TEP}/r_s^{\Lambda\rm CDM}$</td>
-            <td>Pre-recombination sound-horizon ratio</td>
-            <td>TEP-HC</td>
-            <td>$0.999994$ ($&lt;6$ ppm deviation)</td>
-        </tr>
-        <tr>
-            <td>$D=\alpha_K+\tfrac32\alpha_B^2$</td>
-            <td>No-ghost discriminant ($D=(w_c+6)\alpha_A^2$; necessary but not sufficient for linear stability — the $w_c=-5$ branch is tachyonic; production $w_c=700$ gives $D=706\,\alpha_A^2$)</td>
-            <td>TEP-HC</td>
-            <td>$(w_c+6)\alpha_A^2\ge 0$ (non-negative; GR/decoupling limit at $\alpha_A=0$)</td>
-        </tr>
-        <tr>
-            <td>$r(k_{\rm pivot})$</td>
-            <td>Native tensor-to-scalar ratio at Planck pivot</td>
-            <td>TEP-TH</td>
-            <td>$1.28\times10^{-121}$ (Planck-normalized; Paper 27 §10.6)</td>
-        </tr>
-        <tr>
-            <td>$r_{\rm max}$</td>
-            <td>Maximum tensor-to-scalar ratio across transition profile</td>
-            <td>TEP-TH</td>
-            <td>$1.26\times10^{-116}$ (fiducial $p=0.1$); $\le 1.47\times10^{-114}$ over all tested profiles $0\lt p\le1$ (Planck-normalized; Paper 27 §10.6)</td>
-        </tr>
-        <tr>
-            <td>$H_0$</td>
-            <td>Hubble parameter (TEP-C0 joint MCMC)</td>
-            <td>TEP-C0</td>
-            <td>$66.70\pm0.58$ km s$^{-1}$ Mpc$^{-1}$</td>
-        </tr>
-        <tr>
-            <td>$\rho_T$</td>
-            <td>Material Temporal-Topology saturation scale; anchors the clock-amplitude sector $S_A$ through $R_T(M)=(3M/4\pi\rho_T)^{1/3}$, surface factor $S=(\bar\rho/\rho_T)^{1/3}$</td>
-            <td>TEP / TEP-UCD</td>
-            <td>$\approx 20$ g cm$^{-3}$ ($S_\oplus\approx0.65$; $R_T(M_\oplus)\approx4{,}146$ km)</td>
-        </tr>
-        <tr>
-            <td>$\xi_{\rm disk}$</td>
-            <td>Zero-parameter planar galactic-disk kinetic invariant $g_{\rm disk}^2/(2a_t^2)$ with $g_{\rm disk}=4\pi G\rho_* z_d$ (replaces retired $\rho_{\rm half}$)</td>
-            <td>TEP / TEP-H0</td>
-            <td>Crosses $g_{\rm disk}=a_t$ at $\rho_*=a_t/(4\pi G z_d)\simeq 0.48\,M_\odot\,{\rm pc}^{-3}$ for median $z_d\simeq 388$ pc</td>
-        </tr>
-        <tr>
-            <td>$g_t \equiv a_t/c^2$</td>
-            <td>Critical shear scale of the kinetic channel of $\mathcal{S}_\Sigma(\mathcal E)$ in inverse-length form (Paper 0 quotes the acceleration form $g_t = cH_0/2$); Newtonian limit maps to local acceleration $a_t$</td>
-            <td>TEP-C0</td>
-            <td>$a_t/c^2\approx3.8\times10^{-27}$ m$^{-1}$ ($a_t\approx3.4\times10^{-10}$ m s$^{-2}$, $\sim cH_0/2$)</td>
-        </tr>
-        <tr>
-            <td>$S_8$</td>
-            <td>$\sigma_8\sqrt{\Omega_m/0.3}$ (TEP-HC joint MCMC)</td>
-            <td>TEP-HC</td>
-            <td>$0.868\pm0.025$</td>
-        </tr>
-        <tr>
-            <td>$\sigma_8^{\rm HC}$</td>
-            <td>Native hi_class matter-fluctuation amplitude</td>
-            <td>TEP-HC</td>
-            <td>$0.824$ (screened fiducial); $0.858\pm0.016$ (MCMC posterior mean)</td>
-        </tr>
-    </tbody>
+ <thead>
+ <tr>
+ <th>Symbol</th>
+ <th>Definition</th>
+ <th>Primary Paper</th>
+ <th>Fiducial / Fitted Value</th>
+ </tr>
+ </thead>
+ <tbody>
+ <tr>
+ <td>$A_{\rm clock}(z)$</td>
+ <td>Exact observational clock/redshift map: $A_{\rm clock}=(1+z)^{-1}$</td>
+ <td>TEP-TH</td>
+ <td>$(1+z)^{-1}$ (exact)</td>
+ </tr>
+ <tr>
+ <td>$A_{\rm dyn}(z)$</td>
+ <td>Dynamical shear response: $\left(1+z/z_t\right)^{-\epsilon_t}$</td>
+ <td>TEP-TH</td>
+ <td>Modifies late-time evolution</td>
+ </tr>
+ <tr>
+ <td>$\alpha_A$</td>
+ <td>Runtime logarithmic derivative $\alpha_A=d\ln A_{\rm HC}/d\ln a$; distinct from the exact endpoint map $A_{\rm clock}$</td>
+ <td>TEP-HC</td>
+ <td>Redshift-dependent; zero at the finite-profile turnover</td>
+ </tr>
+ <tr>
+ <td>$\alpha_M$, $\alpha_B$, $\alpha_K$, $\alpha_T$</td>
+ <td>Adopted runtime Jordan-frame Bellini–Sawicki EFT functions: $\alpha_M=-2\mathcal{S}_\Sigma\alpha_A$, $\alpha_B=2\mathcal{S}_\Sigma\alpha_A$, $\alpha_K=w_c\,\alpha_A^2$ with $w_c=Z_E-6$ independent of $\mathcal{S}_\Sigma$ (production $w_c=700$; the canonical image $w_c=-5$ is linearly unstable — Paper 18 closure audit), $\alpha_T=0$</td>
+ <td>TEP-HC</td>
+ <td>Adopted closure evaluated from $\alpha_A$</td>
+ </tr>
+ <tr>
+ <td>$\epsilon_T$</td>
+ <td>Single physical late-time cosmic-web drift-turnover amplitude ($z_T\simeq 0.50$, vanishing at $z\gg z_T$; pure-conformal null-path check $\epsilon_{\rm los}=0.8826\pm 0.0502$)</td>
+ <td>TEP-C0</td>
+ <td>$0.0194$ ($z_T=0.50$, $\Delta\chi^2=-8.06$ on Pantheon+ + DESI DR2 BAO + Planck $\theta_*$)</td>
+ </tr>
+ <tr>
+ <td>$\epsilon_{\rm diag}$</td>
+ <td>Model-independent high-$z$ homogeneous background-spline null diagnostic in <code>CLASS</code>/<code>hi_class</code> (subsumes retired $\epsilon_T^{\rm CMB}$, $\epsilon_T^{\rm HC}$, and $\epsilon_{\rm dyn}$ labels)</td>
+ <td>TEP-C0 / TEP-HC</td>
+ <td>$-0.0015\pm0.0037$ (C0); $0.0043\pm0.0025$ ($&lt;0.0087$ at 95% CL, HC high-$\ell$ TTTEEE)</td>
+ </tr>
+ <tr>
+ <td>$\epsilon_{\rm field}$</td>
+ <td>Logarithmic horizon-roll slope $n_s - 1 = -2\epsilon_{\rm field}$ on Paper 0 Step 87's trajectory</td>
+ <td>TEP-TH</td>
+ <td>$0.01755$ (from $n_s=0.9649$)</td>
+ </tr>
+ <tr>
+ <td>$z_T$</td>
+ <td>Late-time cosmic-web drift-turnover redshift scale (paired with $\epsilon_T$)</td>
+ <td>TEP-C0</td>
+ <td>$0.50$ (joint Pantheon+ + DESI DR2 BAO + Planck $\theta_*$)</td>
+ </tr>
+ <tr>
+ <td>$p$</td>
+ <td>Temporal-horizon conformal exponent: $A_{\rm clock}\sim\eta^{-p}$</td>
+ <td>TEP-TH</td>
+ <td>$0 \lt p\le\tfrac12$ (regular branch)</td>
+ </tr>
+ <tr>
+ <td>$r_s^{\rm TEP}/r_s^{\Lambda\rm CDM}$</td>
+ <td>Pre-recombination sound-horizon ratio</td>
+ <td>TEP-HC</td>
+ <td>$0.999994$ ($&lt;6$ ppm deviation)</td>
+ </tr>
+ <tr>
+ <td>$D=\alpha_K+\tfrac32\alpha_B^2$</td>
+ <td>No-ghost discriminant ($D=(w_c+6)\alpha_A^2$; necessary but not sufficient for linear stability — the $w_c=-5$ branch is tachyonic; production $w_c=700$ gives $D=706\,\alpha_A^2$)</td>
+ <td>TEP-HC</td>
+ <td>$(w_c+6)\alpha_A^2\ge 0$ (non-negative; GR/decoupling limit at $\alpha_A=0$)</td>
+ </tr>
+ <tr>
+ <td>$r(k_{\rm pivot})$</td>
+ <td>Native tensor-to-scalar ratio at Planck pivot</td>
+ <td>TEP-TH</td>
+ <td>$1.28\times10^{-121}$ (Planck-normalized; Paper 27 §10.6)</td>
+ </tr>
+ <tr>
+ <td>$r_{\rm max}$</td>
+ <td>Maximum tensor-to-scalar ratio across transition profile</td>
+ <td>TEP-TH</td>
+ <td>$1.26\times10^{-116}$ (fiducial $p=0.1$); $\le 1.47\times10^{-114}$ over all tested profiles $0\lt p\le1$ (Planck-normalized; Paper 27 §10.6)</td>
+ </tr>
+ <tr>
+ <td>$H_0$</td>
+ <td>Hubble parameter (TEP-C0 joint MCMC)</td>
+ <td>TEP-C0</td>
+ <td>$66.70\pm0.58$ km s$^{-1}$ Mpc$^{-1}$</td>
+ </tr>
+ <tr>
+ <td>$\rho_T$</td>
+ <td>Material Temporal-Topology saturation scale; anchors the clock-amplitude sector $S_A$ through $R_T(M)=(3M/4\pi\rho_T)^{1/3}$, surface factor $S=(\bar\rho/\rho_T)^{1/3}$</td>
+ <td>TEP / TEP-UCD</td>
+ <td>$\approx 20$ g cm$^{-3}$ ($S_\oplus\approx0.65$; $R_T(M_\oplus)\approx4{,}146$ km)</td>
+ </tr>
+ <tr>
+ <td>$\xi_{\rm disk}$</td>
+ <td>Zero-parameter planar galactic-disk kinetic invariant $g_{\rm disk}^2/(2a_t^2)$ with $g_{\rm disk}=4\pi G\rho_* z_d$ (replaces retired $\rho_{\rm half}$)</td>
+ <td>TEP / TEP-H0</td>
+ <td>Crosses $g_{\rm disk}=a_t$ at $\rho_*=a_t/(4\pi G z_d)\simeq 0.50\,M_\odot\,{\rm pc}^{-3}$ for median $z_d\simeq 388$ pc</td>
+ </tr>
+ <tr>
+ <td>$g_t \equiv a_t/c^2$</td>
+ <td>Critical shear scale of the kinetic channel of $\mathcal{S}_\Sigma(\mathcal E)$ in inverse-length form (Paper 0 quotes the acceleration form $g_t = cH_0/2$); Newtonian limit maps to local acceleration $a_t$</td>
+ <td>TEP-C0</td>
+ <td>$a_t/c^2\approx3.8\times10^{-27}$ m$^{-1}$ ($a_t\approx3.4\times10^{-10}$ m s$^{-2}$, $\sim cH_0/2$)</td>
+ </tr>
+ <tr>
+ <td>$S_8$</td>
+ <td>$\sigma_8\sqrt{\Omega_m/0.3}$ (TEP-HC high-$\ell$ TTTEEE &amp; Boltzmann closures)</td>
+ <td>TEP-HC</td>
+ <td>$0.8337\pm0.0097$ (converged high-$\ell$ TTTEEE MCMC); $0.8432$ (active screened fiducial, $w_c=700$); $0.8221$&ndash;$0.8226$ (zero-CDM fixed point); legacy low-$\ell$ boundary-saturated $0.868\pm0.025$ superseded</td>
+ </tr>
+ <tr>
+ <td>$\sigma_8^{\rm HC}$</td>
+ <td>Native hi_class matter-fluctuation amplitude</td>
+ <td>TEP-HC</td>
+ <td>$0.8225\pm0.0055$ (converged high-$\ell$ TTTEEE MCMC); $0.824$ (active screened fiducial, $w_c=700$); $0.8170$&ndash;$0.8186$ (zero-CDM fixed point); legacy low-$\ell$ boundary-saturated $0.858\pm0.016$ superseded</td>
+ </tr>
+ </tbody>
 </table>
 
 <p style="font-size:0.9em; color:#666; margin-top:1em;">
-    <em>Note:</em> Early-universe acoustics and CMB lensing operate at $\omega_{\rm cdm}=0$ with zero free $\epsilon$ parameters ($\omega_\phi=0.11815$; Paper 18 Step 21), leaving $\epsilon_T=0.0194$ ($z_T=0.50$, Step 03-14) as the single physical late-time cosmic-web drift-turnover amplitude. The EdS-diagnostic $\epsilon_T^{\rm hom} = 0.018$ (§4.4) and the high-$z$ spline null control $\epsilon_{\rm diag} = -0.0015 \pm 0.0037$ evaluate the same patched-CLASS <code>tep_epsilon_T</code> functional on counterfactual ($\Omega_\Lambda=0$) versus physical backgrounds (Step 05-11).
+ <em>Note:</em> Early-universe acoustics and CMB lensing operate at $\omega_{\rm cdm}=0$ with zero free $\epsilon$ parameters ($\omega_\phi=0.11815$; Paper 18 Step 21), leaving $\epsilon_T=0.0194$ ($z_T=0.50$, Step 03-14) as the single physical late-time cosmic-web drift-turnover amplitude. The EdS-diagnostic $\epsilon_T^{\rm hom} = 0.018$ (§4.4) and the high-$z$ spline null control $\epsilon_{\rm diag} = -0.0015 \pm 0.0037$ evaluate the same patched-CLASS <code>tep_epsilon_T</code> functional on counterfactual ($\Omega_\Lambda=0$) versus physical backgrounds (Step 05-11).
 </p>

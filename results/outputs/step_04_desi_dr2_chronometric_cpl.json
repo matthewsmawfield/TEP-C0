@@ -1,0 +1,146 @@
+{
+  "step": "step_04_desi_dr2_chronometric_cpl",
+  "title": "DESI DR2 BAO: unified Native background, SN-sector kernel, and CPL projection",
+  "status": "completed",
+  "timestamp_utc": "2026-12-23T21:09:13Z",
+  "provenance": {
+    "desi_dr2_mean_sha256": "9ac154ab583ce759c0f7eef3c978c7c70a6ead2d18774caceadf1a350a640585",
+    "desi_dr2_cov_sha256": "252a143274c8a07c78694c119617d36594f6d7965d00319ca611c6ffb886e509",
+    "n_desi_dr2_bao_rows": 13,
+    "step_03_14_json": "results/step_03_14_single_background_joint_fit.json"
+  },
+  "bao_only_chi2_full_covariance": {
+    "LCDM_Om_free": {
+      "chi2": 10.271041480213105,
+      "n_params": 2,
+      "Omega_m": 0.2974618035931069,
+      "alpha_c_over_H0rd": 29.52463300664375,
+      "dof": 11,
+      "AIC": 14.271041480213105,
+      "dchi2_vs_LCDM": 0.0
+    },
+    "CPL_Om0p305_w0wa_free": {
+      "chi2": 8.55135714630233,
+      "n_params": 3,
+      "w0": -0.8564637779028466,
+      "wa": -0.24213758900635673,
+      "alpha_c_over_H0rd": 30.23211421705166,
+      "dof": 10,
+      "AIC": 14.55135714630233,
+      "dchi2_vs_LCDM": -1.7196843339107755
+    },
+    "SN_kernel_eps0p89_fixed": {
+      "chi2": 54.31654256260566,
+      "n_params": 1,
+      "eps": 0.89,
+      "z_T": 5.0,
+      "alpha_c_over_H0rd": 29.91555038764354,
+      "dof": 12,
+      "AIC": 56.31654256260566,
+      "dchi2_vs_LCDM": 44.045501082392555
+    },
+    "SN_kernel_eps_free": {
+      "chi2": 16.232298682177685,
+      "n_params": 2,
+      "eps": 0.7266903275482893,
+      "z_T": 5.0,
+      "alpha_c_over_H0rd": 31.495628373865642,
+      "dof": 11,
+      "AIC": 20.232298682177685,
+      "dchi2_vs_LCDM": 5.96125720196458
+    },
+    "Native_joint_best_fit": {
+      "chi2": 6.717449730588257,
+      "n_params": 4,
+      "params": {
+        "Om": 0.2955181092975663,
+        "eps": 0.01940109009733309,
+        "zT": 0.4989658576898516
+      },
+      "alpha_c_over_H0rd": 29.534677930345723,
+      "note": "Native parameters fixed at the Step 03-14 Pantheon+ + DESI DR2 + Planck theta* joint best fit (Om, eps, z_T counted as fitted parameters); alpha profiled on BAO.",
+      "dof": 9,
+      "AIC": 14.717449730588257,
+      "dchi2_vs_LCDM": -3.5535917496248484
+    }
+  },
+  "step_03_14_joint_SN_BAO_CMB": {
+    "Native": {
+      "params": {
+        "Om": 0.2955181092975663,
+        "eps": 0.01940109009733309,
+        "zT": 0.4989658576898516
+      },
+      "chi2": 1392.8213784376817,
+      "parts": {
+        "SN": 1386.060424243582,
+        "BAO": 6.760457721949876,
+        "CMB": 0.0004964721497269873
+      },
+      "dchi2_vs_LCDM": -8.05531250057129,
+      "dAIC_vs_LCDM": -4.05531250057129
+    },
+    "LCDM": {
+      "params": {
+        "Om": 0.29736555699087863
+      },
+      "chi2": 1400.876690938253,
+      "parts": {
+        "SN": 1390.2898016211211,
+        "BAO": 10.583426531965753,
+        "CMB": 0.0034627851663103677
+      }
+    }
+  },
+  "native_cpl_projection_DM_DH": {
+    "Omega_m_0.2955": {
+      "Omega_m": 0.2955181092975663,
+      "w0": -0.8952489972392321,
+      "wa": 0.0345705894579772,
+      "ruler_scale": 1.0218740580136094,
+      "rms_percent_DM_DH": 0.2669272030637947,
+      "max_abs_percent_DM": 0.23547493144296724,
+      "max_abs_percent_DH": 0.6079871634185685,
+      "cpl_w_equals_minus1_crossing_z": null,
+      "quadrant_w0_gt_m1_wa_lt_0": false,
+      "optimizer_converged": true
+    },
+    "Omega_m_0.3050": {
+      "Omega_m": 0.305,
+      "w0": -0.8642583196221754,
+      "wa": -0.17655144796333117,
+      "ruler_scale": 1.0253277101803868,
+      "rms_percent_DM_DH": 0.22247001339889858,
+      "max_abs_percent_DM": 0.45028008863610786,
+      "max_abs_percent_DH": 0.5580007332035865,
+      "cpl_w_equals_minus1_crossing_z": 3.326205671066672,
+      "quadrant_w0_gt_m1_wa_lt_0": true,
+      "optimizer_converged": true
+    },
+    "Omega_m_0.3150": {
+      "Omega_m": 0.315,
+      "w0": -0.8212077354388736,
+      "wa": -0.4333176770147716,
+      "ruler_scale": 1.0300017625781288,
+      "rms_percent_DM_DH": 0.20933957065543807,
+      "max_abs_percent_DM": 0.850455993786467,
+      "max_abs_percent_DH": 0.6749532217056099,
+      "cpl_w_equals_minus1_crossing_z": 0.7024534911369156,
+      "quadrant_w0_gt_m1_wa_lt_0": true,
+      "optimizer_converged": true
+    }
+  },
+  "native_apparent_w_z_step_03_14": {
+    "Om_eff_used": 0.2955181092975663,
+    "w": {
+      "0.1": -0.9467709416064756,
+      "0.5": -0.9004494087567754,
+      "1.0": -1.0950061604973815,
+      "1.5": -1.0008327879760262,
+      "2.0": -0.986014654452858,
+      "2.5": -0.9745748993783752
+    },
+    "rhoDE_negative_from_z": null
+  },
+  "interpretation": "The DESI-facing TEP background is the unified Native branch of Step 03-14. Its CPL projection lies in the w0 > -1, wa < 0 quadrant for Omega_m >= 0.305 and its apparent w(z) crosses -1 near z ~ 1, the same sign pattern as the DESI DR2 evolving-dark-energy preference, with smaller amplitude. The eps ~ 0.89 line-of-sight kernel is the supernova-sector distance law and is not a standard-ruler BAO background."
+}

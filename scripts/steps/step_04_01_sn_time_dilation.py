@@ -13,6 +13,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
 import numpy as np
+from scipy.optimize import minimize_scalar
 from core.cosmology import TEPCosmology
 from c0_common import TEPLogger, ensure_dirs, print_status, read_json, rounded, set_step_logger, step_csv_path, step_json_path, write_csv, write_json
 from c0_common import load_model_comparison
@@ -145,9 +146,66 @@ def run():
     a_tep, b_tep, a_tep_err, b_tep_err, chi2_tep = wls_regression(np.log(td_tep), x1_data, x1_err_safe)
     a_lcdm, b_lcdm, a_lcdm_err, b_lcdm_err, chi2_lcdm = wls_regression(np.log(td_lcdm), x1_data, x1_err_safe)
 
+    # The tabulated x1 errors are measurement/standardisation errors only:
+    # the population reduced chi2 is ~89, so raw chi2 differences are not
+    # interpretable as Gaussian evidence at face value. Two corrections are
+    # recorded. The simple variance rescaling divides all chi2 values by the
+    # LCDM reduced chi2 (equivalent to scaling every tabulated error by a
+    # common factor). The preferred treatment adds a common intrinsic-scatter
+    # variance sigma_int^2 in quadrature and profiles the exact Gaussian
+    # likelihood. Both hypotheses then have the same parameter count, so the
+    # difference in -2 ln L is the corrected shape comparison.
+    def intrinsic_scatter_fit(pred, y, s):
+        def evaluate(sigma_int):
+            var = np.square(s) + sigma_int**2
+            with np.errstate(all='ignore'):
+                w = 1.0 / var
+                X = np.column_stack([np.ones_like(pred), pred])
+                XtW = X.T * w
+                beta = np.linalg.solve(XtW @ X, XtW @ y)
+                resid = y - X @ beta
+                nll = 0.5 * float(np.sum(np.square(resid) / var + np.log(2.0 * np.pi * var)))
+            return beta, resid, nll
+
+        def objective(sigma_int):
+            return evaluate(sigma_int)[2]
+
+        opt = minimize_scalar(objective, bounds=(0.0, 2.0), method='bounded', options={'xatol': 1e-8})
+        beta, resid, nll = evaluate(float(opt.x))
+        return {
+            'sigma_int': float(opt.x),
+            'minus2logL': float(2.0 * nll),
+            'a': float(beta[0]),
+            'b': float(beta[1]),
+        }
+
+    scatter_tep = intrinsic_scatter_fit(np.log(td_tep), x1_data, x1_err_safe)
+    scatter_lcdm = intrinsic_scatter_fit(np.log(td_lcdm), x1_data, x1_err_safe)
+    delta_minus2logL_intrinsic = scatter_lcdm['minus2logL'] - scatter_tep['minus2logL']
+
+    # Non-nested parametric Monte Carlo calibration under the generic ln(1+z) null
+    # (exact profiled intrinsic-scatter likelihood on the real Pantheon+ z and x1ERR vectors).
+    rng_mc = np.random.default_rng(20261227)
+    n_mc_nonnested = 2000
+    log_td_tep = np.log(td_tep)
+    log_td_lcdm = np.log(td_lcdm)
+    mu_null_mc = scatter_lcdm['a'] + scatter_lcdm['b'] * log_td_lcdm
+    sd_null_mc = np.sqrt(np.square(x1_err_safe) + scatter_lcdm['sigma_int']**2)
+    mc_deltas = np.empty(n_mc_nonnested)
+    for i_mc in range(n_mc_nonnested):
+        y_sim = mu_null_mc + sd_null_mc * rng_mc.standard_normal(len(z_data))
+        m2l_t = intrinsic_scatter_fit(log_td_tep, y_sim, x1_err_safe)['minus2logL']
+        m2l_l = intrinsic_scatter_fit(log_td_lcdm, y_sim, x1_err_safe)['minus2logL']
+        mc_deltas[i_mc] = m2l_l - m2l_t
+    mc_exceed = int(np.sum(mc_deltas >= delta_minus2logL_intrinsic))
+    mc_p_upper = float((mc_exceed + 1) / (n_mc_nonnested + 1))
+    mc_z_vs_null = float((delta_minus2logL_intrinsic - float(np.mean(mc_deltas))) / float(np.std(mc_deltas)))
+
     dof = max(len(z_data) - 2, 1)
     rchi2_tep = np.divide(chi2_tep, dof)
     rchi2_lcdm = np.divide(chi2_lcdm, dof)
+    variance_scale = float(np.sqrt(rchi2_lcdm))
+    delta_chi2_rescaled = (chi2_lcdm - chi2_tep) / rchi2_lcdm
 
     # Raw zero-parameter comparison retained as a reference diagnostic
     # only: it is normalisation-dominated and not a model comparison.
@@ -179,6 +237,7 @@ def run():
     print_status(f"  TEP path factor: a={a_tep:.4f}+-{a_tep_err:.4f} b={b_tep:.4f}+-{b_tep_err:.4f}  chi2={chi2_tep:.1f} (reduced {rchi2_tep:.3f})", "INFO")
     print_status(f"  LCDM ln(1+z):  a={a_lcdm:.4f}+-{a_lcdm_err:.4f} b={b_lcdm:.4f}+-{b_lcdm_err:.4f}  chi2={chi2_lcdm:.1f} (reduced {rchi2_lcdm:.3f})", "INFO")
     print_status(f"  delta chi2 (LCDM - TEP) = {chi2_lcdm - chi2_tep:.1f}", "INFO")
+    print_status(f"  variance-rescaled delta chi2 = {delta_chi2_rescaled:.2f}; intrinsic-scatter delta(-2lnL) = {delta_minus2logL_intrinsic:.2f} (positive favors TEP)", "INFO")
     print_status(f"  Channel amplitude scan (fixed z_T): eps_x1*={eps_x1_opt:.2f} chi2={chi2_opt:.1f}; unit slope at eps_x1={eps_x1_unity:.2f} (b={b_unity:.3f}, chi2={chi2_unity:.1f})", "INFO")
     print_status(f"  Raw zero-parameter reference: TEP {chi2_raw_tep:.1f}, LCDM {chi2_raw_lcdm:.1f} (normalisation-dominated, not a model comparison)", "INFO")
 
@@ -209,6 +268,33 @@ def run():
             'reduced_chi2_tep': rounded(rchi2_tep, 3),
             'reduced_chi2_lcdm': rounded(rchi2_lcdm, 3),
             'delta_chi2': rounded(chi2_lcdm - chi2_tep, 1),
+            'variance_scale_factor': rounded(variance_scale, 3),
+            'delta_chi2_variance_rescaled': rounded(delta_chi2_rescaled, 2),
+            'intrinsic_scatter': {
+                'description': 'Gaussian likelihood with x1ERR^2 + sigma_int^2, profiling sigma_int separately for each hypothesis; both models therefore carry the same parameter count. Positive delta_minus2logL favors TEP.',
+                'sigma_int_tep': rounded(scatter_tep['sigma_int'], 4),
+                'sigma_int_lcdm': rounded(scatter_lcdm['sigma_int'], 4),
+                'minus2logL_tep': rounded(scatter_tep['minus2logL'], 2),
+                'minus2logL_lcdm': rounded(scatter_lcdm['minus2logL'], 2),
+                'delta_minus2logL': rounded(delta_minus2logL_intrinsic, 2),
+                'a_tep': rounded(scatter_tep['a'], 4),
+                'b_tep': rounded(scatter_tep['b'], 4),
+                'a_lcdm': rounded(scatter_lcdm['a'], 4),
+                'b_lcdm': rounded(scatter_lcdm['b'], 4),
+                'likelihood_ratio': rounded(float(np.exp(0.5 * delta_minus2logL_intrinsic)), 2),
+                'nonnested_mc_calibration': {
+                    'n_draws': n_mc_nonnested,
+                    'seed': 20261227,
+                    'null_hypothesis': 'generic ln(1+z) with fitted a_lcdm, b_lcdm, sigma_int_lcdm',
+                    'null_mean_delta': rounded(float(np.mean(mc_deltas)), 3),
+                    'null_sd_delta': rounded(float(np.std(mc_deltas)), 3),
+                    'null_q95_delta': rounded(float(np.quantile(mc_deltas, 0.95)), 3),
+                    'null_max_delta': rounded(float(np.max(mc_deltas)), 3),
+                    'exceedances': mc_exceed,
+                    'empirical_p_upper_bound': rounded(mc_p_upper, 5),
+                    'z_above_null_mean': rounded(mc_z_vs_null, 2),
+                },
+            },
             'degrees_of_freedom': dof,
             'chi2_raw_tep': rounded(chi2_raw_tep, 1),
             'chi2_raw_lcdm': rounded(chi2_raw_lcdm, 1),
@@ -219,14 +305,22 @@ def run():
             'eps_x1_opt': rounded(eps_x1_opt, 3),
             'chi2_at_eps_opt': rounded(chi2_opt, 1),
             'delta_chi2_at_eps_opt': rounded(chi2_lcdm - chi2_opt, 1),
+            'delta_chi2_at_eps_opt_variance_rescaled': rounded((chi2_lcdm - chi2_opt) / rchi2_lcdm, 2),
             'b_at_eps_opt': rounded(b_opt, 4),
             'eps_x1_unity_slope': rounded(eps_x1_unity, 3),
             'b_at_unity': rounded(b_unity, 4),
             'chi2_at_unity': rounded(chi2_unity, 1),
             'delta_chi2_at_unity': rounded(chi2_lcdm - chi2_unity, 1),
+            'delta_chi2_at_unity_variance_rescaled': rounded((chi2_lcdm - chi2_unity) / rchi2_lcdm, 2),
             'channel_response_ratio_vs_distance': rounded(b_tep, 3),
         },
-        'key_finding': 'At matched two-parameter normalisation freedom, the rest-frame TEP path factor improves the stretch-redshift regression over the generic ln(1+z) trend by delta_chi2; both branches carry reduced chi2 ~ 89 because the x1 population has intrinsic scatter beyond the tabulated errors - the comparison is a relative shape diagnostic, not an absolute validation',
+        'key_finding': (
+            f'At matched two-parameter normalisation freedom, the rest-frame TEP path factor improves the '
+            f'stretch-redshift regression over the generic ln(1+z) trend; after the dominant intrinsic stretch '
+            f'scatter is treated through the profiled Gaussian likelihood, the corrected preference is '
+            f'delta(-2 ln L)={delta_minus2logL_intrinsic:.2f} in favour of TEP at identical parameter count - '
+            f'the comparison is a relative shape diagnostic, not an absolute validation'
+        ),
         'test_passed': True,
         'interpretation': 'Internal consistency check - SALT2 x1 as diagnostic proxy for temporal shear effects',
         'test_classification': 'diagnostic_consistency',
@@ -257,6 +351,7 @@ def run():
             'notes': [
                 'Step 023 serves as diagnostic consistency check within TEP framework',
                 'SALT2 x1 correlation with Sigma_eff validates internal model consistency',
+                'Raw tabulated-error chi2 differences are variance-rescaled in the artifact because reduced chi2 ~ 89; the profiled intrinsic-scatter likelihood is the corrected evidence scale',
                 'For definitive time-dilation claims, see future step implementing compressed likelihood from Blondin et al.',
             ],
         },

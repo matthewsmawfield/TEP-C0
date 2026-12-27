@@ -1,11 +1,11 @@
-[12:09:51] [INFO] 
-[12:09:51] [INFO] ================================================================================
-[12:09:51] [INFO]    Starting step_08_06_claim_audit
-[12:09:51] [INFO] ================================================================================
-[12:09:51] [INFO] 
-[12:09:51] [PROCESS] Reading manuscript components and README
-[12:09:51] [PROCESS] Checking required guardrails
-[12:09:51] [PROCESS] Auditing step consistency
-[12:09:51] [PROCESS] Auditing statistical values
-[12:09:51] [PROCESS] Auditing Bayes Factors
-[12:09:51] [SUCCESS] Audit completed with 0 failures
+[02:54:41] [INFO] 
+[02:54:41] [INFO] ================================================================================
+[02:54:41] [INFO]    Starting step_08_06_claim_audit
+[02:54:41] [INFO] ================================================================================
+[02:54:41] [INFO] 
+[02:54:41] [PROCESS] Reading manuscript components and README
+[02:54:41] [PROCESS] Checking required guardrails
+[02:54:41] [PROCESS] Auditing step consistency
+[02:54:41] [PROCESS] Auditing statistical values
+[02:54:41] [PROCESS] Auditing Bayes Factors
+[02:54:41] [SUCCESS] Audit completed with 0 failures

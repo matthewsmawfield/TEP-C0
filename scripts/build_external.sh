@@ -40,7 +40,7 @@ fi
 echo "[CLASS] Building libclass.a and classy Python extension..."
 make -C "${CLASS_DIR}" clean || true
 make -C "${CLASS_DIR}" -j"$(getconf _NPROCESSORS_ONLN 2>/dev/null || echo 4)"
-(cd "${CLASS_DIR}/python" && "${PYTHON_BIN}" setup.py build)
+(cd "${CLASS_DIR}/python" && "${PYTHON_BIN}" setup.py build_ext --inplace)
 
 # 2. Build AlterBBN
 BBN_DIR="${EXT_DIR}/AlterBBN"
@@ -55,3 +55,4 @@ make -C "${BBN_DIR}" clean || true
 make -C "${BBN_DIR}" CC="${CC:-gcc}"
 
 echo "=== External build complete ==="
+echo "For Python imports, add ${CLASS_DIR}/python to PYTHONPATH."

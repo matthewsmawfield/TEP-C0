@@ -78,3 +78,12 @@ manuscripts/
 
 # Cleanup / hygiene rules
 .venv*/
+
+!results/
+!results/**
+
+# Uncompressed Cobaya MCMC chain files exceed GitHub's 100 MB limit; canonical .1.txt.gz archives remain tracked
+results/outputs/*.1.txt
+results/outputs/**/*.1.txt
+!results/outputs/*.1.txt.gz
+!results/outputs/**/*.1.txt.gz

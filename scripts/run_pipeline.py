@@ -52,6 +52,7 @@ PIPELINE_STEPS = [
     ("step_03_13_raw_standardization_drift", "Raw standardization drift", ["step_03_11_env_modulated_kernel"]),
     ("step_03_14_single_background_joint_fit", "Single background joint fit", ["step_01_02_data_ingestion", "step_03_01_three_model_comparison"]),
     ("step_03_07_likelihood_synthesis", "Likelihood synthesis", ["step_03_01_three_model_comparison", "step_03_02_independent_mcmc", "step_03_04_cobaya_mcmc"]),
+    ("step_04_desi_dr2_chronometric_cpl", "DESI DR2 Native-background CPL projection", ["step_03_14_single_background_joint_fit", "step_01_07_download_desi"]),
     ("step_04_01_sn_time_dilation", "Sn time dilation", ["step_03_01_three_model_comparison"]),
     ("step_04_02_sn_tolman", "Sn tolman", ["step_03_01_three_model_comparison"]),
     ("step_04_03_tolman_sb", "Tolman sb", ["step_03_01_three_model_comparison"]),

@@ -1,0 +1,33 @@
+{
+  "step": "99",
+  "name": "TEP-C0 First-Principles SymPy Audit",
+  "timestamp_utc": "2026-12-27T10:12:21.876079+00:00",
+  "audits": {
+    "audit_1_weyl_transformation": {
+      "F_phi": "M_Pl**2*exp(-2*beta_A*phi/M_Pl)",
+      "W_phi": "(1 - 6*beta_A**2)*exp(-2*beta_A*phi/M_Pl)",
+      "W_at_beta_minus1": "-5*exp(2*phi/M_Pl)",
+      "U_phi": "V*exp(-4*beta_A*phi/M_Pl)",
+      "jordan_ghost_free_2WF_plus_3Fp2": "2*M_Pl**2*exp(-4*beta_A*phi/M_Pl)",
+      "verified": true
+    },
+    "audit_2_bellini_sawicki_eft": {
+      "alpha_M": "-2*alpha_A",
+      "alpha_B": "2*alpha_A",
+      "alpha_K_general_beta": "-6*alpha_A**2 + alpha_A**2/beta_A**2",
+      "alpha_K_beta_minus1": "-5*alpha_A**2",
+      "D_no_ghost_general_beta": "alpha_A**2/beta_A**2",
+      "D_no_ghost_beta_minus1": "alpha_A**2",
+      "verified": true
+    },
+    "audit_3_native_background_and_core_parity": {
+      "alpha_A_z0_limit": "-epsilon_T",
+      "M_z0_limit": "-z_T**2/(-epsilon_T*z_T**2 - z_T**2)",
+      "max_abs_err_alpha_A": 2.7755575615628914e-17,
+      "max_abs_err_M": 2.220446049250313e-16,
+      "max_abs_err_eft": 5.551115123125783e-17,
+      "verified": true
+    }
+  },
+  "status": "PASSED"
+}

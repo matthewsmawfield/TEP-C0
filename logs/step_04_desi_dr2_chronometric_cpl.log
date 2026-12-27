@@ -1,0 +1,14 @@
+[00:09:12] [INFO] 
+[00:09:12] [INFO] ================================================================================
+[00:09:12] [INFO]    Starting step_04_desi_dr2_chronometric_cpl: DESI DR2 BAO — Native unified background and CPL projection
+[00:09:12] [INFO] ================================================================================
+[00:09:12] [INFO] 
+[00:09:12] [INFO]   BAO-only LCDM_Om_free                 chi2=   10.27 dof=11 AIC=   14.27
+[00:09:12] [INFO]   BAO-only CPL_Om0p305_w0wa_free        chi2=    8.55 dof=10 AIC=   14.55
+[00:09:12] [INFO]   BAO-only SN_kernel_eps0p89_fixed      chi2=   54.32 dof=12 AIC=   56.32
+[00:09:12] [INFO]   BAO-only SN_kernel_eps_free           chi2=   16.23 dof=11 AIC=   20.23
+[00:09:12] [INFO]   BAO-only Native_joint_best_fit        chi2=    6.72 dof= 9 AIC=   14.72
+[00:09:13] [INFO]   Native -> CPL at Om=0.2955: w0=-0.895, wa=+0.035 (D_M+D_H rms 0.267%)
+[00:09:13] [INFO]   Native -> CPL at Om=0.3050: w0=-0.864, wa=-0.177 (D_M+D_H rms 0.222%)
+[00:09:13] [INFO]   Native -> CPL at Om=0.3150: w0=-0.821, wa=-0.433 (D_M+D_H rms 0.209%)
+[00:09:13] [SUCCESS] Wrote /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-C0/results/outputs/step_04_desi_dr2_chronometric_cpl.json

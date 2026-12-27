@@ -1,4 +1,5 @@
-v0.6 (Athens) — 15 December 2026 — Native clock-transport predictions in the {Omega_X, mu, Sigma} reconstruction basis
+v0.7 (Athens) — 27 December 2026 — DESI DR2 native-background BAO/CPL analysis and joint cosmological fit
 
-- Demonstrated that the native clock-transport background and zero-parameter scalar closure reproduce all five late-time departures reconstructed by Gallavotti and Silvestri (2026): the Omega_X turnover at z = 0.644 to 0.661, simultaneous mu > 1 and Sigma < 1 at c_GW = c_gamma, sub-unity Limber lensing projection Sigma_proj = 0.942 to 0.949 resolving S_8 tension at fixed sigma_8 = 0.824, the z <= 1 versus z ~ 2 window split, and the background-perturbation signal-to-noise hierarchy
-- Expanded the deterministic cosmological validation suite with high-redshift Lyman-alpha BAO and native likelihood-ratio bootstrap tests, and synchronized companion citations
+- Evaluated the unified native TEP background against the full DESI DR2 BAO covariance, achieving BAO-only chi^2 = 6.72 versus 10.27 for LambdaCDM and a joint Pantheon+ + DESI DR2 + Planck-theta* improvement of Delta chi^2 = -8.06 (Delta AIC = -4.06).
+- Clarified the two-channel split between the open-path supernova transport kernel and the standard-ruler BAO background, and derived the ghost-free apparent equation-of-state CPL projection across the DESI baseline.
+- Reported the additive intrinsic-scatter supernova stretch likelihood (Delta(-2 ln L) = -7.23, 37:1 odds at fixed parameter count) and standardized equation formatting throughout.
