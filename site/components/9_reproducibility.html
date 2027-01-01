@@ -242,7 +242,7 @@ TEP-C0/
  </tr>
 
  <tr style="background: #e0e6ed;">
- <td colspan="5" style="padding: 0.4em; font-weight: 600;">Stage 3: Model Comparison and MCMC (15 steps)</td>
+ <td colspan="5" style="padding: 0.4em; font-weight: 600;">Stage 3: Model Comparison and MCMC (16 steps)</td>
  </tr>
  <tr style="border-bottom: 1px solid #d0d7e0;">
  <td style="padding: 0.4em;">Core</td>
@@ -323,7 +323,14 @@ TEP-C0/
  </tr>
  <tr style="border-bottom: 1px solid #d0d7e0; background: #f8f9fb;">
  <td style="padding: 0.4em;">Core</td>
- <td style="padding: 0.4em;">3.11</td>
+ <td style="padding: 0.4em;">3.11a</td>
+ <td style="padding: 0.4em;"><code>step_03_11_env_modulated_kernel.py</code></td>
+ <td style="padding: 0.4em;">Per-sightline environment-modulated supernova transport kernel</td>
+ <td style="padding: 0.4em;">~15 s</td>
+ </tr>
+ <tr style="border-bottom: 1px solid #d0d7e0; background: #f8f9fb;">
+ <td style="padding: 0.4em;">Core</td>
+ <td style="padding: 0.4em;">3.11b</td>
  <td style="padding: 0.4em;"><code>step_03_11_sn_luminosity_drift_profile.py</code></td>
  <td style="padding: 0.4em;">Joint Pantheon+ profile likelihood over interior $G_{\rm loc}$-tracking fraction $\varepsilon$ ($\varepsilon &lt; 0.150$ at $3\sigma$, $\Delta\chi^2 = 805.8$ at $\varepsilon=1$)</td>
  <td style="padding: 0.4em;">~15 s</td>
@@ -404,49 +411,49 @@ TEP-C0/
  </tr>
  <tr style="border-bottom: 1px solid #d0d7e0;">
  <td style="padding: 0.4em;">DDR</td>
- <td style="padding: 0.4em;">4.6</td>
+ <td style="padding: 0.4em;">4.7</td>
  <td style="padding: 0.4em;"><code>step_04_07_highz_ddr.py</code></td>
  <td style="padding: 0.4em;">High-$z$ Ly-$\alpha$ BAO $r_s$-independent Alcock–Paczyński $F_{\rm AP}(z)$ test (DESI DR1, eBOSS DR16); high-$z$ DDR explicitly marked unconstrained pending independent $z\approx 2.3$ $D_L$ data (empirical DDR is Step 04-10)</td>
  <td style="padding: 0.4em;">~1 s</td>
  </tr>
  <tr style="border-bottom: 1px solid #d0d7e0; background: #f8f9fb;">
  <td style="padding: 0.4em;">SNe</td>
- <td style="padding: 0.4em;">4.7</td>
+ <td style="padding: 0.4em;">4.8</td>
  <td style="padding: 0.4em;"><code>step_04_08_host_mass_step_prediction.py</code></td>
  <td style="padding: 0.4em;">Host-mass-step mini-analysis: locked TEP prediction vs fitted $\Lambda$CDM nuisance</td>
  <td style="padding: 0.4em;">~5 s</td>
  </tr>
  <tr style="border-bottom: 1px solid #d0d7e0;">
  <td style="padding: 0.4em;">PPN</td>
- <td style="padding: 0.4em;">2.4.5</td>
+ <td style="padding: 0.4em;">4.9</td>
  <td style="padding: 0.4em;"><code>step_04_09_ppn_constraints.py</code></td>
  <td style="padding: 0.4em;">Solar System PPN constraint derivation with gradient-dependent screening</td>
  <td style="padding: 0.4em;">~1 s</td>
  </tr>
  <tr style="border-bottom: 1px solid #d0d7e0; background: #f8f9fb;">
  <td style="padding: 0.4em;">DDR</td>
- <td style="padding: 0.4em;">4.5</td>
+ <td style="padding: 0.4em;">4.10</td>
  <td style="padding: 0.4em;"><code>step_04_10_tep_native_ddr.py</code></td>
  <td style="padding: 0.4em;">TEP-native distance-duality re-analysis</td>
  <td style="padding: 0.4em;">~1 s</td>
  </tr>
  <tr style="border-bottom: 1px solid #d0d7e0;">
  <td style="padding: 0.4em;">SNe</td>
- <td style="padding: 0.4em;">4.8</td>
+ <td style="padding: 0.4em;">4.11</td>
  <td style="padding: 0.4em;"><code>step_04_11_sn_robustness_systematics.py</code></td>
  <td style="padding: 0.4em;">Prior, redshift-cut, covariance, and sampler robustness grid for TEP M1</td>
  <td style="padding: 0.4em;">~10 min</td>
  </tr>
  <tr style="border-bottom: 1px solid #d0d7e0; background: #f8f9fb;">
  <td style="padding: 0.4em;">SNe</td>
- <td style="padding: 0.4em;">4.9</td>
+ <td style="padding: 0.4em;">4.12</td>
  <td style="padding: 0.4em;"><code>step_04_12_external_sn_validation.py</code></td>
  <td style="padding: 0.4em;">External validation on Union3 binned compilation</td>
  <td style="padding: 0.4em;">~1 s</td>
  </tr>
 
  <tr style="background: #e0e6ed;">
- <td colspan="5" style="padding: 0.4em; font-weight: 600;">Stage 5: CMB and Big Bang Nucleosynthesis (10 steps)</td>
+ <td colspan="5" style="padding: 0.4em; font-weight: 600;">Stage 5: CMB and Big Bang Nucleosynthesis (11 steps)</td>
  </tr>
  <tr style="border-bottom: 1px solid #d0d7e0;">
  <td style="padding: 0.4em;">CMB</td>
@@ -518,6 +525,13 @@ TEP-C0/
  <td style="padding: 0.4em;">Cross-check TEP-HC Boltzmann spectral outputs (acoustic-scale ratio)</td>
  <td style="padding: 0.4em;">~1 s</td>
  </tr>
+ <tr style="border-bottom: 1px solid #d0d7e0;">
+ <td style="padding: 0.4em;">CMB</td>
+ <td style="padding: 0.4em;">5.11</td>
+ <td style="padding: 0.4em;"><code>step_05_11_acoustic_gate_consistency.py</code></td>
+ <td style="padding: 0.4em;">Reconcile EdS acoustic existence diagnostic against the joint-fit homogeneous spline bound ($5.3\sigma$ branch separation)</td>
+ <td style="padding: 0.4em;">~1 s</td>
+ </tr>
 
  <tr style="background: #e0e6ed;">
  <td colspan="5" style="padding: 0.4em; font-weight: 600;">Stage 6: BAO and Structure Growth (7 steps)</td>
@@ -554,7 +568,7 @@ TEP-C0/
  <td style="padding: 0.4em;">Growth</td>
  <td style="padding: 0.4em;">6.5</td>
  <td style="padding: 0.4em;"><code>step_06_05_growth_rsd.py</code></td>
- <td style="padding: 0.4em;">Redshift-space distortion comparison (f sigma_8)</td>
+ <td style="padding: 0.4em;">Redshift-space distortion comparison ($f\sigma_8$)</td>
  <td style="padding: 0.4em;">~2 s</td>
  </tr>
  <tr style="border-bottom: 1px solid #d0d7e0; background: #f8f9fb;">
@@ -568,7 +582,7 @@ TEP-C0/
  <td style="padding: 0.4em;">Growth</td>
  <td style="padding: 0.4em;">6.7</td>
  <td style="padding: 0.4em;"><code>step_06_07_alphaM_growth_validation.py</code></td>
- <td style="padding: 0.4em;">First-principles alpha_M-modified growth ODE: four-scenario sigma_8 comparison</td>
+ <td style="padding: 0.4em;">First-principles $\alpha_M$-modified growth ODE: four-scenario $\sigma_8$ comparison</td>
  <td style="padding: 0.4em;">~2 s</td>
  </tr>
 
@@ -716,18 +730,18 @@ TEP-C0/
  </tr>
  <tr style="border-bottom: 1px solid #d0d7e0;">
  <td style="padding: 0.4em;">Model Comparison and MCMC (Stage 3)</td>
- <td style="padding: 0.4em;">15</td>
+ <td style="padding: 0.4em;">16</td>
  <td style="padding: 0.4em;">~98 min</td>
  </tr>
  <tr style="border-bottom: 1px solid #d0d7e0; background: #f8f9fb;">
  <td style="padding: 0.4em;">SNe Tests and DDR (Stage 4)</td>
- <td style="padding: 0.4em;">12</td>
- <td style="padding: 0.4em;">~15 s</td>
+ <td style="padding: 0.4em;">13</td>
+ <td style="padding: 0.4em;">~10 min</td>
  </tr>
  <tr style="border-bottom: 1px solid #d0d7e0;">
  <td style="padding: 0.4em;">CMB and BBN (Stage 5)</td>
- <td style="padding: 0.4em;">10</td>
- <td style="padding: 0.4em;">~11 s</td>
+ <td style="padding: 0.4em;">11</td>
+ <td style="padding: 0.4em;">~12 s</td>
  </tr>
  <tr style="border-bottom: 1px solid #d0d7e0; background: #f8f9fb;">
  <td style="padding: 0.4em;">BAO and Growth (Stage 6)</td>
@@ -744,10 +758,15 @@ TEP-C0/
  <td style="padding: 0.4em;">8</td>
  <td style="padding: 0.4em;">~7 s</td>
  </tr>
+ <tr style="border-bottom: 1px solid #d0d7e0;">
+ <td style="padding: 0.4em;">Observer-Comparison Refresh Helper</td>
+ <td style="padding: 0.4em;">1</td>
+ <td style="padding: 0.4em;">~5 s</td>
+ </tr>
  <tr style="border-bottom: 2px solid #4a7fb5; font-weight: 600;">
  <td style="padding: 0.4em;">Total</td>
  <td style="padding: 0.4em;">76</td>
- <td style="padding: 0.4em;">~95 min (~1.6 h)</td>
+ <td style="padding: 0.4em;">~109 min (~1.8 h)</td>
  </tr>
  </table>
 
@@ -770,7 +789,7 @@ python scripts/run_pipeline.py --validate
 # 4. Run full pipeline (generates all results and figures)
 python scripts/run_pipeline.py
 
-# 4. Results will be in:
+# 5. Results will be in:
 #    - results/            (JSON/CSV data)
 #    - results/figures/   (PNG/PDF plots)
 #    - logs/              (Detailed execution logs)
@@ -822,10 +841,10 @@ python scripts/run_pipeline.py --steps step_04_04_distance_duality step_04_05_dd
  <td style="padding: 0.4em;">Runtime (full)</td>
  <td style="padding: 0.4em;">~4 h (4 cores)</td>
  <td style="padding: 0.4em;">~1.5 h (8+ cores)</td>
- <td style="padding: 0.4em;">~95 min (M4 Pro)</td>
+ <td style="padding: 0.4em;">~109 min (M4 Pro)</td>
  </tr>
  <tr style="border-bottom: 1px solid #d0d7e0;">
- <td style="padding: 0.4em;">Runtime (&ndash;core)</td>
+ <td style="padding: 0.4em;">Runtime (<code>--core</code>)</td>
  <td style="padding: 0.4em;">~1 min</td>
  <td style="padding: 0.4em;">~30 s</td>
  <td style="padding: 0.4em;">~20 s</td>
@@ -834,7 +853,7 @@ python scripts/run_pipeline.py --steps step_04_04_distance_duality step_04_05_dd
 
  <h4>Key Analysis Outputs</h4>
  <ul>
- <li><code>results/current_model_comparison.json</code> — Observer-consistent evidence table quoted in the main text (<em>d</em><sub>L</sub> = (1+<em>z</em><sub>HEL</sub>) &chi;(<em>z</em><sub>HD</sub>); bounded Gaussian intercept integral with adaptive shape quadrature) for M0a_LCDM, M0b_EdS, M1 variants, M2_PureShear, M3_wCDM and M4_CPL; generated by <code>scripts/steps/refresh_observer_comparison.py</code> and loaded, with a source-hash guard, by every downstream reporting step through <code>load_model_comparison()</code></li>
+ <li><code>results/current_model_comparison.json</code> — Observer-consistent evidence table quoted in the main text (<em>d</em><sub>L</sub> = (1+<em>z</em><sub>HEL</sub>) &chi;(<em>z</em><sub>HD</sub>); bounded Gaussian intercept integral with adaptive shape quadrature) for M0a_LCDM, M0b_EdS, M1 variants, M2_PureConformal_Control, M3_wCDM and M4_CPL; generated by <code>scripts/steps/refresh_observer_comparison.py</code> and loaded, with a source-hash guard, by every downstream reporting step through <code>load_model_comparison()</code></li>
  <li><code>results/observer_prior_sensitivity.json</code>, <code>observer_covariance_sensitivity.json</code>, <code>observer_robustness_quadrature.json</code>, <code>observer_injection_recovery.json</code>, <code>audit_anchored_quadrature.json</code> — prior, covariance, redshift-cut, injection and anchor-removal results (<code>scripts/audit/verify_observer_prior_sensitivity.py</code>, <code>verify_observer_covariance_sensitivity.py</code>, <code>scripts/steps/refresh_observer_injection_recovery.py</code>, <code>verify_anchored_quadrature.py</code>)</li>
  <li><code>results/step_03_12_env_composite_kernel.json</code>, <code>event_grouped_holdout.json</code>, <code>environment_evidence_independent.json</code>, <code>environment_profile_fit.json</code>, <code>environment_survey_offsets_profiled.json</code>, <code>quality_environment_evidence_independent.json</code> — environmental composite kernel, event-grouped holdout and independent-evaluator checks (<code>scripts/audit/verify_event_holdout.py</code>, <code>verify_environment_*.py</code>, <code>verify_quality_environment_evidence.py</code>)</li>
  <li><code>results/step_03_11_sn_luminosity_drift_profile.json</code>, <code>results/step_03_13_raw_standardization_drift.json</code> — interior-tracking (Chandrasekhar drift) profile and its raw-standardization refit</li>
@@ -846,7 +865,7 @@ python scripts/run_pipeline.py --steps step_04_04_distance_duality step_04_05_dd
  <li><code>results/step_04_12_external_sn_validation.json</code> — External validation on Union3 binned compilation</li>
  <li><code>results/step_05_07_bbn_preservation.json</code> — Historical AlterBBN compatibility baseline — superseded; not part of canonical TEP thermodynamics</li>
  <li><code>results/step_05_09_minimal_perturbations.json</code> — diagnostic minimal-closure perturbation checks; authoritative active-sector closure is documented in TEP-HC</li>
- <li><code>results/step_06_04_growth_validation.json</code> — Growth factor and sigma_8 consistency check</li>
+ <li><code>results/step_06_04_growth_validation.json</code> — Growth factor and $\sigma_8$ consistency check</li>
  <li><code>results/step_08_04_evidence_matrix.json</code> — Explanatory evidence matrix across all observables</li>
  <li><code>results/step_08_06_claim_audit.json</code> — Automated claim consistency check report</li>
  </ul>
@@ -917,7 +936,7 @@ python scripts/run_pipeline.py --steps step_04_04_distance_duality step_04_05_dd
 
  <div class="figure" style="text-align: center; margin: 2rem 0;">
  <img src="results/figures/step_03_05_analyze_cobaya_triangle.png" alt="Joint SNe+CMB Background/Acoustic MCMC Diagnostic" style="max-width: 95%; border: 1px solid #ccc; border-radius: 4px;" />
- <p class="caption" style="font-style: italic; margin-top: 0.5rem;">Figure A1: Joint SNe+CMB Background/Acoustic MCMC Diagnostic. This triangle plot shows the joint posterior from the Cobaya MCMC, including the homogeneous acoustic-sector amplitude $\epsilon_T^{\rm CMB}$. This is a diagnostic figure, not the SNe-only M1 evidence result. The $H_0$ boundary behaviour is separately stress-tested (Section 4.2). The $\epsilon_T$ shown here is the homogeneous acoustic-sector amplitude, distinct from the line-of-sight $\epsilon_{\rm shear}^{\rm los}$ fitted to supernovae.</p>
+ <p class="caption" style="font-style: italic; margin-top: 0.5rem;">Figure A1: Joint SNe+CMB Background/Acoustic MCMC Diagnostic. This triangle plot shows the joint posterior from the Cobaya MCMC, including the homogeneous acoustic-sector amplitude $\epsilon_{\rm diag}$. This is a diagnostic figure, not the SNe-only M1 evidence result. The $H_0$ boundary behaviour is separately stress-tested (Section 4.2). The $\epsilon_T$ shown here is the homogeneous acoustic-sector amplitude, distinct from the line-of-sight $\epsilon_{\rm shear}^{\rm los}$ fitted to supernovae.</p>
  </div>
 
  <div class="figure" style="text-align: center; margin: 2rem 0;">

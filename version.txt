@@ -1,5 +1,4 @@
-v0.7 (Athens) — 27 December 2026 — DESI DR2 native-background BAO/CPL analysis and joint cosmological fit
+v0.8 (Athens) — 1 January 2027 — Synchronized baseline P_0 = 10 d supernova host-mass-step closure and cross-corpus benchmarks
 
-- Evaluated the unified native TEP background against the full DESI DR2 BAO covariance, achieving BAO-only chi^2 = 6.72 versus 10.27 for LambdaCDM and a joint Pantheon+ + DESI DR2 + Planck-theta* improvement of Delta chi^2 = -8.06 (Delta AIC = -4.06).
-- Clarified the two-channel split between the open-path supernova transport kernel and the standard-ruler BAO background, and derived the ghost-free apparent equation-of-state CPL projection across the DESI baseline.
-- Reported the additive intrinsic-scatter supernova stretch likelihood (Delta(-2 ln L) = -7.23, 37:1 odds at fixed parameter count) and standardized equation formatting throughout.
+- Synchronized the abstract, summary ledger, and host-mass-step record with the parameter-locked baseline P_0 = 10 d environmental modulus scale (kappa_SN = 1.07 x 10^5 mag), predicting Delta_mu = -0.0257 mag nested (-0.0472 mag isolated) against -0.0525 mag observed on de-massed Pantheon+ (Delta_chi2 = -27.42 over zero-step LambdaCDM at equal parameter count k = 2; Delta_BIC = -3.48 over 3-parameter fitted-step LambdaCDM).
+- Framed the abstract around the three converging empirical channels (post-BS21 SNe transport, DESI DR2 native single-background fit at Delta_chi2 = -8.1, and >6 sigma two-catalog continuous host-depth response), reconciled the Figure 3 caption and reproducibility step tables, and updated Pantheon+, Brout & Scolnic (2021), Popovic et al. (2026), and Rubin et al. (2025) references.

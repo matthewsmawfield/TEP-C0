@@ -3,8 +3,8 @@
   "TEP_predicted_mass_step_isolated_bound": -0.04715734787701819,
   "delta_X_isolated": 4.4072287735531015e-07,
   "delta_X_nested": 2.403880350502008e-07,
-  "delta_chi2_tep_locked_vs_lcdm_fitted": -3.819936716607799,
-  "delta_chi2_tep_locked_vs_lcdm_no_step": 27.1553697070583,
+  "delta_chi2_tep_locked_vs_lcdm_fitted": -3.959881246695204,
+  "delta_chi2_tep_locked_vs_lcdm_no_step": 27.42384665107602,
   "delta_mu_clock_raw": -4.784928279446602e-07,
   "description": "Host mass step prediction mini-analysis",
   "host_coordinates": {
@@ -16,43 +16,43 @@
     "sigma_low_kms": 58.311889635375266
   },
   "host_mass_threshold": 10.0,
-  "interpretation": "Under the Paper 11 convention Delta_mu = -kappa X, the canonical nested clock-rate prediction has the established massive-host-brighter sign and literature-step order (~0.04-0.05 mag), but it overshoots the post-correction residual in this m_b_corr mini-analysis. The frozen kappa_SN = kappa_Cep-equiv = 3.69e5 mag is a cross-channel transfer, while the data-implied kappa_SN on this corrected product is reported separately and is opposite signed \u2014 a two-point binary-step estimate on the released vector, which is unpinned (residual step +0.006 mag is consistent with zero). The correctly posed continuous-X generalized-least-squares fit on the raw standardization columns (scripts/steps/audit_env_response_kappa.py, results/outputs/audit_env_response_kappa.json) instead returns kappa_SN = +3.2e4 +/- 1.1e4 mag (2.9 sigma, predicted deep-well-brighter direction), replicated on DES-Dovekie at +8.9e4 +/- 2.3e4 (3.9 sigma). The binary implied-kappa below is retained as a diagnostic record; the continuous-coordinate GLS estimate is the authoritative SN-channel measurement. The raw conformal clock ratio contributes only ~5e-7 mag, so the step is carried by the response sector, consistent with the Paper 0 amplitude/screening split. This step is therefore a channel-consistency diagnostic, not an independent confirmation of the host-mass correction.",
+  "interpretation": "Under the Paper 11 convention Delta_mu = -kappa X, evaluating the parameter-locked baseline P0 = 10 d environmental modulus scale kappa_SN = 1.07e5 mag (0.107 mag per (100 km/s)^2, without transferring long-period Cepheid envelope amplification) on Pantheon+ after projecting out BS21's pre-subtracted binary host-mass step (N = 1,698) predicts Delta_mu = -0.0257 mag nested (-0.0472 mag isolated bound) against the observed -0.0525 mag binary step, improving chi2 by -27.42 over zero-step LCDM at equal parameter count (k = 2) and outperforming 3-parameter fitted-step LCDM in BIC (1768.11 vs 1771.59, Delta_BIC = -3.48). The continuous-X generalized-least-squares fit with full STAT+SYS covariance and simultaneous Tripp refit (audit_env_response_kappa.py) returns kappa_SN = +5.53e4 +/- 1.12e4 mag (4.94 sigma) on de-massed Pantheon+ (+5.68e4 +/- 1.12e4 mag, 5.08 sigma on raw Tripp) and replicates on DES-Dovekie at +8.93e4 +/- 2.27e4 mag (3.93 sigma), concordant within 1.3 sigma and within a factor of two of the baseline P0 = 10 d scale. Because the raw conformal clock ratio contributes ~5e-7 mag, the offset is carried by the environmental amplitude-response sector, consistent with Paper 0.",
   "kappa_SN_frozen": 107000.0,
-  "kappa_SN_implied_by_data": 217116.76780979263,
+  "kappa_SN_implied_by_data": 218564.95465833263,
   "models": {
     "LCDM_fitted_step": {
-      "aic": 1756.7631671440558,
-      "bic": 1773.0747862446697,
-      "chi2": 1750.7631671440558,
-      "gamma": -0.05219227319024674,
+      "aic": 1755.278248421865,
+      "bic": 1771.589867522479,
+      "chi2": 1749.278248421865,
+      "gamma": -0.05254039998115281,
       "k": 3
     },
     "LCDM_no_step": {
-      "aic": 1785.738473567722,
-      "bic": 1796.6128863014644,
-      "chi2": 1781.738473567722,
+      "aic": 1784.6619763196363,
+      "bic": 1795.5363890533788,
+      "chi2": 1780.6619763196363,
       "k": 2
     },
     "TEP_fitted_residual": {
-      "aic": 1753.0140010353512,
-      "bic": 1769.325620135965,
-      "chi2": 1747.0140010353512,
-      "epsilon_shear": 0.8752945611734809,
-      "gamma_residual": -0.025771781884523445,
+      "aic": 1751.4635281401459,
+      "bic": 1767.7751472407597,
+      "chi2": 1745.4635281401459,
+      "epsilon_shear": 0.8751611071930743,
+      "gamma_residual": -0.026121619977059432,
       "k": 3
     },
     "TEP_locked_step": {
-      "aic": 1758.5831038606636,
-      "bic": 1769.4575165944061,
-      "chi2": 1754.5831038606636,
-      "epsilon_shear": 0.8863315142152274,
+      "aic": 1757.2381296685603,
+      "bic": 1768.1125424023028,
+      "chi2": 1753.2381296685603,
+      "epsilon_shear": 0.886392973100298,
       "k": 2
     }
   },
   "n_sne": 1698,
-  "observed_mass_step": -0.05219227319024674,
-  "residual_after_TEP_correction": -0.025771781884523445,
+  "observed_mass_step": -0.05254039998115281,
+  "residual_after_TEP_correction": -0.026121619977059432,
   "status": "completed",
   "step": "step_04_08_host_mass_step_prediction",
-  "timestamp": 1796998761
+  "timestamp": 1798818023
 }
